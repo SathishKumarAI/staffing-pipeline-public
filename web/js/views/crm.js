@@ -33,6 +33,9 @@ const TIERS = [
   ['Everyone', '', ''],
 ];
 
+/* Redesign 10 (2026-12-19): name and title in one cell, email and phone in
+   one, completeness as a small bar, and the two actions in a row menu. The
+   buttons keep their data attributes, so the panels they open are the same. */
 function personRow(p) {
   const chip = p.completeness >= 0.66 ? 'ok' : p.completeness >= 0.34 ? 'warn' : 'thin';
   return `
@@ -42,21 +45,21 @@ function personRow(p) {
         ${p.suspect ? `<span class="flag flag-${esc(p.suspect)}">${
           p.suspect === 'high' ? 'likely fake' : p.suspect === 'medium' ? 'check this' : 'note'
         }</span>` : ''}
-        ${p.shared_mailbox ? '<span class="meta">shared mailbox</span>' : ''}</td>
-      <td>${esc(p.title)}</td>
+        ${p.shared_mailbox ? '<span class="meta">shared mailbox</span>' : ''}
+        <span class="sub">${p.title ? esc(p.title) : 'No title on file'}</span></td>
       <td>${esc(p.company)}</td>
-      <td>${copyable(p.email)}</td>
-      <td>${copyable(p.phone)}${p.phone_alt ? ` ${copyable(p.phone_alt)}` : ''}</td>
-      <td>${p.linkedin ? `<a href="${esc(p.linkedin)}" target="_blank" rel="noreferrer">in</a>` : ''}</td>
-      <td>${p.sightings_n || ''}</td>
-      <td><span class="score ${chip}">${pct(p.completeness)}</span>
-        <span class="meta">${p.rows_merged} row(s)</span></td>
-      <td class="row-actions">
-        <button data-crmopen="${p.id}" class="ghost">Trace ▸</button>
-        ${p.name ? `<button data-crmfile="${p.id}" class="ghost">File ▸</button>` : ''}
-      </td>
+      <td><div class="reach">${p.email ? copyable(p.email) : '<span class="meta">No email</span>'}
+        ${p.phone ? `<span>${copyable(p.phone)}${p.phone_alt ? ` ${copyable(p.phone_alt)}` : ''}</span>` : ''}</div></td>
+      <td>${p.linkedin ? `<a href="${esc(p.linkedin)}" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">in</a>` : ''}</td>
+      <td class="num">${p.sightings_n || ''}</td>
+      <td><span class="mini-bar ${chip}" title="${p.rows_merged} row(s) merged"><span
+        style="width:${pct(p.completeness)}"></span></span> <span class="num">${pct(p.completeness)}</span></td>
+      <td class="row-actions"><details class="row-menu"><summary aria-label="Actions">⋯</summary><div class="menu">
+        <button data-crmopen="${p.id}">Trace sources</button>
+        ${p.name ? `<button data-crmfile="${p.id}">File in Recruiters</button>` : ''}
+      </div></details></td>
     </tr>
-    <tr><td colspan="9" class="log-cell">
+    <tr><td colspan="7" class="log-cell">
       <div class="log-panel" data-crmout="${p.id}" hidden></div>
     </td></tr>`;
 }
@@ -82,22 +85,25 @@ export async function drawCrm() {
      the owner could not find any of them (2026-12-12). The card is the number
      you look for with the sentence still under it. */
   const n = (v) => Number(v).toLocaleString();
-  const card = (icon, value, label, text) => `<li>
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${icon}"/></svg>
-    <div><p class="info-n"><b>${n(value)}</b> ${label}</p><p class="info-t">${text}</p></div></li>`;
+  /* Redesign 10: one funnel band, rows to people to ready, with the two side
+     counts beside it. Each number keeps its sentence, behind its ? (the
+     owner could not find numbers in a paragraph, 2026-12-12). */
+  const step = (value, label, text, cls = '') => `<div class="funnel-step ${cls}">
+    <b>${n(value)}</b><span>${label}</span>
+    <span class="q" tabindex="0" role="img" aria-label="${esc(text)}" title="${esc(text)}">?</span></div>`;
   el('#crm-head').innerHTML = `
-    <ul class="info-cards">
-      ${card('paste', s.rows_read, 'rows read', `From the exports you pasted. The same
-        recruiter appears in up to a dozen files.`)}
-      ${card('contacts', s.people, 'people', 'What those rows came to once the repeats were joined.')}
-      ${card('check', s.workable, 'ready to work', `They have a name, a firm and a way to
-        reach them.`)}
-      ${card('link', s.email_only, 'email only', `An address and nothing else. That is a
-        finding, not a failure.`)}
-      ${card('companies', s.derived_company, 'firms read from an email address', `Taken from
-        the part after the @, and labelled so wherever they show. Mail providers and tracking
-        relays are left out: "@ceipalsubsrouting.com" is a tool, not an employer.`)}
-    </ul>
+    <p class="me-sub">From the exports you pasted. Kept separate from your pipeline until you file it.</p>
+    <div class="funnel-band">
+      ${step(s.rows_read, 'rows read', 'From the exports you pasted. The same recruiter appears in up to a dozen files.')}
+      <span class="arrow" aria-hidden="true">→</span>
+      ${step(s.people, 'people', 'What those rows came to once the repeats were joined.')}
+      <span class="arrow" aria-hidden="true">→</span>
+      ${step(s.workable, 'ready to work', 'They have a name, a firm and a way to reach them.', 'is-ok')}
+      <div class="funnel-side">
+        ${step(s.email_only, 'address only', 'An address and nothing else. That is a finding, not a failure.')}
+        ${step(s.derived_company, 'firms from email domains', 'Taken from the part after the @, and labelled so wherever they show. Mail providers and tracking relays are left out.')}
+      </div>
+    </div>
     ${s.top_companies.length ? `<details><summary>Firms with the most recruiters,
       and the months these postings were seen</summary>
       <div class="crm-cols">
@@ -109,9 +115,14 @@ export async function drawCrm() {
           <span class="meta">${m.n} sighting(s)</span></li>`).join('')}</ul>
       </div></details>` : ''}`;
 
-  el('#crm-tiers').innerHTML = TIERS.map(([label, key, why]) => `
-    <button class="count ${key === tier ? '' : 'zero'}" data-crmtier="${key}"
-      title="${esc(why)}">${esc(label)}</button>`).join('');
+  // The four used most as a switch; the rest in a More menu (redesign 10).
+  const MAIN = ['workable', 'suspect', 'email_only', ''];
+  el('#crm-tiers').innerHTML = `<div class="seg" role="group" aria-label="Group">${TIERS
+    .filter(([, key]) => MAIN.includes(key)).map(([label, key, why]) => `
+    <button data-crmtier="${key}" aria-pressed="${key === tier}" title="${esc(why)}">${esc(label)}</button>`).join('')}</div>
+    <select id="crm-more" aria-label="More groups"><option value="">More…</option>${TIERS
+    .filter(([, key]) => !MAIN.includes(key)).map(([label, key, why]) =>
+      `<option value="${key}" ${key === tier ? 'selected' : ''} title="${esc(why)}">${esc(label)}</option>`).join('')}</select>`;
 
   const q = el('#crm-q').value;
   const r = await api(`/api/crm?tier=${encodeURIComponent(tier)}&sort=${encodeURIComponent(sort)}`
@@ -136,15 +147,21 @@ export async function drawCrm() {
   el('#crm-bulk').dataset.crmbulk = tier;
   el('#crm-bulk').textContent = 'File this group in Recruiters';
   el('#crm-rows').innerHTML = `
-    <thead><tr><th>Name</th><th>Title</th><th>Company</th><th>Email</th><th>Phone</th>
+    <thead><tr><th>Name</th><th>Company</th><th>Reach</th>
       <th>In</th><th>Posts</th><th>Complete</th><th class="row-actions"></th></tr></thead>
     <tbody>${r.people.length ? r.people.map(personRow).join('')
-      : '<tr><td colspan="9" class="empty">Nothing matches that filter.</td></tr>'}</tbody>`;
+      : '<tr><td colspan="7" class="empty">Nothing matches that filter.</td></tr>'}</tbody>`;
 }
 
 /* ------------------------------------------------------------------ actions */
 
 click.crmtier = (t) => { tier = t; return drawCrm(); };
+
+/* A row menu closes once an item is pressed; on this table, not the document. */
+el('#crm-rows').addEventListener('click', (e) => {
+  if (e.target.closest('.row-menu .menu button')) e.target.closest('.row-menu').open = false;
+});
+changeById['crm-more'] = (sel) => { if (sel.value) { tier = sel.value; return drawCrm(); } return null; };
 
 /* Two steps, and the first one is a dry run that reports what would happen.
    This writes hundreds of rows into the database that holds your actual work,

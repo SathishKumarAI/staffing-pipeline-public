@@ -1,0 +1,21 @@
+/* insights-grid.css
+
+   Owns: the Insights screen as redesign 13 has it (2026-12-19): four stat
+   cards and a 2 by 2 grid of equal-height chart cards, with Who writes back
+   as a fifth card once a first note is done. Does not own the charts' marks
+   (insights.css, insights.js) or the stat card itself (system.css).
+
+   Imported after system.css. */
+
+.insight-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  margin-bottom: 20px; }
+.insight-stats .stat-card.is-red b { color: var(--red); }
+#insights-charts.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr; gap: 16px; align-items: stretch; }
+#insights-charts .chart { margin: 0; background: var(--mantle); border: var(--hairline);
+  border-radius: var(--r-card); padding: 16px; }
+.import-card .link-btn { margin-top: 6px; }
+@media (max-width: 900px) {
+  .insight-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #insights-charts.chart-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+}

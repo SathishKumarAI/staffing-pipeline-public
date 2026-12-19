@@ -186,8 +186,6 @@ th, td { padding: 7px 10px; }
   gap: var(--sp-6); align-items: start; }
 .two-col > * { min-width: 0; }
 .two-col h2:first-child { margin-top: 0; }
-.today-three { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr) 300px; }
-.today-three #today-focus { margin-bottom: 0; max-height: calc(100vh - 230px); overflow-y: auto; }
 #status-items { columns: 2 380px; column-gap: var(--sp-6); max-width: none; }
 #status-items li { break-inside: avoid; }
 #view-settings .set-field { grid-template-columns: 22px minmax(0, 1fr) minmax(140px, 220px) 48px; }
@@ -202,10 +200,10 @@ th, td { padding: 7px 10px; }
 .info-tip .ic { width: 15px; height: 15px; }
 .info-tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
 @media (max-width: 1100px) {
-  .two-col, .today-three { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
   #view-companies .scroll, #view-contacts .scroll, #view-crm .scroll,
   #view-activity .scroll, #roles-out, #pb-out, #due, .doc-body, .docs-list,
-  .today-three #today-focus, .bcol, #stuck { max-height: none; }
+  .bcol, #stuck { max-height: none; }
 }
 
 /* The static demo's notice (web/static-demo.js); never shown by the app itself. */

@@ -101,10 +101,9 @@ function shareChart(part, whole, { title, partLabel, wholeLabel, source = '' }) 
    counted per firm. Under the server's minimum the bars are counts and the
    caption says a rate would mean nothing yet: three firms are not a pattern. */
 function replyCharts(r) {
-  if (!r.wrote) {
-    return `<figure class="chart"><figcaption>Who writes back
-      <span class="meta">nothing to show until a first note is marked done</span></figcaption></figure>`;
-  }
+  // Redesign 13: the card appears once a first note is marked done. Before
+  // that it was a card that said there was nothing to show.
+  if (!r.wrote) return '';
   const rows = (list) => list.map((x) => (r.enough
     ? { label: `${x.label} (${x.replied} of ${x.wrote})`, value: Math.round(100 * x.replied / x.wrote) }
     : { label: `${x.label}: wrote to ${x.wrote}`, value: x.replied }));
@@ -117,52 +116,45 @@ function replyCharts(r) {
 export async function drawInsights() {
   const d = await api('/api/insights');
 
-  el('#insights-head').innerHTML = `
-    <div class="stats">
-      ${[['Companies', d.companies], ['Verified', d.verified], ['In play', d.in_play],
-         ['Recruiters filed', d.contacts], ['Open tasks', d.open_tasks],
-         ['Overdue', d.overdue], ['Finished', d.done_total], ['Gone quiet', d.quiet]]
-        .map(([l, n]) => `<div class="stat"><b>${fmt(n)}</b><span>${l}</span></div>`).join('')}
-    </div>`;
+  /* Redesign 13 (2026-12-19): four cards, not eight tiles with tiny labels.
+     Verified, overdue and replies are the second line of the card they
+     qualify; Finished and Gone quiet are on Today, where they are acted on. */
+  const replied = (d.replies.by_tier || []).reduce((n, x) => n + (x.replied || 0), 0);
+  const card = (label, n, note, cls = '') => `<div class="stat-card ${cls}"><span>${label}</span>
+    <b>${fmt(n)}</b><small>${note}</small></div>`;
+  el('#insights-head').innerHTML = `<div class="insight-stats">
+    ${card('Companies', d.companies, `${fmt(d.verified)} verified`)}
+    ${card('In play', d.in_play, 'started, not closed')}
+    ${card('Recruiters filed', d.contacts, `${fmt(replied)} replied`)}
+    ${card('Open tasks', d.open_tasks, `${fmt(d.overdue)} overdue`, d.overdue ? 'is-red' : '')}
+  </div>`;
 
+  /* A 2 by 2 grid of equal cards. "Stages, by how many firms are in them" is
+     gone: the funnel says the same thing better, and the Board says the rest. */
   el('#insights-charts').innerHTML = `
-    ${barChart(d.tiers, {
-      colors: cat(), title: 'Where the firms sit',
-      note: 'tier 2 is capped at 20% of any week, by rule',
-    })}
-    ${barChart(d.statuses.filter((s) => s.value), {
-      title: 'Stages, by how many firms are in them',
-      note: 'empty stages omitted',
-    })}
-    ${/* How far the firms in play have got. Counted from the status log, so a
-          firm that moved back, or closed, still counts for the furthest stage
-          it was ever in. The first bar is everyone in play, which is what the
-          others are a share of. */ ''}
     ${barChart([{ label: 'In play', value: d.funnel.in_play }, ...d.funnel.stages], {
-      title: 'How far firms have got',
+      title: 'Funnel: the furthest stage reached',
       note: d.funnel.in_play
         ? 'the furthest stage each firm in play ever reached, from its history'
         : 'nothing in play yet; this fills in as you start firms',
     })}
-    ${replyCharts(d.replies)}
+    ${barChart(d.tiers, {
+      colors: cat(), title: 'Where the firms sit',
+      note: 'tier 2 is capped at 20% of any week, by rule',
+    })}
     ${weeklyChart(d.weekly, 'Tasks finished, by week')}
-    ${d.crm.available ? shareChart(d.crm.workable, d.crm.people, {
-      title: 'The recruiter import, honestly',
+    ${d.crm.available ? `<figure class="chart import-card">${shareChart(d.crm.workable, d.crm.people, {
+      title: 'Recruiter import quality',
       partLabel: 'have a name, a firm and a way to reach them',
       wholeLabel: `are thinner, ${fmt(d.crm.email_only)} an address alone`,
-      // The tile above says 505 and this card says 511, and both are right:
-      // one counts contacts in pipeline.db, the other rows in the read-only
-      // crm-import.db, which is a separate file on purpose. Two numbers six
-      // apart with nothing naming their source invite exactly one conclusion,
-      // that one of them is stale. Neither is.
+      // Counted in crm-import.db, a separate read-only file, so it is not the
+      // Recruiters filed number above, and it says so.
       source: 'counted in the import, a separate read-only file from your pipeline',
-    }) : ''}
-    ${d.crm.available && d.crm.suspect ? `<figure class="chart">
-      <figcaption>Flagged in the import</figcaption>
-      <p class="hero"><b>${fmt(d.crm.suspect)}</b>
-        <span class="meta">carry at least one flag</span></p>
-      <p class="meta">${fmt(d.crm.impersonation)} of them name a well-known brand
-        while writing from a consumer mailbox. Nothing here is called fake; the
-        reason is written on each record.</p>
-    </figure>` : ''}`;
+    }).replace(/^\s*<figure[^>]*>|<\/figure>\s*$/g, '')}
+      ${d.crm.suspect ? `<p class="meta"><b>${fmt(d.crm.suspect)}</b> carry at least one flag;
+        ${fmt(d.crm.impersonation)} name a well-known brand while writing from a consumer
+        mailbox. Nothing here is called fake; the reason is on each record.</p>` : ''}
+      <button class="link-btn" data-goview="crm">Open CRM import</button></figure>`
+    : '<figure class="chart"><figcaption>Recruiter import quality</figcaption><p class="meta">No import read yet.</p><button class="link-btn" data-goview="crm">Open CRM import</button></figure>'}
+    ${replyCharts(d.replies)}`;
 }

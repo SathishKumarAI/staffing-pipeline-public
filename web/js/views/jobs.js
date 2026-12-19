@@ -16,10 +16,6 @@ import { checkAgainst } from './materials.js';
 
 // Shown in this order: what has a date first, what is finished last.
 const ORDER = ['interviewing', 'offer', 'applied', 'saved', 'closed'];
-const HEAD = {
-  interviewing: 'Interviewing', offer: 'Offer', applied: 'Applied, waiting',
-  saved: 'Saved, not applied yet', closed: 'Closed',
-};
 
 let opened = new Set();      // jobs unfolded, kept through a redraw
 let kinds = {};
@@ -37,11 +33,15 @@ function roundLine(j, today) {
   return last ? `last round ${ago(last.day)}` : '';
 }
 
+/* Redesign 12 (2026-12-19): each job is one row of a table-like list (role,
+   firm, applied, stage, next round); pressing it opens everything below it,
+   as before: stage, resume, note, rounds, the description. */
 function job(j, r) {
-  const line = [j.company, j.applied_at ? `applied ${ago(j.applied_at)}` : `saved ${ago(j.saved_at)}`,
-    roundLine(j, r.today)].filter(Boolean);
   return `<details class="job" data-jobkey="${j.id}"${opened.has(j.id) ? ' open' : ''}>
-    <summary><b>${esc(j.title)}</b> <span class="meta">${line.map(esc).join(', ')}</span></summary>
+    <summary class="job-row"><b>${esc(j.title)}</b><span>${esc(j.company)}</span>
+      <span class="num">${j.applied_at ? esc(j.applied_at) : '<span class="meta">not yet</span>'}</span>
+      <span><span class="badge stage-badge s-${esc(j.stage)}">${esc(j.stage)}</span></span>
+      <span class="meta">${esc(roundLine(j, r.today)) || ''}</span></summary>
     <div class="job-body">
       <div class="log-form">
         <select data-jobstage="${j.id}" aria-label="Stage">${r.stages.map((s) =>
@@ -83,12 +83,16 @@ export async function drawJobs() {
   kinds = r.round_kinds;
   if (document.querySelector('#jobs-out details.job')) remember();
   el('#job-firms').innerHTML = firms.map((c) => `<option value="${esc(c.name)}">`).join('');
+  // One list, in ORDER: what has a date first, what is finished last.
+  const sorted = ORDER.flatMap((s) => r.jobs.filter((j) => j.stage === s));
   el('#jobs-out').innerHTML = r.jobs.length
-    ? ORDER.filter((s) => r.jobs.some((j) => j.stage === s)).map((s) => `
-        <h3>${HEAD[s]}</h3>
-        ${r.jobs.filter((j) => j.stage === s).map((j) => job(j, r)).join('')}`).join('')
-    : `<p class="empty">No job is tracked yet. Add one above, press Track this job on a role
-        or on a pasted job post, or use the Save this job bookmark button.</p>`;
+    ? `<div class="job-list"><div class="job-row job-head" aria-hidden="true"><span>Role</span><span>Firm</span>
+        <span>Applied</span><span>Stage</span><span>Next round</span></div>
+        ${sorted.map((j) => job(j, r)).join('')}</div>`
+    : `<div class="me-card net-empty"><h3>No job is tracked yet.</h3>
+        <p class="meta">Track one here, press Track on a role, or use the Save this job bookmark.</p>
+        <p><button class="btn-primary" data-jobopen="1">Track a job</button>
+          <button class="btn-secondary" data-goview="roles">Browse roles</button></p></div>`;
 }
 
 /* The Save this job bookmark button lands here with what it read from the
@@ -100,8 +104,12 @@ export function prefill(got) {
   el('#job-text').value = got.get('text') || '';
   el('#job-said').textContent = 'Read from the page you were on. Check the firm and the title, '
     + 'then press Track this job. Nothing is saved yet.';
+  el('#job-dialog').showModal();
   el(got.get('firm') ? '#job-title' : '#job-firm').focus();
 }
+
+click.jobopen = () => el('#job-dialog').showModal();
+click.jobclose = () => el('#job-dialog').close();
 
 clickById['job-add'] = async (b) => {
   const firm = el('#job-firm').value.trim();
@@ -120,6 +128,7 @@ clickById['job-add'] = async (b) => {
     toast(`Tracking ${made.title}.` + (c.result === 'added' ? ` ${c.name} was added to Companies.` : ''));
     ['#job-firm', '#job-title', '#job-url', '#job-text'].forEach((s) => { el(s).value = ''; });
     el('#job-said').textContent = '';
+    el('#job-dialog').close();
     await state.redraw();
   } finally { b.disabled = false; }
 };

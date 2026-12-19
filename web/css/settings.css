@@ -1,0 +1,26 @@
+/* settings.css
+
+   Owns: Settings as redesign 21 has it (2026-12-19): the vertical tabs, the
+   rows (label and helper left, control right, 56px with a divider), and the
+   Compact density, which shortens table rows on every screen. Does not own
+   the Tools list (overlays.css .set-list) or the LinkedIn import (late.css).
+
+   Imported after system.css. */
+
+.set-layout { display: grid; grid-template-columns: 200px minmax(0, 760px); gap: 28px; align-items: start; }
+.set-tabs { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 64px; }
+.set-tabs button { text-align: left; border: 0; background: transparent; padding: 8px 12px;
+  border-radius: var(--r-control); color: var(--subtext); font: 500 13.5px/1.2 var(--font-sans); cursor: pointer; }
+.set-tabs button:hover { background: var(--surface0); color: var(--text); }
+.set-tabs button[aria-selected="true"] { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.set-row { display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  min-height: 56px; padding: 8px 0; border-bottom: var(--hairline); }
+.set-row b { display: block; font-weight: 600; }
+.set-row small { display: block; color: var(--subtext); font-size: 12.5px; margin-top: 2px; }
+.set-ctl { display: flex; align-items: center; gap: 8px; flex: none; }
+.set-ctl select, .set-ctl input { min-width: 200px; }
+[data-density="compact"] td, [data-density="compact"] tbody th { padding-top: 4px; padding-bottom: 4px; }
+@media (max-width: 900px) {
+  .set-layout { grid-template-columns: 1fr; }
+  .set-tabs { position: static; flex-direction: row; flex-wrap: wrap; }
+}

@@ -42,21 +42,31 @@ async function search(q) {
   const views = screens().filter((s) => s.label.toLowerCase().includes(needle));
   let firms = [];
   let people = [];
+  let roles = [];
   // Two letters before asking the server: one letter matches most of the list.
   if (needle.length >= 2) {
     const p = encodeURIComponent(q.trim());
-    [firms, people] = await Promise.all([
+    [firms, people, roles] = await Promise.all([
       api(`/api/companies?q=${p}&limit=${LIMIT}`),
       api(`/api/contacts?q=${p}&limit=${LIMIT}`),
+      api(`/api/roles?q=${p}&limit=${LIMIT}`).then((r) => r.roles).catch(() => []),
     ]);
   }
   if (mine !== seq) return;
+  // Redesign 22 (2026-12-19): each row says where it goes, there is a Roles
+  // group and an Actions group, and the foot says the keys.
+  const acts = ACTIONS.filter(([, label]) => !needle || label.toLowerCase().includes(needle));
   out.innerHTML = group('Screens', views.map((s) =>
-      row(`data-pal="view:${esc(s.view)}"`, esc(s.label))))
+      row(`data-pal="view:${esc(s.view)}"`, `<span>${esc(s.label)}</span><span class="pal-route">/${esc(s.view)}</span>`)))
+    + group('Actions', acts.map(([key, label, note]) =>
+      row(`data-pal="act:${key}"`, `<span>${esc(label)}</span><span class="meta">${esc(note)}</span>`)))
     + group('Companies', firms.map((c) =>
       row(`data-pal="firm:${c.id}"`,
         `${tierChip(c.tier)} <span>${esc(c.name)}</span>
-         <span class="meta">${esc(c.status)}</span>`)))
+         <span class="meta">${esc([c.hq, c.status].filter(Boolean).join(' · '))}</span>`)))
+    + group('Roles', roles.map((x) =>
+      row(`data-pal="role:${esc(x.title)}"`, `<span>${esc(x.title)}</span>
+         <span class="meta">${esc([x.company, x.location].filter(Boolean).join(' · '))}</span>`)))
     + group('Do', actions(firms[0]))
     + group('Recruiters', people.map((c) =>
       row(`data-pal="person:${c.id}:${esc(c.name)}"`,
@@ -65,6 +75,10 @@ async function search(q) {
     || `<li class="empty">Nothing matches "${esc(q.trim())}". Try a firm, a
         recruiter's name or an email address.</li>`;
 }
+
+// [key, label, what it does]: the three things you do from anywhere.
+const ACTIONS = [['capture', 'Capture', 'paste a profile, a list or a job post'],
+  ['track', 'Track a job', 'in Applications'], ['startday', 'Start my day', 'on Today']];
 
 /* What you can do to the first firm found, without opening it first. Start is
    offered only to a firm that has not been started: the same test the firm's
@@ -122,6 +136,13 @@ const PICK = {
     const form = el('#firm-record [data-log-form]');
     form.querySelector('[data-f="direction"]').value = 'in';
     form.querySelector('[data-f="body"]').focus();
+  },
+  role: async (title) => { el('#roles-q').value = title; await show('roles'); },
+  act: async (key) => {
+    if (key === 'capture') return show('paste');
+    if (key === 'track') { await show('jobs'); return click.jobopen(); }
+    await show('today');
+    return click.startday();
   },
   start: async (id) => {
     const r = await api('/api/queue/start', {

@@ -5,9 +5,13 @@
    logged contacts and applied jobs, so this page cannot disagree with them).
 
    Uses the Docs screen's two-column layout (.docs-layout), so the two screens
-   that are "a list on the left, a page on the right" look the same. */
+   that are "a list on the left, a page on the right" look the same.
 
-import { api, el, esc, toast } from '../core.js';
+   Redesign 02 (2026-12-19): a five-week calendar above the days, shaded by how
+   much was done; the note first; then one "What happened" timeline with the
+   day's four counts as chips. */
+
+import { api, el, esc } from '../core.js';
 import { changeById, click } from '../actions.js';
 
 let open = '';            // the day on screen, YYYY-MM-DD
@@ -26,24 +30,53 @@ function dayButton(d, today) {
 async function showDay(day) {
   open = day;
   const p = await api(`/api/journal/${encodeURIComponent(day)}`);
-  const list = (title, rows, line) => `<h3>${title}</h3>${rows.length
-    ? `<ul>${rows.map((x) => `<li>${line(x)}</li>`).join('')}</ul>` : '<p class="empty">Nothing.</p>'}`;
+  // One timeline, in the order the four kinds happen in a day's work.
+  const items = [
+    ...p.done.map((x) => ['Task', `${esc(p.kinds[x.kind] || x.kind)}: <button class="linklike"
+      data-firm="${x.company_id}">${esc(x.company)}</button>`]),
+    ...p.logged.map((i) => ['Contact', `${esc(i.direction === 'in' ? 'From' : 'To')}
+      ${esc(i.contact || i.company || 'someone')} by ${esc(i.channel)}${i.body ? `: ${esc(i.body.slice(0, 140))}` : ''}`]),
+    ...p.applied.map((x) => ['Applied', `${esc(x.title)}${x.company ? ` at ${esc(x.company)}` : ''}`]),
+    ...p.practised.map((x) => ['Practised', esc(x.question || x.skill)]),
+  ];
+  const chip = (label, n) => `<span class="badge day-chip">${label} ${n}</span>`;
   el('#journal-day').innerHTML = `
     <h2>${esc(p.day)}</h2>
-    ${list('Tasks finished', p.done, (t) => `${esc(p.kinds[t.kind] || t.kind)}:
-      <button class="linklike" data-firm="${t.company_id}">${esc(t.company)}</button>`)}
-    ${list('Contacts logged', p.logged, (i) => `${esc(i.direction === 'in' ? 'From' : 'To')}
-      ${esc(i.contact || i.company || 'someone')} by ${esc(i.channel)}${i.body ? `: ${esc(i.body.slice(0, 140))}` : ''}`)}
-    ${list('Applied', p.applied, (j) => `${esc(j.title)}${j.company ? ` at ${esc(j.company)}` : ''}`)}
-    ${list('Practised', p.practised, (x) => esc(x.question || x.skill))}
     <h3>Your note</h3>
-    <textarea id="journal-note" rows="10" maxlength="20000"
+    <textarea id="journal-note" rows="8" maxlength="20000"
       placeholder="What happened, what you learned, what to try next. Saved when you leave the box."
       aria-label="Your note for ${esc(p.day)}">${esc(p.note)}</textarea>
-    <p class="meta" id="journal-saved">${p.updated_at ? `Saved ${esc(p.updated_at.replace('T', ' '))}` : ''}</p>`;
+    <p class="meta" id="journal-saved" aria-live="polite">${p.updated_at ? `Saved ${esc(p.updated_at.replace('T', ' '))}` : ''}</p>
+    <div class="me-card happened">
+      <h3>What happened</h3>
+      <p class="day-chips">${chip('Tasks', p.done.length)} ${chip('Contacts', p.logged.length)}
+        ${chip('Applied', p.applied.length)} ${chip('Practised', p.practised.length)}</p>
+      ${items.length ? `<ul class="timeline">${items.map(([k, line]) =>
+    `<li><span class="plan-kind k-${k.toLowerCase()}">${k}</span>${line}</li>`).join('')}</ul>`
+    : `<p class="empty">Nothing logged yet that day. Tick a task on Today or log a contact and it
+        shows up here. <button class="link-btn" data-goview="today">Go to Today</button></p>`}
+    </div>`;
   document.querySelectorAll('#journal-days [data-journalday]').forEach((b) => {
     b.classList.toggle('on', b.dataset.journalday === day);
   });
+}
+
+/* Five weeks to today, Monday first, one cell a day, shaded by how much
+   happened: tasks, contacts, applications, answers, and a note. */
+function calendar(days, today) {
+  const by = new Map(days.map((d) => [d.day, d.done + d.logged + d.applied + d.practised + (d.note ? 1 : 0)]));
+  const end = new Date(`${today}T12:00:00`);
+  const start = new Date(end);       // the Monday four weeks before this week's
+  start.setDate(end.getDate() - ((end.getDay() + 6) % 7) - 28);
+  const cells = [];
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const iso = d.toLocaleDateString('en-CA');
+    const n = by.get(iso) || 0;
+    const shade = n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3;
+    cells.push(`<button class="cal-day s${shade}${iso === open ? ' on' : ''}" data-journalday="${iso}"
+      title="${iso}: ${n} thing${n === 1 ? '' : 's'}" aria-label="${iso}, ${n} done"></button>`);
+  }
+  return `<div class="cal" role="group" aria-label="The last five weeks">${cells.join('')}</div>`;
 }
 
 export async function drawJournal() {
@@ -53,6 +86,7 @@ export async function drawJournal() {
   if (!open) open = r.today;
   el('#journal-days').innerHTML = `
     <p class="focus-label">${streakLine(r.streak)}</p>
+    ${calendar(r.days, r.today)}
     ${days.map((d) => dayButton(d, r.today)).join('')}`;
   await showDay(open);
 }
@@ -63,7 +97,7 @@ changeById['journal-note'] = async (box) => {
   const r = await api(`/api/journal/${encodeURIComponent(open)}`, {
     method: 'PUT', body: JSON.stringify({ note: box.value }),
   });
-  el('#journal-saved').textContent = `Saved ${r.updated_at.replace('T', ' ')}`;
-  toast('Note saved.');
-  await drawJournal();          // the day's "a note" count and the streak, from the server
+  // The saved line says it; a toast on every note was the same fact twice.
+  await drawJournal();
+  el('#journal-saved').textContent = `Saved ${r.updated_at.replace('T', ' ')}`;          // the day's "a note" count and the streak, from the server
 };

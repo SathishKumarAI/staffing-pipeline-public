@@ -36,11 +36,24 @@ const STEPS = [['call', 'Call with the recruiter'], ['check_in', 'Ask about your
 let got = null;        // what the server read, or null
 let source = '';       // the text it was read from
 
+/* Redesign 09 (2026-12-19): the six kinds are chips above the box. The one
+   read lights up; pressing one reads the text as that kind. A reply and an
+   invitation need someone on file, so they light up but cannot be forced. */
+function lightKind() {
+  document.querySelectorAll('#paste-kinds [data-pasteas]').forEach((b) =>
+    b.setAttribute('aria-pressed', String(!!got && b.dataset.pasteas === got.kind)));
+}
+
 export async function drawPaste() {
   const out = el('#paste-out');
-  if (!got) { out.innerHTML = ''; return; }
+  lightKind();
+  if (!got) {
+    out.innerHTML = `<h2>What I found</h2>
+      <p class="empty">Paste on the left and press Read it (Ctrl+Enter). What it reads shows here.</p>`;
+    return;
+  }
   out.innerHTML = `
-    <h2>What it read</h2>
+    <h2>What I found</h2>
     <p class="meta paste-kind">Read as <b>${esc(KIND[got.kind] || got.kind)}</b>: ${esc(got.why)}.
       ${got.kind === 'person' ? ''
       : '<button class="ghost" id="paste-as-person">Read it as one person</button>'}</p>
@@ -163,6 +176,15 @@ clickById['paste-as-person'] = async () => {
 };
 
 clickById['paste-clear'] = clear;
+
+click.pasteas = async (kind) => {
+  const text = el('#paste-in').value;
+  if (!text.trim()) return toast('Paste something first.', true);
+  source = text;
+  if (kind === 'person') return clickById['paste-as-person']();
+  got = await api('/api/paste/smart', { method: 'POST', body: JSON.stringify({ text, as: kind }) });
+  return drawPaste();
+};
 
 clickById['paste-file'] = async (b) => {
   const val = (k) => (el(`[data-p="${k}"]`) || {}).value?.trim() || '';

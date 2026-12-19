@@ -1,9 +1,12 @@
-/* Friday: what moved in the last seven days, and what quietly stopped.
+/* Friday: what moved, and what quietly stopped.
 
-   Read-only. It owns no actions of its own; the only buttons it renders are
-   `data-view` ones, which main.js already handles for the whole app. */
+   Redesign 05 (2026-12-19): a period switch (7, 14 or 28 days), What moved as
+   three cards with the change against the period before, What is stuck as a
+   table grouped by firm, and Next week: up to three suggestions, each a box
+   that turns it into a task. That box is this screen's one write. */
 
-import { api, el, esc, tierChip } from '../core.js';
+import { api, el, esc, state, tierChip, toast } from '../core.js';
+import { change, click } from '../actions.js';
 
 /* A review answers "what happened this week". The count is the answer; the
    rows are the evidence, and evidence past a point is just scroll.
@@ -41,39 +44,87 @@ function reviewGroup(title, rows, line, emptyLine, more, act) {
                       : ''}</p>`}</div>`;
 }
 
-export async function drawReview() {
-  const r = await api('/api/review');
-  const days = (n) => Math.round(n || 0);
+let days = 7;
+const PERIODS = [[7, 'Last 7 days'], [14, 'Last 14 days'], [28, 'Last 4 weeks']];
+const nextMonday = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+  return d.toLocaleDateString('en-CA');
+};
 
-  el('#moved').innerHTML =
-    reviewGroup('Tasks finished', r.moved.tasks_done,
-      (t) => `${tierChip(t.tier)} ${esc(t.company)} — ${esc(r.kinds[t.kind] || t.kind)}
-              <span class="meta">${esc(t.done_at)}</span>`,
-      'Nothing was finished in the last seven days.', null,
-      { view: 'today', label: 'Open Today' })
-    + reviewGroup('Companies started', r.moved.companies_started,
-      (c) => `${tierChip(c.tier)} ${esc(c.name)} <span class="meta">${esc(c.started_at)}</span>`,
-      'No new companies entered the queue.',
-      { view: 'companies', label: 'open Companies' },
-      { view: 'queue', label: 'Start some on This week' })
-    + reviewGroup('Recruiters captured', r.moved.contacts_added,
-      (p) => `${esc(p.name)} <span class="meta">${esc(p.company_name || p.company_raw || 'unmatched')}</span>`,
-      'No recruiters filed in the last seven days.',
-      { view: 'contacts', label: 'open Recruiters' },
-      { view: 'paste', label: 'Paste one in' });
-
-  el('#stuck').innerHTML =
-    reviewGroup('Overdue', r.stuck.overdue,
-      (t) => `${tierChip(t.tier)} ${esc(t.company)} — ${esc(r.kinds[t.kind] || t.kind)}
-              <span class="meta warn">${days(t.days_late)} days late</span>`,
-      'Nothing overdue.',
-      { view: 'today', label: 'open Today' })
-    + reviewGroup('Started, nothing ever ticked', r.stuck.never_touched,
-      (c) => `${tierChip(c.tier)} ${esc(c.name)}
-              <span class="meta warn">open ${days(c.days_open)} days</span>`,
-      'Every started company has had something finished on it.')
-    + reviewGroup('In play with no recruiter named', r.stuck.no_recruiter,
-      (c) => `${tierChip(c.tier)} ${esc(c.name)}
-              <span class="meta">${esc(c.status)}</span>`,
-      'Every company in play has a human attached to it.');
+function movedCard(label, now, before, act) {
+  const delta = now - before;
+  return `<div class="stat-card"><span>${label}</span><b>${now}</b>
+    <small>${delta === 0 ? 'same as the period before' : `${delta > 0 ? '+' : ''}${delta} on the period before`}</small>
+    <button class="link-btn" data-goview="${act[0]}">${act[1]}</button></div>`;
 }
+
+/* Overdue tasks gathered under their firm: one row a firm, its oldest task. */
+function stuckTable(r) {
+  const by = new Map();
+  for (const x of r.stuck.overdue) {
+    const g = by.get(x.company_id) || { ...x, n: 0, late: -1 };
+    g.n += 1;
+    if ((x.days_late || 0) > g.late) { g.late = Math.round(x.days_late || 0); g.kind = x.kind; }
+    by.set(x.company_id, g);
+  }
+  const rows = [...by.values()].sort((a, b) => b.late - a.late);
+  return rows.length ? `<div class="scroll"><table class="stuck-table">
+    <thead><tr><th>Firm</th><th>Oldest overdue</th><th>Days late</th><th>Open tasks</th><th></th></tr></thead>
+    <tbody>${rows.map((g) => `<tr><th scope="row">${tierChip(g.tier)} ${esc(g.company)}</th>
+      <td>${esc(r.kinds[g.kind] || g.kind)}</td><td class="bad num">${g.late}</td><td class="num">${g.n}</td>
+      <td><button class="link-btn" data-goview="today">Open on Today</button></td></tr>`).join('')}</tbody></table></div>`
+    : '<p class="empty">Nothing overdue.</p>';
+}
+
+/* Up to three things for next week, from the stuck lists: a firm in play with
+   nobody named needs a recruiter found; a firm started and never touched needs
+   its application sent. Ticking one adds that task for next Monday. */
+function suggestions(r) {
+  const s = [
+    ...r.stuck.no_recruiter.map((c) => ({ id: c.id, kind: 'research', say: `Find a named recruiter at ${c.name}` })),
+    ...r.stuck.never_touched.map((c) => ({ id: c.id, kind: 'apply', say: `Apply at ${c.name}` })),
+  ];
+  const seen = new Set();
+  return s.filter((x) => !seen.has(x.id) && seen.add(x.id)).slice(0, 3);
+}
+
+export async function drawReview() {
+  const [r, wide] = await Promise.all([api(`/api/review?days=${days}`), api(`/api/review?days=${days * 2}`)]);
+  const n = (x, k) => x.moved[k].length;
+  el('#review-seg').innerHTML = PERIODS.map(([d, label]) =>
+    `<button data-reviewdays="${d}" aria-pressed="${d === days}">${label}</button>`).join('');
+  el('#moved').innerHTML = `<div class="insight-stats review-stats">
+    ${movedCard('Tasks finished', n(r, 'tasks_done'), n(wide, 'tasks_done') - n(r, 'tasks_done'), ['today', 'Open Today'])}
+    ${movedCard('Companies started', n(r, 'companies_started'), n(wide, 'companies_started') - n(r, 'companies_started'), ['queue', 'Start some on This week'])}
+    ${movedCard('Recruiters captured', n(r, 'contacts_added'), n(wide, 'contacts_added') - n(r, 'contacts_added'), ['paste', 'Capture one'])}
+  </div>`;
+
+  const whole = (x) => Math.round(x || 0);
+  el('#stuck').innerHTML = stuckTable(r)
+    + `<h3>Started, nothing ever ticked</h3>${r.stuck.never_touched.length ? `<div class="scroll"><table class="stuck-table">
+      <thead><tr><th>Firm</th><th>Open for</th><th></th></tr></thead><tbody>${r.stuck.never_touched.map((c) =>
+    `<tr><th scope="row">${tierChip(c.tier)} ${esc(c.name)}</th><td class="bad num">${whole(c.days_open)} days</td>
+      <td><button class="link-btn" data-firm="${c.id}">Open the firm</button></td></tr>`).join('')}</tbody></table></div>`
+    : '<p class="empty">Every started company has had something finished on it.</p>'}`
+    + reviewGroup('In play with no recruiter named', r.stuck.no_recruiter,
+      (c) => `${tierChip(c.tier)} ${esc(c.name)} <span class="meta">${esc(c.status)}</span>`,
+      'Every company in play has a human attached to it.');
+
+  const sug = suggestions(r);
+  el('#next-week').innerHTML = sug.length ? `<div class="me-card"><h3>Next week</h3>
+    <p class="meta">Tick one to add it as a task for ${nextMonday()}.</p>
+    <ul class="next-list">${sug.map((x) => `<li><label><input type="checkbox" data-commit="${x.id}:${x.kind}">
+      ${esc(x.say)}</label></li>`).join('')}</ul></div>` : '';
+}
+
+click.reviewdays = (d) => { days = +d; return drawReview(); };
+
+change.commit = async (box) => {
+  if (!box.checked) return;
+  const [id, kind] = box.dataset.commit.split(':');
+  box.disabled = true;
+  await api('/api/tasks', { method: 'POST', body: JSON.stringify({ company_id: +id, kind, due: nextMonday() }) });
+  toast(`Added for ${nextMonday()}. It is on Today that day.`);
+  await state.redraw();
+};

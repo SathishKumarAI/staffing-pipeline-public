@@ -18,6 +18,7 @@ export function applyLook() {
   if (s.theme === 'light' || s.theme === 'dark') root.setAttribute('data-theme', s.theme);
   else root.removeAttribute('data-theme');
   root.dataset.motion = s.motion === 'off' ? 'off' : 'on';
+  root.dataset.density = s.density === 'compact' ? 'compact' : 'comfortable';
 }
 
 export async function loadSettings() {

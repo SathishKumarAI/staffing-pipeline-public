@@ -1,0 +1,34 @@
+/* board.css
+
+   Owns: the Board as redesign 03 has it (2026-12-19): the head row with the
+   tier filter and the hide switch, 280px sunk columns with a coloured stage
+   dot, the dashed drop zone, the folded "Empty, hidden" column, and the card's
+   red age, amber missing recruiter and Next/Move foot. Does not own dragging
+   (board.js) or the older card base (board-crm.css).
+
+   Imported after system.css. */
+
+.board-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.board-head .hint { margin: 0 auto 0 0; }
+.switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+
+#board .bcol { flex: 0 0 280px; width: 280px; background: var(--surface0); border-radius: var(--r-card);
+  padding: 10px; }
+#board .bcol h3 { display: flex; align-items: center; gap: 6px; font: 600 13.5px/1.3 var(--font-sans); }
+#board .bcol h3 .n { margin-left: auto; color: var(--overlay); font-weight: 500; }
+.stage-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--overlay); flex: none; }
+.stage-dot.s1 { background: var(--chart-2); } .stage-dot.s2 { background: var(--chart-3); }
+.stage-dot.s3, .stage-dot.s4 { background: var(--chart-4); }
+.stage-dot.s5, .stage-dot.s6 { background: var(--chart-1); }
+.drop-zone { border: 1.5px dashed var(--surface2); border-radius: var(--r-control); padding: 18px 12px;
+  text-align: center; color: var(--overlay); font-size: 12.5px; margin: 0; }
+#board .bcol-folded { flex-basis: 180px; width: 180px; }
+.folded-stage { padding: 8px; border-radius: var(--r-control); font-size: 12.5px; color: var(--subtext);
+  display: flex; justify-content: space-between; }
+.folded-stage.over, #board .bcol.over { outline: 2px dashed var(--accent); outline-offset: -2px; }
+
+#board .bcard { box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+#board .age.stale { color: var(--red); font-weight: 600; }
+#board .no-rec { color: var(--yellow); }
+.bcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
+.bmove { max-width: 92px; font-size: 12.5px; padding: 2px 4px; }

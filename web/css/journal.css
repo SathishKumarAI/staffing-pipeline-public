@@ -1,0 +1,24 @@
+/* journal.css
+
+   Owns: the Journal as redesign 02 has it (2026-12-19): the five-week
+   calendar, the day's count chips and the "What happened" timeline. Does not
+   own the list-and-page layout (late.css .docs-layout) or the card
+   (materials.css .me-card).
+
+   Imported after system.css. */
+
+.cal { display: grid; grid-template-columns: repeat(7, 18px); gap: 4px; margin: 6px 0 12px; }
+.cal-day { width: 18px; height: 18px; padding: 0; border: 1px solid var(--surface1);
+  border-radius: 4px; background: var(--mantle); cursor: pointer; }
+.cal-day.s1 { background: var(--accent-wash); }
+.cal-day.s2 { background: color-mix(in srgb, var(--accent) 45%, var(--mantle)); }
+.cal-day.s3 { background: var(--accent); }
+.cal-day.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.day-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.day-chip { background: var(--surface0); color: var(--text); font-weight: 500; }
+.happened { margin-top: 14px; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { padding: 6px 0; border-top: var(--hairline); }
+.timeline li:first-child { border-top: 0; }
+.k-task { color: var(--accent); } .k-contact { color: var(--yellow); }
+.k-applied { color: var(--blue); } .k-practised { color: var(--mauve); }

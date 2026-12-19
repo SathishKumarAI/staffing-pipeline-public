@@ -74,13 +74,13 @@
 
   /* Two faces. The sans is the interface; the serif is for the few lines that
      are read as sentences - a screen's headings and Today's opening line. */
-  --font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI",
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Cambria on Windows, not Sitka, Constantia or Georgia: those three draw
-     old-style figures, where a zero is the letter o, and the serif is used for
-     the lines that are mostly numbers. */
-  --font-serif: "Iowan Old Style", "Charter", "Cambria", "Palatino Linotype",
-    Georgia, serif;
+  /* The heading face. Since the 2026-12-19 redesign it is Space Grotesk, not a
+     serif, and the name stays because every rule reads it. Its fallbacks still
+     avoid Sitka, Constantia and Georgia: they draw old-style figures, where a
+     zero is the letter o, and headings here are mostly numbers. */
+  --font-serif: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
 
   /* One shadow, and it means "this floats over the page": the notice panel,
      the column picker, the toast. A resting surface is separated by its
@@ -149,20 +149,20 @@
     /* A card is LIGHTER than the page here, where in the dark theme it is
        also the lighter of the two. Same idea both ways - a card is a distinct
        surface - and the white ground is what buys the greys their contrast. */
-    --base: #f5f4ef; --mantle: #ffffff; --crust: #eae8e0;
-    --surface0: #eeece5; --surface1: #d9d6cb; --surface2: #bdb9ac;
-    --text: #1c1b18; --subtext: #504e47; --overlay: #68665e;
-    --accent: #1a6b52; --accent-hover: #135441; --on-accent: #ffffff;
-    --blue: #0a5cb0; --green: #1b6e3a; --yellow: #875a00; --peach: #a3480c;
-    --red: #b8221c; --mauve: #5e37b8; --teal: #0d6f6f;
+    --base: #f7f6f2; --mantle: #ffffff; --crust: #efede7;
+    --surface0: #efede7; --surface1: #dad8d0; --surface2: #c9c6bc;
+    --text: #1a1a18; --subtext: #5f5e58; --overlay: #6b6a63;
+    --accent: #1f5f4a; --accent-hover: #174a39; --on-accent: #ffffff;
+    --blue: #1d4ed8; --green: #1f5f4a; --yellow: #9a4a06; --peach: #9a4a06;
+    --red: #b42318; --mauve: #6b3a8c; --teal: #0d6f6f;
     /* Solved on the chip's own --surface0 ground, 11px bold, which is small
        text: each is the hue taken dark enough to clear 4.5:1 there. */
-    --tier1: #145c33; --tier2: #504e47; --tier3: #5630ad; --tier4: #96400a;
-    --tier1-bg: #e1f0e5; --tier2-bg: #eceae3; --tier3-bg: #ece6fa; --tier4-bg: #fae8dc;
+    --tier1: #1f5f4a; --tier2: #1d4ed8; --tier3: #6b3a8c; --tier4: #9a4a06;
+    --tier1-bg: #e7f0ec; --tier2-bg: #e8eefb; --tier3-bg: #f2eaf6; --tier4-bg: #fef3e2;
     --sel-bg: rgba(26,107,82,.2); --sel-fg: #1c1b18;
     --link-line: rgba(10,92,176,.35);
     --grid-line: rgba(28,27,24,.08);
-    --accent-wash: rgba(26,107,82,.1);
+    --accent-wash: #e7f0ec;
     --bar-bg: #f5f4ef;
     --fade-edge: rgba(234,232,224,.92);
     --danger-line: rgba(184,34,28,.4); --danger-wash: rgba(184,34,28,.07);
@@ -170,25 +170,25 @@
     --warn-wash: rgba(135,90,0,.06); --warn-line: rgba(135,90,0,.32);
     --warn-line-strong: rgba(135,90,0,.42);
     --ok-wash: rgba(27,110,58,.09); --ok-line: rgba(27,110,58,.3);
-    --chart-1: #176c41; --chart-2: #255fa4; --chart-3: #97510b; --chart-4: #ae658d;
+    --chart-1: #2b7a5e; --chart-2: #2563eb; --chart-3: #b9770e; --chart-4: #9b4f8f;
     --shadow-2: 0 2px 6px rgba(28,27,24,.08), 0 14px 32px rgba(28,27,24,.12);
-    --hairline: 1px solid rgba(28,27,24,.12);
+    --hairline: 1px solid #e6e4de;
   }
 }
 
 :root[data-theme="light"] {
-  --base: #f5f4ef; --mantle: #ffffff; --crust: #eae8e0;
-  --surface0: #eeece5; --surface1: #d9d6cb; --surface2: #bdb9ac;
-  --text: #1c1b18; --subtext: #504e47; --overlay: #68665e;
-  --accent: #1a6b52; --accent-hover: #135441; --on-accent: #ffffff;
-  --blue: #0a5cb0; --green: #1b6e3a; --yellow: #875a00; --peach: #a3480c;
-  --red: #b8221c; --mauve: #5e37b8; --teal: #0d6f6f;
-  --tier1: #145c33; --tier2: #504e47; --tier3: #5630ad; --tier4: #96400a;
-  --tier1-bg: #e1f0e5; --tier2-bg: #eceae3; --tier3-bg: #ece6fa; --tier4-bg: #fae8dc;
+  --base: #f7f6f2; --mantle: #ffffff; --crust: #efede7;
+  --surface0: #efede7; --surface1: #dad8d0; --surface2: #c9c6bc;
+  --text: #1a1a18; --subtext: #5f5e58; --overlay: #6b6a63;
+  --accent: #1f5f4a; --accent-hover: #174a39; --on-accent: #ffffff;
+  --blue: #1d4ed8; --green: #1f5f4a; --yellow: #9a4a06; --peach: #9a4a06;
+  --red: #b42318; --mauve: #6b3a8c; --teal: #0d6f6f;
+  --tier1: #1f5f4a; --tier2: #1d4ed8; --tier3: #6b3a8c; --tier4: #9a4a06;
+  --tier1-bg: #e7f0ec; --tier2-bg: #e8eefb; --tier3-bg: #f2eaf6; --tier4-bg: #fef3e2;
   --sel-bg: rgba(26,107,82,.2); --sel-fg: #1c1b18;
   --link-line: rgba(10,92,176,.35);
   --grid-line: rgba(28,27,24,.08);
-  --accent-wash: rgba(26,107,82,.1);
+  --accent-wash: #e7f0ec;
   --bar-bg: #f5f4ef;
   --fade-edge: rgba(234,232,224,.92);
   --danger-line: rgba(184,34,28,.4); --danger-wash: rgba(184,34,28,.07);
@@ -196,9 +196,9 @@
   --warn-wash: rgba(135,90,0,.06); --warn-line: rgba(135,90,0,.32);
   --warn-line-strong: rgba(135,90,0,.42);
   --ok-wash: rgba(27,110,58,.09); --ok-line: rgba(27,110,58,.3);
-  --chart-1: #176c41; --chart-2: #255fa4; --chart-3: #97510b; --chart-4: #ae658d;
+  --chart-1: #2b7a5e; --chart-2: #2563eb; --chart-3: #b9770e; --chart-4: #9b4f8f;
   --shadow-2: 0 2px 6px rgba(28,27,24,.08), 0 14px 32px rgba(28,27,24,.12);
-  --hairline: 1px solid rgba(28,27,24,.12);
+  --hairline: 1px solid #e6e4de;
 }
 
 :root[data-theme="dark"] { color-scheme: dark; }

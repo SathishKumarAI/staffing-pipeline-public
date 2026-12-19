@@ -5,11 +5,16 @@
    Started column would be a wall, not a board.
 
    Drag is HTML5 `draggable` plus `dragover`/`drop`, about a dozen lines and no
-   library. Every card also keeps its status <select>, so the board works with a
-   keyboard: dragging is the shortcut, not the only way. */
+   library. Every card also keeps its status <select> (shown as "Move"), so the
+   board works with a keyboard: dragging is the shortcut, not the only way.
+
+   Redesign 03 (2026-12-19): no count strip (the column heads carry the
+   counts), a tier filter, and empty stages folded into one narrow column
+   whose rows are still drop targets. Applied and Recruiter Contacted always
+   show, because they are the next places a firm goes. */
 
 import { api, avatar, el, esc, state, tierChip, toast } from '../core.js';
-import { change, click } from '../actions.js';
+import { change, changeById, click } from '../actions.js';
 import { drawStats } from '../stats.js';
 
 const stage = (n) => (n === null ? 'not started yet'
@@ -17,6 +22,13 @@ const stage = (n) => (n === null ? 'not started yet'
 // The same figure, as short as it can be said: the badge on the card. The
 // long form is its tooltip.
 const age = (n) => (n === null ? '–' : n === 0 ? 'today' : `${n}d`);
+const STALE_DAYS = 14;          // past this the age is red: the firm has stalled
+const ALWAYS = ['Applied', 'Recruiter Contacted'];
+const next = (c) => {
+  if (!c.contact_name) return 'Find a recruiter';
+  const i = state.statuses.indexOf(c.status);
+  return i >= 0 && i < state.statuses.length - 1 ? `Move to ${state.statuses[i + 1]}` : '';
+};
 
 function card(c) {
   return `
@@ -24,57 +36,53 @@ function card(c) {
       <div class="bcard-top">${tierChip(c.tier)}
         <button class="name-btn bcard-name" data-firm="${c.id}"
           title="Open ${esc(c.name)}'s record">${esc(c.name)}</button>
-        <span class="age" title="${esc(stage(c.days_in_stage))}">${age(c.days_in_stage)}</span></div>
+        <span class="age ${c.days_in_stage > STALE_DAYS ? 'stale' : ''}" title="${esc(stage(c.days_in_stage))}">${age(c.days_in_stage)}</span></div>
       <!-- Who you know there, or that you know nobody: a card with no name on
            it is a firm you cannot write to yet, and that is worth seeing. -->
       <div class="bcard-meta">${c.contact_name
         ? `<span class="person">${avatar(c.contact_name)}<span>${esc(c.contact_name)}${
             c.contacts_n > 1 ? ` <span class="meta">+${c.contacts_n - 1}</span>` : ''}</span></span>`
-        : '<span>no recruiter named</span>'}${c.quiet
+        : '<span class="no-rec">No recruiter named yet</span>'}${c.quiet
         ? ' <span class="warn">no reply</span>' : ''}</div>
       <!-- data-bstatus, not data-status: the Companies table owns that one and
            its handler redraws the table, which would leave this card sitting in
            its old column. A view owns its own controls. -->
-      <select data-bstatus="${c.id}" title="Move without dragging">${state.statuses.map((s) =>
-        `<option ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <div class="bcard-foot"><span class="meta">${next(c) ? `Next: ${esc(next(c))}` : ''}</span>
+      <select data-bstatus="${c.id}" class="bmove" title="Move without dragging"
+        aria-label="Move ${esc(c.name)} to a stage"><option value="" selected>Move</option>${state.statuses
+        .filter((s) => s !== c.status).map((s) => `<option>${s}</option>`).join('')}</select></div>
     </article>`;
 }
 
 export async function drawBoard() {
   const b = await api('/api/board');
+  const tier = el('#b-tier').value;
+  const hide = el('#b-hide').checked;
+  const cards = (s) => b.cards[s].filter((c) => !tier || String(c.tier) === tier);
   el('#board-count').textContent = b.in_play
-    ? 'Drag a card to another column, or use the stage menu on it.'
-    : 'Nothing in play yet — start a few companies on This week.';
+    ? `${b.in_play} firm${b.in_play === 1 ? '' : 's'} in play. Drag a card to move it, or use its Move menu.`
+    : 'Nothing in play yet. Start a few companies on This week.';
 
-  /* Every stage and its count in one strip, the way Greenhouse heads a
-     pipeline. The columns below scroll sideways and six of the eight fit at
-     1440px, so Offer and Closed sat past the fold with only a gradient saying
-     so. The strip always shows all eight, and a cell brings its column into
-     view. Counts are what is in each stage NOW: nothing here claims a firm
-     "passed through" a stage, because the app does not know that. */
-  el('#board-stages').innerHTML = b.columns.map((s) => `
-    <button class="stat ${b.cards[s].length ? '' : 'zero'}" data-stage="${esc(s)}"
-      title="Show the ${esc(s)} column">
-      <b>${b.cards[s].length}</b><span>${esc(s)}</span></button>`).join('');
-
-  el('#board').innerHTML = b.columns.map((s) => `
+  const shown = b.columns.filter((s) => !hide || cards(s).length || ALWAYS.includes(s));
+  const folded = b.columns.filter((s) => !shown.includes(s));
+  el('#board').innerHTML = shown.map((s, i) => `
     <section class="bcol" data-drop="${esc(s)}">
-      <h3>${esc(s)} <span class="n">${b.cards[s].length}</span></h3>
-      <div class="bcol-cards">${b.cards[s].map(card).join('')}</div>
-    </section>`).join('');
+      <h3><span class="stage-dot s${b.columns.indexOf(s)}"></span>${esc(s)} <span class="n">${cards(s).length}</span></h3>
+      <div class="bcol-cards">${cards(s).map(card).join('')
+        || '<p class="drop-zone">Drop a firm here when you reach this stage</p>'}</div>
+    </section>`).join('')
+    + (folded.length ? `<section class="bcol bcol-folded" aria-label="Empty stages, hidden">
+      <h3>Empty, hidden</h3>
+      ${folded.map((s) => `<div class="folded-stage" data-drop="${esc(s)}">${esc(s)} <span class="n">0</span></div>`).join('')}
+    </section>` : '');
 }
 
-/* Scrolls the board, not the page. scrollIntoView moved both, and slid the
-   strip you had just pressed under the sticky bar. */
-click.stage = (s) => {
-  const board = el('#board');
-  const col = [...board.children].find((c) => c.dataset.drop === s);
-  if (col) board.scrollTo({ left: col.offsetLeft - board.offsetLeft, behavior: 'smooth' });
-};
+for (const id of ['b-tier', 'b-hide']) changeById[id] = () => drawBoard();
 
 /* The keyboard path. Same PATCH the drag uses, so a status change logs itself
    in exactly one place no matter how it was made. */
 change.bstatus = async (t) => {
+  if (!t.value) return;
   await api(`/api/companies/${t.dataset.bstatus}`, {
     method: 'PATCH', body: JSON.stringify({ status: t.value }),
   });
@@ -102,7 +110,7 @@ el('#board').addEventListener('dragstart', (e) => {
 
 el('#board').addEventListener('dragend', (e) => {
   e.target.closest('[data-card]')?.classList.remove('dragging');
-  document.querySelectorAll('.bcol.over').forEach((x) => x.classList.remove('over'));
+  document.querySelectorAll('#board .over').forEach((x) => x.classList.remove('over'));
   dragging = null;
 });
 

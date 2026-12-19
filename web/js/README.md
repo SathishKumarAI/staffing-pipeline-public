@@ -14,7 +14,8 @@ is deliberately no index.html fallback for unmatched paths.
 | The icon before a section heading: which heading gets which | `headicons.js` |
 | The collapsible rail, the top bar, the breadcrumb, Settings, the verified-only switch | `chrome.js` |
 | The counts beside screens in the sidebar | `stats.js` |
-| The i in the top bar and beside a block, the manual, folding explanations away | `help.js` (the words are `../help.json`) |
+| The ? in the top bar and its side panel, the manual, folding explanations away | `help.js` (the words are `../help.json`) |
+| Which sidebar row lights for a screen with no row (Library, Settings tabs, Capture), and the tab strips | `shell.js` |
 | Going to another screen from a handler | `goTo` in `core.js` |
 | The notice centre | `notices.js` |
 | Ctrl+K: find a screen, a firm or a recruiter | `palette.js` |

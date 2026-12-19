@@ -1,0 +1,21 @@
+/* capture.css
+
+   Owns: Capture (the /paste screen) as redesign 09 has it (2026-12-19): the
+   paste box and its kind chips on the left, What I found on the right. Does
+   not own the found cards (late.css, panels.css) or the chip (system.css).
+
+   Imported after system.css. */
+
+.capture-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
+  align-items: start; }
+.capture-grid > * { min-width: 0; }
+.paste-kinds { margin-bottom: 10px; }
+.paste-kinds .chip[disabled] { opacity: .55; cursor: default; }
+.paste-kinds .chip[disabled][aria-pressed="true"] { opacity: 1; }
+.capture-out { background: var(--mantle); border: var(--hairline); border-radius: var(--r-card);
+  padding: 16px 18px; max-height: calc(100vh - 200px); overflow-y: auto; }
+.capture-out h2 { margin-top: 0; }
+@media (max-width: 1100px) {
+  .capture-grid { grid-template-columns: 1fr; }
+  .capture-out { max-height: none; }
+}

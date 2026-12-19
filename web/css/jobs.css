@@ -1,0 +1,24 @@
+/* jobs.css
+
+   Owns: Applications as redesign 12 has it (2026-12-19): the job list drawn
+   as a table (one summary row a job, a header row above), the stage badges,
+   and the Track a job dialog's width. Does not own a job's open body
+   (late.css, panels.css) or the dialog look (network.css .net-dialog).
+
+   Imported after system.css. */
+
+.job-list { background: var(--mantle); border: var(--hairline); border-radius: var(--r-card); overflow: hidden; }
+.job-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 110px 120px minmax(0, 1.2fr);
+  gap: 12px; align-items: center; padding: 10px 14px; }
+.job-head { background: var(--sidebar, var(--base)); font: 600 12px/1.2 var(--font-sans); color: var(--subtext); }
+.job-list details.job { border-top: var(--hairline); margin: 0; }
+.job-list details.job > summary { cursor: pointer; list-style: none; }
+.job-list details.job > summary::-webkit-details-marker { display: none; }
+.job-list details.job > summary:hover { background: var(--surface0); }
+.job-list .job-body { padding: 0 14px 14px; }
+.stage-badge.s-applied { background: var(--tier2-bg); color: var(--tier2); }
+.stage-badge.s-interviewing { background: var(--tier4-bg); color: var(--tier4); }
+.stage-badge.s-offer { background: var(--tier1-bg); color: var(--tier1); }
+.stage-badge.s-closed { background: var(--surface0); color: var(--overlay); }
+#job-dialog { width: min(680px, calc(100vw - 32px)); }
+@media (max-width: 900px) { .job-row { grid-template-columns: 1fr 1fr; } .job-head { display: none; } }

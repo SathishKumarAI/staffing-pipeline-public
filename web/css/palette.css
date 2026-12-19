@@ -1,0 +1,13 @@
+/* palette.css
+
+   Owns: the command palette as redesign 22 has it (2026-12-19): the route on a
+   screen's row and the keys at the foot. Does not own the dialog itself or the
+   rows (overlays.css).
+
+   Imported after system.css. */
+
+.pal-row .pal-route { margin-left: auto; color: var(--overlay); font-size: 12px;
+  font-variant-numeric: tabular-nums; }
+.pal-foot { margin: 0; padding: 8px 12px; border-top: var(--hairline); color: var(--overlay);
+  font-size: 12px; display: flex; gap: 4px; align-items: center; }
+.pal-foot kbd { font-size: 11px; }

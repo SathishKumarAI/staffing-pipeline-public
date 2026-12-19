@@ -45,6 +45,6 @@ export async function drawStats(view) {
     s.statuses_allowed.forEach((x) => stat.add(new Option(x, x)));
   }
   el('#status-counts').innerHTML = Object.entries(s.statuses)
-    .map(([name, n]) => `<button class="count ${n ? '' : 'zero'}" data-status-filter="${esc(name)}">
-        ${esc(name)} <b>${n}</b></button>`).join('');
+    .map(([name, n]) => `<button role="tab" class="count ${n ? '' : 'zero'}" data-status-filter="${esc(name)}"
+        aria-selected="${el('#f-status').value === name}">${esc(name)} <b>${n}</b></button>`).join('');
 }

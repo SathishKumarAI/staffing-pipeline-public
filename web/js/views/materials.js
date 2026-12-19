@@ -49,6 +49,9 @@ export async function drawProfile() {
       ? 'Nothing is blocking your first outreach.'
       : 'Recruiters ask for these in the first two minutes. Press one to go to its box.'}</p>`;
   countUp(el('#gaps [data-count]'));
+  /* The file's name, not its path: the path is for the reader on this machine. */
+  const path = profile.resume_path || '';
+  el('#me-resume-name').textContent = path ? `File: ${path.split(/[\\/]/).pop()}` : '';
   await drawSaved();
 
   /* The one optional dependency the app has, stated on the setup screen rather
@@ -241,17 +244,26 @@ clickById['copy-blurb'] = async () => {
   toast('Blurb copied.');
 };
 
-document.addEventListener('submit', async (e) => {
-  if (e.target.id !== 'profile-form') return;
-  e.preventDefault();
+async function save(form, quiet) {
   const body = {};
-  [...e.target.elements].forEach((f) => {
+  [...form.elements].forEach((f) => {
     if (!f.name) return;
     body[f.name] = f.type === 'checkbox' ? f.checked : f.value;
   });
   try {
     await api('/api/profile', { method: 'PUT', body: JSON.stringify(body) });
-    toast('Saved.');
+    if (!quiet) toast('Saved.');
+    el('#me-saved').textContent = `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
     await drawProfile();
   } catch (err) { toast(err.message, true); }
+}
+
+document.addEventListener('submit', async (e) => {
+  if (e.target.id !== 'profile-form') return;
+  e.preventDefault();
+  await save(e.target, false);
 });
+
+/* Redesign 15: the form saves itself when a field is left, like Settings. On
+   the form, not the document: a field elsewhere is not one of these. */
+el('#profile-form').addEventListener('change', () => save(el('#profile-form'), true));

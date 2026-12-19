@@ -361,12 +361,6 @@ table.facts { width: auto; min-width: 420px; }
   border-radius: var(--r-control); padding: 6px 9px; }
 .job-text > summary { cursor: pointer; color: var(--subtext); font-size: 13.5px; }
 
-/* --- today: the week's applications against a goal ------------------------------ */
-.today-goal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
-  margin-bottom: var(--sp-4); }
-.today-goal .bar-track { flex: 1; min-width: 160px; max-width: 420px; margin: 0; }
-.today-goal label { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-.today-goal input { width: 68px; }
 
 /* --- my materials: the rate calculator ----------------------------------------- */
 #pay-rows { display: grid; gap: 6px; margin-bottom: var(--sp-3); }

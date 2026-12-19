@@ -20,6 +20,7 @@ draw no screen; they hang off rows and records.
 | Friday's review | `review.js` |
 | The company table | `companies.js` |
 | The recruiter table, add-by-hand, drop and restore, the export link | `contacts.js` |
+| Recruiters' chips, Reach cell, row ⋯ menu and paging (markup only) | `contactlist.js` |
 | The imported CRM screen | `crm.js` |
 | Paste: the one box and the six kinds it draws | `paste.js` |
 | Applications: the add form, a job's stage, notes and interview rounds | `jobs.js` |

@@ -1,0 +1,27 @@
+/* playbook.css
+
+   Owns: Library > Playbook as redesign 18 has it (2026-12-19): the sections
+   as a sticky list at the left with counts, the items as rows with a chevron,
+   answers at a readable measure. Does not own the copy button (copy.js) or the
+   compare table (late.css).
+
+   Imported after system.css. */
+
+.pb-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+.pb-nav { position: sticky; top: 64px; display: flex; flex-direction: column; gap: 2px; }
+.pb-nav button { display: flex; justify-content: space-between; gap: 8px; text-align: left; border: 0;
+  background: transparent; padding: 7px 10px; border-radius: var(--r-control); color: var(--subtext);
+  font: 500 13px/1.3 var(--font-sans); cursor: pointer; }
+.pb-nav button:hover { background: var(--surface0); color: var(--text); }
+.pb-nav button.on { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.pb-nav .num { color: var(--overlay); }
+#pb-out { display: block; }
+#pb-out .pb-sec { break-inside: auto; max-width: 760px; }
+.pb-item > summary { list-style: none; cursor: pointer; display: flex; gap: 8px; align-items: baseline;
+  font-size: 15px; font-weight: 500; padding: 8px 0; }
+.pb-item > summary::-webkit-details-marker { display: none; }
+.pb-item > summary::before { content: "›"; color: var(--overlay); transition: transform .15s var(--ease);
+  display: inline-block; width: 10px; }
+.pb-item[open] > summary::before { transform: rotate(90deg); }
+.pb-body p, .pb-say p { max-width: 65ch; }
+@media (max-width: 1100px) { .pb-layout { grid-template-columns: 1fr; } .pb-nav { position: static; flex-direction: row; flex-wrap: wrap; } }

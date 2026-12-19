@@ -10,19 +10,23 @@ import { change, click } from '../actions.js';
 
 const sec = () => el('#view-network');
 
+/* Redesign 08 (2026-12-19): a table row a person, with what you learned on a
+   line of its own under them; the follow-up date red once it has passed. */
 function row(c, how, today) {
   const late = c.next_on && c.next_on <= today && !c.done;
-  return `<li class="log-item${c.done ? ' system' : ''}">
-    <span class="grow"><b>${c.profile_url ? `<a href="${esc(c.profile_url)}" target="_blank"
-      rel="noreferrer">${esc(c.name)}</a>` : esc(c.name)}</b>
-      <span class="meta">${esc(how[c.how] || c.how)}${c.company ? `, ${esc(c.company)}` : ''}${
-    c.met_on ? `, met ${esc(c.met_on)}` : ''}</span>
-      <textarea rows="2" data-netlearned="${c.id}" placeholder="What you learned, what they suggested"
-        aria-label="What you learned from ${esc(c.name)}">${esc(c.learned)}</textarea></span>
-    <label class="meta${late ? ' warn' : ''}">Next
-      <input type="date" data-netnext="${c.id}" value="${esc(c.next_on)}"></label>
-    <button class="ghost" data-netdone="${c.id}:${c.done ? 0 : 1}">${c.done ? 'Reopen' : 'Done'}</button>
-  </li>`;
+  return `<tr class="${c.done ? 'done-row' : ''}">
+    <th scope="row">${c.profile_url ? `<a href="${esc(c.profile_url)}" target="_blank"
+      rel="noreferrer">${esc(c.name)}</a>` : esc(c.name)}</th>
+    <td><span class="badge how">${esc(how[c.how] || c.how)}</span></td>
+    <td>${esc(c.company)}</td>
+    <td class="num">${esc(c.met_on)}</td>
+    <td><input type="date" class="${late ? 'late' : ''}" data-netnext="${c.id}" value="${esc(c.next_on)}"
+      aria-label="Next follow-up with ${esc(c.name)}"></td>
+    <td class="row-actions"><details class="row-menu"><summary aria-label="More for ${esc(c.name)}">⋯</summary>
+      <div class="menu"><button data-netdone="${c.id}:${c.done ? 0 : 1}">${c.done ? 'Reopen' : 'Mark done'}</button></div></details></td>
+  </tr>
+  <tr class="learned-row"><td colspan="6"><textarea rows="1" data-netlearned="${c.id}"
+    placeholder="What you learned, what they suggested" aria-label="What you learned from ${esc(c.name)}">${esc(c.learned)}</textarea></td></tr>`;
 }
 
 export async function drawNetwork() {
@@ -30,14 +34,23 @@ export async function drawNetwork() {
   const s = sec();
   s.querySelector('#net-how').innerHTML = Object.entries(r.how)
     .map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
-  s.querySelector('#net-head').innerHTML = `
-    <div class="stats"><div class="stat"><b>${r.open}</b><span>open ${r.open === 1 ? 'connection' : 'connections'}</span></div>
-    <div class="stat ${r.due ? 'warn' : 'zero'}"><b>${r.due}</b><span>${r.due === 1 ? 'follow-up' : 'follow-ups'} due</span>
+  s.querySelector('#net-head').innerHTML = `<div class="insight-stats net-stats">
+    <div class="stat-card"><span>Open connections</span><b>${r.open}</b><small>not marked done</small></div>
+    <div class="stat-card ${r.due ? 'is-red' : ''}"><span>Follow-ups due</span><b>${r.due}</b>
       <small>they are in Your day on Today</small></div></div>`;
   s.querySelector('#net-list').innerHTML = r.connections.length
-    ? `<ul class="log">${r.connections.map((c) => row(c, r.how, r.today)).join('')}</ul>`
-    : '<p class="empty">No one yet. Start with an alumnus of your school: the Playbook section "Make connections" has a message to send.</p>';
+    ? `<div class="scroll"><table class="net-table"><thead><tr><th>Name</th><th>How you know them</th>
+      <th>Works at</th><th>Met</th><th>Next follow-up</th><th class="row-actions"></th></tr></thead>
+      <tbody>${r.connections.map((c) => row(c, r.how, r.today)).join('')}</tbody></table></div>`
+    : `<div class="me-card net-empty"><h3>Start with an alumnus of your school.</h3>
+      <p class="meta">People who are not recruiters: alumni, ex-colleagues, referrals. Write down what
+        you learned and when to write again.</p>
+      <p><button class="btn-primary" data-netopen="1">Add a connection</button>
+        <button class="btn-secondary" data-goview="playbook">Open the message to send</button></p></div>`;
 }
+
+click.netopen = () => sec().querySelector('#net-dialog').showModal();
+click.netclose = () => sec().querySelector('#net-dialog').close();
 
 click.netadd = async () => {
   const s = sec();
@@ -50,6 +63,7 @@ click.netadd = async () => {
   ['#net-name', '#net-company', '#net-url', '#net-met', '#net-next'].forEach((id) => {
     s.querySelector(id).value = '';
   });
+  sec().querySelector('#net-dialog').close();
   toast('Added.');
   await drawNetwork();
 };

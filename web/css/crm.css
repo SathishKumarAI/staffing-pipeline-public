@@ -1,0 +1,26 @@
+/* crm.css
+
+   Owns: CRM import as redesign 10 has it (2026-12-19): the funnel band with
+   its ? notes, the group switch and More menu, and the row's mini bar.
+   Does not own the table base (lists.css), the reach cell and row menu
+   (contacts.css) or the switch (system.css .seg).
+
+   Imported after system.css. */
+
+.funnel-band { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
+  padding: 14px 16px; background: var(--mantle); border: var(--hairline); border-radius: var(--r-card); }
+.funnel-step { display: flex; align-items: baseline; gap: 6px; }
+.funnel-step b { font: 600 22px/1 var(--font-serif); }
+.funnel-step span { color: var(--subtext); font-size: 13px; }
+.funnel-step.is-ok b { color: var(--accent); }
+.funnel-band .arrow { color: var(--overlay); }
+.funnel-side { display: flex; gap: 16px; margin-left: auto; padding-left: 16px; border-left: var(--hairline); }
+.funnel-side b { font-size: 16px; }
+.funnel-step .q { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
+  border: 1px solid var(--surface2); font: 600 10px/1 var(--font-sans); color: var(--overlay); cursor: help; }
+#crm-tiers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+#crm-rows .sub { display: block; color: var(--subtext); font-size: 12.5px; margin-left: 34px; }
+.mini-bar { display: inline-block; width: 48px; height: 6px; border-radius: 3px; background: var(--surface0);
+  vertical-align: middle; overflow: hidden; }
+.mini-bar span { display: block; height: 100%; background: var(--accent); }
+.mini-bar.warn span { background: var(--yellow); } .mini-bar.thin span { background: var(--red); }

@@ -1,0 +1,15 @@
+/* review.css
+
+   Owns: Review as redesign 05 has it (2026-12-19): the three What moved
+   cards, the stuck tables, and the Next week card. Does not own the period
+   switch (system.css .seg) or the card grid (insights-grid.css).
+
+   Imported after system.css. */
+
+.review-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.review-stats .link-btn { margin-top: 6px; }
+.stuck-table tbody th { text-align: left; font-weight: 600; }
+.stuck-table .bad { color: var(--red); font-weight: 600; }
+#next-week { margin-top: 20px; max-width: 640px; }
+.next-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.next-list li { padding: 6px 0; }

@@ -84,3 +84,12 @@ def test_reading_writes_nothing_and_an_empty_or_huge_paste_is_refused(client):
     assert len(client.get("/api/companies").json()) == 2
     assert client.post("/api/paste/smart", json={"text": " "}).status_code == 400
     assert client.post("/api/paste/smart", json={"text": "x" * 20_001}).status_code == 400
+
+
+def test_a_chip_forces_one_of_the_three_kinds_read_from_the_text_and_nothing_else(client):
+    one_person = "Dana Lee\nTechnical Recruiter\nAcme Staffing\ndana@acme.test"
+    forced = client.post("/api/paste/smart", json={"text": one_person, "as": "firms"}).json()
+    assert forced["kind"] == "firms" and forced["why"] == "you asked for it"
+    for bad in ("reply", "invite", "person", "everything"):
+        r = client.post("/api/paste/smart", json={"text": one_person, "as": bad})
+        assert r.status_code == 400, bad

@@ -130,19 +130,8 @@ dialog.record .drafts { margin-left: 0; }
 #help-body dl { margin: 0; }
 #help-body dt { font-weight: 600; margin-top: var(--sp-2); }
 #help-body dd { margin: 0; color: var(--subtext); }
-/* Small and quiet: it is there when you want it and not a second heading. */
-.help-i { border: 0; background: transparent; padding: 2px; margin-left: 4px;
-  color: var(--overlay); vertical-align: middle; border-radius: 50%; line-height: 0; }
-.help-i .ic { width: 16px; height: 16px; }
-.help-i:hover { color: var(--accent); background: var(--grid-line); }
-
-/* An explanation folded away by help.js; its words are behind the i. */
+/* An explanation folded away by help.js; its words are in the ? panel. */
 .hint.folded { display: none; }
-/* The i for a block that has no heading: a thin row above it, at the right. */
-/* No height of its own: the i sits in the gap the block already has above it.
-   As a row it cost 20px a block and read as a stray mark. */
-.help-at { position: relative; height: 0; }
-.help-at .help-i { position: absolute; right: 0; bottom: 2px; }
 
 /* A line in a firm's record: a submission, a kept job post. */
 .sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;

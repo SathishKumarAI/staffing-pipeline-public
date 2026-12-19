@@ -152,6 +152,8 @@ export async function showFirm(id) {
       ? `Set: ${esc(c.board_type)}, ${esc(c.board_slug)}.`
       : c.board_checked ? `Their careers page names none, checked ${esc(c.board_checked)}.`
         : 'Not set, and their careers page has not been read.'}</p>
+    ${c.board_type ? `<p><button data-jobs="${c.id}" class="ghost">Open roles ▸</button></p>
+      <div data-jobs-out="${c.id}"></div>` : ''}
     <div class="log-form">
       <input data-boardurl size="38" aria-label="Job board address"
         placeholder="Paste a Greenhouse, Lever, Ashby or SmartRecruiters address">
