@@ -1,0 +1,11 @@
+// The static demo on Cloudflare: a Worker that serves site/, which
+// scripts/build_static_demo.py writes. Deploy with `npx wrangler deploy`.
+// Any path that is not a file gets index.html, so /today stays /today.
+{
+  "name": "staffing-pipeline-demo",
+  "compatibility_date": "2026-09-18",
+  "assets": {
+    "directory": "site",
+    "not_found_handling": "single-page-application"
+  }
+}
