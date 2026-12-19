@@ -29,11 +29,11 @@
      --surface0  a control, a chip --surface1  a control's edge
      --text / --subtext / --overlay   ink, in three strengths, all small-text safe
 
-   The type stack is the platform's own, deliberately. A webfont means a request
-   to somebody else's server every time this page opens, which would tell them
-   you are running a job search - on an app whose whole promise is that nothing
-   leaves the machine. The font is the thing that gives way, not the promise.
-   So the serif used for headings is whichever good one the machine already has.
+   The two faces are Inter and Space Grotesk, BUNDLED in ../fonts/ (css/fonts.css)
+   since the 2026-12-19 redesign. A font service would be a request to somebody
+   else's server every time this page opens, which would tell them you are
+   running a job search - on an app whose whole promise is that nothing leaves
+   the machine. Bundling keeps the promise and gives the owner the look.
 
    Depth is offset plus blur, never a coloured halo: light comes from above, so
    shadows fall below. */
