@@ -44,6 +44,8 @@ VISAS = {"citizen": "US citizen or green card", "f1": "F-1 student", "cpt": "F-1
          "other": "Something else"}
 THEMES = {"light": "Light", "dark": "Dark", "system": "Follow this computer"}
 MOTION = {"on": "On (lists arrive item by item after a press)", "off": "Off"}
+# Table row height (redesign 21). Compact is for a long list on a small screen.
+DENSITY = {"comfortable": "Comfortable", "compact": "Compact"}
 
 _TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
@@ -103,6 +105,7 @@ FIELDS: dict[str, tuple[Any, Any]] = {
     "visa": ("opt", _one_of(VISAS)),
     "theme": ("light", _one_of(THEMES)),
     "motion": ("on", _one_of(MOTION)),
+    "density": ("comfortable", _one_of(DENSITY)),
     "plan_start": ("09:00", _time),
     "plan_hours": (4, _number(1, 12)),
     "week_goal": (0, _number(0, 99, whole=True)),
@@ -134,7 +137,7 @@ def check(changes: dict[str, Any]) -> dict[str, Any]:
 def choices() -> dict[str, dict[str, str]]:
     """The labels the Settings page shows, from the same lists the checks use."""
     return {"level": {k: v["label"] for k, v in LEVELS.items()}, "degree": DEGREES,
-            "visa": VISAS, "theme": THEMES, "motion": MOTION}
+            "visa": VISAS, "theme": THEMES, "motion": MOTION, "density": DENSITY}
 
 
 def level(name: str) -> dict[str, Any]:

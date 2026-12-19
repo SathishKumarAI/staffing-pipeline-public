@@ -59,9 +59,14 @@ const text = (it) => JSON.stringify({ ...it, sources: undefined }).toLowerCase()
 
 function render() {
   const q = el('#pb-q').value.trim().toLowerCase();
-  el('#pb-sections').innerHTML = [{ id: '', title: 'Everything' }, ...book.sections]
-    .map((s) => `<button class="count ${s.id === section ? '' : 'zero'}"
-      data-pbsection="${esc(s.id)}">${esc(s.title)}</button>`).join('');
+  /* Redesign 18 (2026-12-19): the sections as a list at the left with how
+     many items each holds that match the search, in place of wrapping tabs. */
+  const hits = (s) => s.items.filter((it) => DRAW[it.kind] && (!q || text(it).includes(q))).length;
+  const total = book.sections.reduce((n, s) => n + hits(s), 0);
+  el('#pb-sections').innerHTML = [{ id: '', title: 'Everything', n: total },
+    ...book.sections.map((s) => ({ id: s.id, title: s.title, n: hits(s) }))]
+    .map((s) => `<button class="${s.id === section ? 'on' : ''}" aria-current="${s.id === section}"
+      data-pbsection="${esc(s.id)}"><span>${esc(s.title)}</span><span class="num">${s.n}</span></button>`).join('');
   let shown = 0;
   el('#pb-out').innerHTML = book.sections
     .filter((s) => !section || s.id === section)

@@ -14,60 +14,72 @@ import { api, el, esc, state, toast } from '../core.js';
 import { change, changeById, click } from '../actions.js';
 import { saveSettings } from '../settings.js';
 
-// [key, label, hint, icon]. Choices come from the server's own lists.
-const CHOICES = [
-  ['level', 'Jobs you apply for', 'A title outside this is never kept from a job board.', 'i-roles'],
-  ['degree', 'Your highest degree, finished or in progress', '', 'i-playbook'],
-  ['visa', 'Your work status in the US', 'Used by Status, Strategy and the checklist.', 'i-status'],
-  ['theme', 'How the app looks', '', 'i-theme'],
-  ['motion', 'Motion', 'Off is the same as your computer asking for less motion.', 'i-activity'],
-];
-// [key, label, input attributes, icon]
-const INPUTS = [
-  ['plan_start', 'Your day starts at', 'type="time"', 'i-today'],
-  ['plan_hours', 'Hours a day for the search', 'type="number" min="1" max="12" step="0.5"', 'i-today'],
-  ['week_goal', 'Applications a week (0 is no goal)', 'type="number" min="0" max="99" step="1"', 'i-jobs'],
-  ['program_end', 'Program end date (from your I-20)', 'type="date"', 'i-status'],
-  ['opt_end', 'OPT or STEM OPT card ends', 'type="date"', 'i-status'],
-  ['unemployed_days', 'Unemployment days used', 'type="number" min="0" max="150" step="1"', 'i-status'],
-];
-const NUMBERS = new Set(['plan_hours', 'week_goal', 'unemployed_days']);
-
-const icon = (id) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#${id}"/></svg>`;
-
-// A hint is behind an info icon: hold the pointer on it, or focus it, to read it.
-const info = (text) => (text ? ` <span class="info-tip" tabindex="0" role="note" title="${esc(text)}"
-  aria-label="${esc(text)}">${icon('i-info')}</span>` : '');
-
-function choiceRow([key, label, hint, ic]) {
-  const opts = state.choices[key];
-  return `<label class="set-field">${icon(ic)}<span>${esc(label)}${info(hint)}</span>
-    <select data-settingfield="${key}">${Object.entries(opts).map(([v, l]) => `
-      <option value="${esc(v)}"${state.settings[key] === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}
-    </select><em class="set-saved" data-savedfor="${key}" aria-live="polite"></em></label>`;
-}
-
-function inputRow([key, label, attrs, ic]) {
-  return `<label class="set-field">${icon(ic)}<span>${esc(label)}</span>
-    <input ${attrs} data-settingfield="${key}" value="${esc(state.settings[key])}">
-    <em class="set-saved" data-savedfor="${key}" aria-live="polite"></em></label>`;
-}
-
-export async function drawSettingsPage() {
-  const s = state.settings;
-  el('#set-welcome').innerHTML = s.asked ? ''
-    : `<p class="set-welcome">${icon('i-info')} Welcome. Answer what applies; each one is saved
-       as you change it, and every screen uses it at once.</p>`;
-  // Four groups in two columns: the page was one 1.5-screen column (2026-12-19).
-  el('#set-fields').innerHTML = `<div class="two-col">
-    <div><h2>You and your search</h2>${CHOICES.slice(0, 3).map(choiceRow).join('')}
-      <h2>The look</h2>${CHOICES.slice(3).map(choiceRow).join('')}</div>
-    <div><h2>Your day</h2>${INPUTS.slice(0, 3).map(inputRow).join('')}
-      <h2>Status dates (F-1)</h2>${INPUTS.slice(3).map(inputRow).join('')}</div></div>`;
-  // Opening this page is answering the first-open questions.
-  if (!s.asked) await saveSettings({ asked: true });
-}
-
+/* Redesign 21 (2026-12-19): vertical tabs at the left (Profile, Your day,
+   Appearance, Data, Tools); each tab one column of rows, the label and its
+   helper on the left and the control on the right. The Status dates are on
+   Status alone now: this page links there instead of holding a second copy. */
+// [key, label, hint]. Choices come from the server's own lists.
+const CHOICES = {
+  level: ['Jobs you apply for', 'A title outside this is never kept from a job board.'],
+  degree: ['Your highest degree', 'Finished or in progress.'],
+  visa: ['Your work status in the US', 'Used by Status, Strategy and the checklist.'],
+  theme: ['How the app looks', ''],
+  motion: ['Motion', 'Off is the same as your computer asking for less motion.'],
+  density: ['Density', 'Compact fits more table rows on a screen.'],
+};
+// [key, label, hint, input attributes]
+const INPUTS = {
+  plan_start: ['Your day starts at', 'Your day on Today starts here.', 'type="time"'],
+  plan_hours: ['Hours a day for the search', 'Your day fills this many hours.', 'type="number" min="1" max="12" step="0.5"'],
+  week_goal: ['Applications a week', '0 is no goal. Today and Strategy measure against it.', 'type="number" min="0" max="99" step="1"'],
+};
+const NUMBERS = new Set(['plan_hours', 'week_goal', 'unemployed_days']);
+const TABS = [['profile', 'Profile'], ['day', 'Your day'], ['look', 'Appearance'], ['data', 'Data'], ['tools', 'Tools']];
+let tab = 'profile';
+
+const icon = (id) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+const row = (label, hint, control, key = '') => `<div class="set-row"><div><b>${esc(label)}</b>
+  ${hint ? `<small>${esc(hint)}</small>` : ''}</div><div class="set-ctl">${control}
+  ${key ? `<em class="set-saved" data-savedfor="${key}" aria-live="polite"></em>` : ''}</div></div>`;
+
+function choiceRow(key) {
+  const [label, hint] = CHOICES[key];
+  return row(label, hint, `<select data-settingfield="${key}" aria-label="${esc(label)}">${Object.entries(state.choices[key] || {})
+    .map(([v, l]) => `<option value="${esc(v)}"${state.settings[key] === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`, key);
+}
+
+function inputRow(key) {
+  const [label, hint, attrs] = INPUTS[key];
+  return row(label, hint, `<input ${attrs} data-settingfield="${key}" aria-label="${esc(label)}" value="${esc(state.settings[key])}">`, key);
+}
+
+function showTab(name) {
+  tab = name;
+  document.querySelectorAll('#set-tabs [data-settab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.settab === name)));
+  document.querySelectorAll('#view-settings [data-setpane]').forEach((p) => { p.hidden = p.dataset.setpane !== name; });
+}
+
+export async function drawSettingsPage() {
+  const s = state.settings;
+  el('#set-welcome').innerHTML = s.asked ? ''
+    : `<p class="set-welcome">${icon('i-info')} Welcome. Answer what applies; each one is saved
+       as you change it, and every screen uses it at once.</p>`;
+  el('#set-tabs').innerHTML = TABS.map(([k, label]) =>
+    `<button role="tab" data-settab="${k}" aria-selected="${k === tab}">${label}</button>`).join('');
+  el('#set-fields').innerHTML = `
+    <div data-setpane="profile">${['level', 'degree', 'visa'].map(choiceRow).join('')}
+      ${row('Status dates', 'Your program end, OPT card end and unemployment days are kept on Status.',
+    '<button class="btn-secondary" data-goview="status">Open Status</button>')}</div>
+    <div data-setpane="day" hidden>${Object.keys(INPUTS).map(inputRow).join('')}</div>
+    <div data-setpane="look" hidden>${['theme', 'motion', 'density'].map(choiceRow).join('')}</div>`;
+  showTab(tab);
+  // Opening this page is answering the first-open questions.
+  if (!s.asked) await saveSettings({ asked: true });
+}
+
+click.settab = (name) => showTab(name);
+
 change.settingfield = async (field) => {
   const key = field.dataset.settingfield;
   const value = NUMBERS.has(key) ? Number(field.value) : field.value;

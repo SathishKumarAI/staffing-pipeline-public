@@ -59,9 +59,9 @@ STATUS_OPEN = STATUSES[:-1]
 # to catch a renamed file, so 404 is the only thing that tells you. Adding a
 # screen means this list, `DRAW` in web/js/main.js, and a
 # `<section id="view-…">` in index.html; a test pins the three together.
-VIEWS = ["today", "journal", "board", "queue", "review", "companies", "contacts", "network",
-         "paste", "crm", "roles", "jobs", "insights", "strategy", "me", "status", "practice",
-         "playbook", "docs", "activity", "settings"]
+VIEWS = ["today", "board", "queue", "journal", "review", "companies", "contacts", "network",
+         "roles", "jobs", "insights", "strategy", "me", "practice", "status", "docs",
+         "playbook", "settings", "activity", "crm", "paste"]
 
 # --- jobs you are going for --------------------------------------------------
 # In order: a job only moves forward by itself (a round moves it to

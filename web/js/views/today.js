@@ -1,15 +1,17 @@
 /* What to do now, and who stopped answering.
 
-   Three zones: the count, the work, the silence. The third is the reason this
+   Redesign 01 (2026-12-19): the actions, four stat cards, Your day beside the
+   work, and the work in four segments (Late, Today, Coming up, Gone quiet).
+
+   Three kinds of thing: the count, the work, the silence. The third is the reason this
    screen exists — overdue tasks already appear on the queue, but a firm you
    wrote to eleven days ago that never replied appears on no list at all,
    because there is nothing queued against it. You did your part. */
 
 import { ago, api, daysSince, el, esc, state, tierChip, toast } from '../core.js';
-import { changeById, click } from '../actions.js';
+import { click } from '../actions.js';
 import { taskCard } from './taskcard.js';
 import { drawPlan } from './plan.js';
-import { saveSettings } from '../settings.js';
 import './research.js';        // registers the Signal panel's actions
 
 /* Tasks in the order the API gave them, gathered under the firm they belong to.
@@ -83,7 +85,7 @@ function block(title, tasks, kinds, cls, emptyLine) {
   // you are actually deciding between this morning.
   // A name and no number: the count cards above already say how many and
   // across how many firms, and said twice it is one fact read as two.
-  return `<h3 class="${cls || ''}">${esc(title)}</h3>
+  return `${title ? `<h3 class="${cls || ''}">${esc(title)}</h3>` : ''}
           ${firms.map((g, i) => `<details class="firm"
               data-firmkey="${cls || 'today'}:${g[0].company_id}"
               ${isOpen(`${cls || 'today'}:${g[0].company_id}`, cls ? i : 0) ? 'open' : ''}>
@@ -94,57 +96,46 @@ function block(title, tasks, kinds, cls, emptyLine) {
 
 const LATE_DAYS = 14;      // past this, a task is not late: it was dropped
 
-/* The four counts. Each is a button to its part of the screen. */
+/* The four stat cards. Overdue, late and quiet each open their segment; the
+   applications card is the week against the goal you set on Settings. */
+const s = (k) => (k === 1 ? '' : 's');
 function counts(t) {
   const firms = new Set(t.overdue.map((x) => x.company_id)).size;
-  const card = (n, label, note, to, cls = '') => `<button class="stat ${cls} ${n ? '' : 'zero'}"
-    data-todaygo="${to}"><b>${n}</b><span>${label}</span><small>${note}</small></button>`;
-  return `<div class="stats today-stats">
-    ${card(t.overdue.length, 'late', firms ? `across ${firms} firm${firms === 1 ? '' : 's'}` : 'nothing is late', 'today-work', t.overdue.length ? 'warn' : '')}
-    ${card(t.today.length, 'due today', t.today.length ? 'do these first' : 'nothing new today', 'today-work')}
-    ${card(t.soon.length, 'coming up', 'in the next three days', 'today-soon')}
-    ${card(t.quiet.length, 'gone quiet', t.quiet.length ? 'wrote, no answer' : 'nobody is silent', 'today-quiet')}
+  const want = state.settings.week_goal || 0;
+  const card = (n, label, note, seg, cls = '') => `<button class="stat-card ${cls}"
+    data-todayseg="${seg}"><span>${label}</span><b>${n}</b><small>${note}</small></button>`;
+  return `<div class="today-stats">
+    ${card(t.overdue.length, 'Overdue', firms ? `across ${firms} firm${s(firms)}` : 'nothing is late', 'late', t.overdue.length ? 'is-red' : '')}
+    <div class="stat-card" title="Since Monday ${esc(t.week.from)}: Apply tasks finished, and jobs marked applied.">
+      <span>Applications this week</span><b>${t.week.applied}<em> / ${want || 'no goal'}</em></b>
+      ${want ? `<span class="bar-track"><span class="bar-fill" style="width:${Math.min(100, (t.week.applied / want) * 100)}%"></span></span>`
+    : '<button class="link-btn" data-goview="settings">Set a weekly goal</button>'}</div>
+    ${card(t.soon.length, 'Coming up', 'in the next three days', 'soon')}
+    ${card(t.quiet.length, 'Gone quiet', t.quiet.length ? 'wrote, no answer' : 'nobody is silent', 'quiet')}
   </div>`;
 }
-
-/* Applications sent since Monday, against a number you set. The count is the
-   server's (Apply tasks finished, and jobs first marked applied); the goal is
-   a setting (`week_goal`), the same as in Your answers. With no goal it is
-   one line and no bar: a bar with no target measures nothing. */
-const GOAL_MAX = 99;
-const weekGoal = () => state.settings.week_goal || 0;
-function goal(week) {
-  const want = weekGoal();
-  const n = week.applied;
-  const s = (k) => (k === 1 ? '' : 's');
-  return `<div class="today-goal" title="Since Monday ${esc(week.from)}: Apply tasks finished, and jobs marked applied.">
-    <span class="goal-say">${want
-    ? `<b>${n}</b> of ${want} application${s(want)} this week${n >= want ? '. Goal met.' : ''}`
-    : `<b>${n}</b> application${s(n)} sent this week`}</span>
-    ${want ? `<span class="bar-track tall"><span class="bar-fill"
-      style="width:${Math.min(100, (n / want) * 100)}%;background:var(--accent)"></span></span>` : ''}
-    <label class="meta">Weekly goal <input id="week-goal" type="number" min="0" max="${GOAL_MAX}"
-      value="${want || ''}" placeholder="none" aria-label="Applications to send each week"></label>
-  </div>`;
-}
-
-changeById['week-goal'] = async (input) => {
-  const n = input.value.trim() === '' ? 0 : Number(input.value);
-  if (!Number.isInteger(n) || n < 0 || n > GOAL_MAX) {
-    return toast(`A weekly goal is a whole number from 0 to ${GOAL_MAX}. 0 is no goal.`, true);
-  }
-  await saveSettings({ week_goal: n });
-  toast(n ? `Goal: ${n} a week.` : 'No weekly goal.');
-  await state.redraw();
-};
 
 /* Today's "Spread the old ones" button. It sits in Your day's bar (plan.js),
    which replaced the one-task Start here bar: the plan's first block is that
    task, so naming it twice broke "say it once". */
 function spread(t) {
   const stale = t.overdue.filter((x) => daysSince(x.due_date) > LATE_DAYS);
-  return stale.length >= 5 ? `<button class="ghost" data-spread="${stale.map((x) => x.id).join(',')}"
-      title="Gives each firm's late tasks a day of its own over the next two weeks, one firm a day. Each firm's history says so.">Spread the ${stale.length} old ones over two weeks</button>` : '';
+  return stale.length >= 5 ? `<button class="btn-secondary" data-spread="${stale.map((x) => x.id).join(',')}"
+      title="Gives each firm's late tasks a day of its own over the next two weeks, one firm a day. Each firm's history says so.">Spread ${stale.length} overdue over 2 weeks</button>` : '';
+}
+
+/* Which segment of the work is showing. Kept across redraws (Done redraws). */
+let seg = null;
+const SEGS = [['late', 'Late', 'overdue'], ['today', 'Today', 'today'], ['soon', 'Coming up', 'soon'],
+  ['quiet', 'Gone quiet', 'quiet']];
+function showSeg(name) {
+  seg = name;
+  document.querySelectorAll('#today-seg button').forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.dataset.todayseg === name)));
+  document.querySelectorAll('#view-today [data-pane]').forEach((p) => {
+    p.hidden = !p.dataset.pane.split(' ').includes(name);
+  });
+  document.querySelectorAll('#today-work [data-part]').forEach((p) => { p.hidden = p.dataset.part !== name; });
 }
 
 export async function drawToday() {
@@ -152,15 +143,18 @@ export async function drawToday() {
   const n = t.overdue.length + t.today.length;
 
   if (document.querySelector('#today-work details.firm')) remember();
+  el('#today-actions').innerHTML = `${spread(t)}
+    <button class="btn-primary" data-startday="1">Start my day</button>`;
   el('#today-counts').innerHTML = counts(t);
-  el('#today-goal').innerHTML = goal(t.week);
-  await drawPlan(spread(t));
+  await drawPlan();
 
+  el('#today-seg').innerHTML = SEGS.map(([k, name, list]) =>
+    `<button data-todayseg="${k}">${name} <span class="num">${t[list].length}</span></button>`).join('');
+  const nothing = `<p class="empty">Nothing is due.
+        <button class="ghost" data-goview="queue">Start some on This week</button></p>`;
   el('#today-work').innerHTML =
-    block('Late', t.overdue, t.kinds, 'overdue')
-    + block('Due today', t.today, t.kinds)
-    + (n ? '' : `<p class="empty">Nothing is due.
-        <button class="ghost" data-view="queue">Start some on This week</button></p>`);
+    `<div data-part="late">${block('', t.overdue, t.kinds, 'overdue') || (n ? '<p class="empty">Nothing is late.</p>' : nothing)}</div>
+     <div data-part="today">${block('', t.today, t.kinds) || (n ? '<p class="empty">Nothing new is due today.</p>' : nothing)}</div>`;
 
   /* Not due yet, so not in the main column and not a full card: a line each,
      the firm's name opening its record, where Draft, Later and Done all are.
@@ -200,6 +194,7 @@ export async function drawToday() {
         <li class="log-panel" data-signal-out="company:${c.id}" hidden></li>`).join('')}</ul>`
     : `<p class="empty">Nobody is waiting on you — every firm you wrote to has
        either answered or was written to inside the last ${t.quiet_days} days.</p>`;
+  showSeg(seg || (t.overdue.length ? 'late' : 'today'));
 }
 
 // "Done" is registered once, in queue.js, and redraws whichever view is on
@@ -219,13 +214,23 @@ click.closefirm = async (id, b) => {
   await state.redraw();
 };
 
-click.todaygo = (id) => el(`#${id}`).scrollIntoView({ block: 'start', behavior: 'smooth' });
+click.todayseg = (name) => showSeg(name);
+
+/* Start my day: to the block for now, or the first one, and mark it. */
+click.startday = () => {
+  const b = el('#today-focus .plan-now') || el('#today-focus .plan li');
+  if (!b) return toast('Nothing is planned today.');
+  b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  b.classList.add('pointed');
+  setTimeout(() => b.classList.remove('pointed'), 2200);
+};
 
 /* Opens the firm that holds the task, scrolls to the task, and marks it for a
    moment so the eye lands on the row and not on the card. */
 click.todayfirst = (taskId) => {
   const row = document.querySelector(`#today-work [data-done="${taskId}"]`)?.closest('.card');
   if (!row) return;
+  showSeg(row.closest('[data-part]')?.dataset.part || 'late');
   row.closest('details').open = true;
   row.scrollIntoView({ block: 'center', behavior: 'smooth' });
   row.classList.add('pointed');

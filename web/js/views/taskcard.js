@@ -53,6 +53,10 @@ export const taskCard = (t, kinds, { cls = '', due, firm = true } = {}) => {
       : '');
   return `
   <div class="card ${cls}">
+    <!-- Ticking is Done (redesign 01): one decision, one control. It keeps
+         data-done so Today's "Go to it" still finds the row. -->
+    <input type="checkbox" class="done-box" data-done="${t.id}"
+      aria-label="Done: ${esc(kinds[t.kind] || t.kind)}${firm ? ` at ${esc(t.company)}` : ''}">
     ${firm ? tierChip(t.tier) : ''}
     <div class="grow">
       <div class="name">${firm ? `${esc(t.company)} — ` : ''}${esc(kinds[t.kind] || t.kind)}</div>
@@ -67,13 +71,12 @@ export const taskCard = (t, kinds, { cls = '', due, firm = true } = {}) => {
          and the firm's history says so. A select, so it works from the
          keyboard; the options are the four waits that are honest. -->
     <select class="chip" data-snooze="${t.id}" aria-label="Put this task off" title="Put this task off">
-      <option value="">Later</option>
+      <option value="">Snooze</option>
       <option value="1">Tomorrow</option>
       <option value="3">In 3 days</option>
       <option value="7">In a week</option>
       <option value="14">In 2 weeks</option>
     </select>
-    <button data-done="${t.id}">Done</button>
   </div>
   ${DRAFTABLE[t.kind] ? `<div class="drafts" data-drafts="${t.id}" hidden></div>` : ''}`;
 };

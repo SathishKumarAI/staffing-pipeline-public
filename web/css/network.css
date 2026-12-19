@@ -1,0 +1,20 @@
+/* network.css
+
+   Owns: Network as redesign 08 has it (2026-12-19): the two stat cards, the
+   table with what you learned on its own line, the late follow-up date, the
+   add dialog and the empty card. Does not own the row menu (contacts.css) or
+   the stat card (system.css).
+
+   Imported after system.css. */
+
+.net-stats { grid-template-columns: repeat(2, minmax(0, 240px)); }
+.net-table tbody th { text-align: left; font-weight: 600; }
+.net-table .badge.how { background: var(--surface0); color: var(--text); font-weight: 500; }
+.net-table input.late { color: var(--red); border-color: var(--red); }
+.net-table .learned-row td { padding-top: 0; border-top: 0; }
+.net-table .learned-row textarea { width: 100%; min-height: 32px; font-size: 13px; }
+.net-table .done-row { opacity: .6; }
+.net-dialog { width: min(560px, calc(100vw - 32px)); border: var(--hairline); border-radius: var(--r-card);
+  background: var(--mantle); color: var(--text); padding: 18px 20px; box-shadow: var(--shadow-2); }
+.net-dialog .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.net-empty { max-width: 640px; }

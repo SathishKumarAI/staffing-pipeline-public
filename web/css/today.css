@@ -1,0 +1,57 @@
+/* today.css
+
+   Owns: the Today screen as redesign 01 has it (2026-12-19): the action row,
+   the four stat cards, the two columns, Your day as a timeline, the Due
+   segments and the task card's checkbox. Does not own the shared components
+   (system.css) or the task card's other parts (lists.css, panels.css).
+
+   Imported after system.css. */
+
+.page-actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+.page-actions:empty { display: none; }
+
+.today-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  margin-bottom: 20px; }
+.today-stats .stat-card { text-align: left; color: var(--text); font: inherit; }
+button.stat-card { cursor: pointer; }
+button.stat-card:hover { border-color: var(--surface1); }
+.stat-card.is-red b { color: var(--red); }
+.stat-card b em { font-style: normal; font-size: 15px; font-weight: 500; color: var(--overlay); }
+.stat-card .bar-track { display: block; margin-top: 6px; }
+.stat-card .bar-fill { background: var(--accent); }
+.link-btn { border: 0; background: transparent; padding: 0; color: var(--accent); font: 500 12px/1.4 var(--font-sans);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+.today-two { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 24px;
+  align-items: start; }
+.today-two > * { min-width: 0; }
+
+/* Your day: a card, a timeline inside it, the time in tabular numerals. */
+#today-focus { background: var(--mantle); border: var(--hairline); border-radius: var(--r-card);
+  padding: 14px 16px; max-height: calc(100vh - 260px); overflow-y: auto; margin: 0; }
+.plan-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 8px; }
+.plan-head h2 { margin: 0; }
+.plan-edit { margin-left: auto; font-size: 12.5px; }
+.plan-edit summary { cursor: pointer; color: var(--accent); }
+.plan-edit[open] { flex-basis: 100%; display: flex; gap: 10px; margin-left: 0; }
+.plan .log-item { align-items: flex-start; border: 0; padding: 8px 0; }
+.plan .log-when { width: 44px; flex: none; color: var(--overlay); padding-top: 1px; }
+.plan-kind { display: block; font: 600 11px/1.3 var(--font-sans); text-transform: uppercase;
+  letter-spacing: .06em; }
+.k-apply { color: var(--accent); } .k-practice { color: var(--blue); } .k-reach { color: var(--yellow); }
+.k-break { color: var(--overlay); }
+.plan-title { display: block; font-weight: 600; }
+.plan-now { background: var(--accent-wash); border-radius: var(--r-control); padding-left: 6px; }
+
+/* Due: the segments, then firm cards. */
+.due-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 12px; }
+.due-head h2 { margin: 0; }
+.seg .num { color: var(--overlay); margin-left: 2px; }
+.done-box { width: 18px; height: 18px; flex: none; margin: 0 4px 0 0; cursor: pointer; }
+
+@media (max-width: 1100px) {
+  .today-two { grid-template-columns: 1fr; }
+  #today-focus { max-height: none; }
+}
+@media (max-width: 720px) { .today-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

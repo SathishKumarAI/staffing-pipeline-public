@@ -1,0 +1,28 @@
+/* queue.css
+
+   Owns: This week as redesign 04 has it (2026-12-19): the due banner, the
+   picked count and the tier-mix bar against the 20% cap, and the table of
+   firms to start. Does not own the head row (board.css .board-head), the row
+   menu (contacts.css) or the tier chip (lists.css).
+
+   Imported after system.css. */
+
+.due-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-card);
+  background: var(--danger-wash); border: 1px solid var(--danger-line); }
+.picks-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.picks-progress .bar-track { width: 140px; margin: 0; }
+.picks-progress .bar-fill { background: var(--accent); }
+.tier-mix { display: flex; width: 220px; height: 20px; border-radius: 5px; overflow: hidden;
+  border: 1px solid var(--surface1); }
+.tier-mix.over { border-color: var(--yellow); }
+.tier-mix .mix { display: grid; place-items: center; font: 600 11px/1 var(--font-sans); white-space: nowrap; }
+.tier-mix .t1 { background: var(--tier1-bg); color: var(--tier1); }
+.tier-mix .t2 { background: var(--tier2-bg); color: var(--tier2); }
+.tier-mix .t3 { background: var(--tier3-bg); color: var(--tier3); }
+.tier-mix .t4 { background: var(--tier4-bg); color: var(--tier4); }
+.picks-progress .warn { color: var(--yellow); font-weight: 600; }
+table.picks tbody th { text-align: left; font-weight: 600; }
+table.picks .sub { display: block; font-weight: 400; color: var(--subtext); font-size: 12.5px; }
+.badge.why { background: var(--surface0); color: var(--subtext); font-weight: 500; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

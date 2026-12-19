@@ -1,17 +1,15 @@
 /* Help: what each screen, block and button is for.
 
-   Owns: the #help dialog, the i in the top bar, the small i put beside a
-   heading or a block, the whole manual opened from Settings, and folding the
-   long explanations away until they are asked for.
+   Owns: the #help panel, the ? in the top bar that opens it for the screen you
+   are on, the whole manual opened from Settings, and folding the long
+   explanations away until they are asked for. Since the 2026-12-19 redesign
+   there is no i beside each heading: one ? per screen, one panel.
    Does not own the words: they are ../help.json, which is also what
    scripts/build_manual.py turns into docs/MANUAL.md. Edit the JSON, run the
    script, and the app and the document say the same thing.
 
-   A block is found on its screen in one of two ways:
-     match  the exact text of an <h2>. The i goes at the end of the heading.
-     at     a CSS selector, for a block with no heading. The i goes in a thin
-            row above it.
-   A block with neither is listed in the screen's help only.
+   A block names where it is on its screen (`match`, the exact text of an
+   <h2>; or `at`, a selector). Tests keep those true; the panel lists them all.
 
    Folding: a screen's explanatory paragraphs (p.hint with no id) are hidden
    once the screen is drawn, and their words are shown in the help instead.
@@ -54,7 +52,8 @@ function open(title, html) {
   el('#help-body').scrollTop = 0;
 }
 
-const current = () => document.querySelector('nav button.active')?.dataset.view || 'today';
+// The URL, not the lit sidebar row: Docs lights Library, Activity lights Settings.
+const current = () => location.pathname.replace(/^\/+|\/+$/g, '') || 'today';
 const section = (view) => el(`#view-${view}`);
 const foldedIn = (root) => [...root.querySelectorAll('p.hint.folded')].map(said).filter(Boolean);
 
@@ -62,17 +61,6 @@ click.help = async () => {
   const view = current();
   const s = (await load()).screens[view];
   if (s) open(s.title, screenHtml(s, null, foldedIn(section(view))));
-};
-
-click.helpblock = async (name, b) => {
-  const view = current();
-  const s = (await load()).screens[view];
-  const block = s?.blocks.find((x) => x.name === name);
-  if (!block) return;
-  // The paragraph folded away under this heading belongs to this block.
-  const next = b.closest('h2')?.nextElementSibling;
-  const folded = next?.matches('p.hint.folded') ? [said(next)] : [];
-  open(`${s.title}: ${block.name}`, screenHtml(s, block, folded));
 };
 
 click.manual = async () => {
@@ -84,14 +72,8 @@ click.manual = async () => {
 
 click.helpclose = () => el('#help').close();
 
-const iButton = (name) => `<button class="help-i" data-helpblock="${esc(name)}"
-  title="What is this?" aria-label="What is ${esc(name)}?"><svg class="ic"
-  viewBox="0 0 24 24"><use href="#i-info"/></svg></button>`;
-
-/* Called after a screen is drawn: fold the explanations, and put an i on each
-   block the help file knows. The button holds an icon and no text: the top
-   bar reads a heading's textContent, and a letter in it would join the
-   heading's own words. */
+/* Called after a screen is drawn: fold the explanations away; their words
+   are in the panel. */
 export async function decorateHelp(view) {
   const s = (await load()).screens[view];
   if (!s) return;
@@ -102,18 +84,5 @@ export async function decorateHelp(view) {
      local-model note has an id but is three lines of explanation. */
   sec.querySelectorAll('p.hint:not([id]), #llm-status').forEach((p) => {
     if (!p.closest('table, ul, form, .card, .log-panel, #pb-out')) p.classList.add('folded');
-  });
-
-  const byHeading = new Map(s.blocks.filter((b) => b.match).map((b) => [b.match, b.name]));
-  sec.querySelectorAll('h2').forEach((h) => {
-    if (h.querySelector('[data-helpblock]')) return;
-    const name = byHeading.get(h.textContent.trim());
-    if (name) h.insertAdjacentHTML('beforeend', ` ${iButton(name)}`);
-  });
-  s.blocks.filter((b) => b.at).forEach((b) => {
-    const target = sec.querySelector(b.at);
-    if (!target || target.previousElementSibling?.dataset.helpfor === b.name) return;
-    target.insertAdjacentHTML('beforebegin',
-      `<div class="help-at" data-helpfor="${esc(b.name)}">${iButton(b.name)}</div>`);
   });
 }

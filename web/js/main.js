@@ -38,31 +38,32 @@ import { drawSettingsPage } from './views/settingspage.js';
 import { loadSettings } from './settings.js';
 import { decorateHelp } from './help.js';
 import { initHeadIcons } from './headicons.js';
+import { drawTabs, markNav } from './shell.js';
 import './views/drafts.js';        // registers actions only; nothing to draw
 import { refreshFirm } from './views/firm.js';
 
 const DRAW = {
   today: drawToday,
-  journal: drawJournal,
   board: drawBoard,
   queue: drawQueue,
+  journal: drawJournal,
   review: drawReview,
   companies: drawCompanies,
   contacts: drawContacts,
   network: drawNetwork,
-  paste: drawPaste,
-  crm: drawCrm,
   roles: drawRoles,
   jobs: drawJobs,
   insights: drawInsights,
   strategy: drawStrategy,
   me: drawProfile,
-  status: drawStatus,
   practice: drawPractice,
-  playbook: drawPlaybook,
+  status: drawStatus,
   docs: drawDocs,
-  activity: drawActivity,
+  playbook: drawPlaybook,
   settings: drawSettingsPage,
+  activity: drawActivity,
+  crm: drawCrm,
+  paste: drawPaste,
 };
 const VIEWS = Object.keys(DRAW);
 
@@ -102,8 +103,7 @@ const pathOf = () => location.pathname.replace(/^\/+|\/+$/g, '');
 async function show(view, push = true) {
   showing = view;
   if (push && pathOf() !== view) history.pushState({ view }, '', '/' + view);
-  document.querySelectorAll('nav button').forEach((b) =>
-    b.classList.toggle('active', b.dataset.view === view));
+  markNav(view);
   VIEWS.forEach((v) => (el('#view-' + v).hidden = v !== view));
   setCrumbView(viewLabel(view));
   /* The tab, the history entry and a bookmark's name are all document.title,
@@ -117,6 +117,7 @@ async function show(view, push = true) {
   document.title = `${viewLabel(view)} · Staffing pipeline`;
   await drawStats(view);
   await DRAW[view]();
+  drawTabs(view);
   await decorateHelp(view).catch(() => {});   // help is never worth a blank screen
   // The headings only exist once the view has drawn them.
   reseedCrumbs();

@@ -39,6 +39,10 @@ def _firm_in(con: sqlite3.Connection, text: str) -> dict | None:
     return None
 
 
+# The kinds Capture's chips may force: the ones decided by the text alone.
+FORCEABLE = ("people", "firms", "job_post")
+
+
 def router(con: sqlite3.Connection) -> APIRouter:
     r = APIRouter(prefix="/api")
 
@@ -70,7 +74,10 @@ def router(con: sqlite3.Connection) -> APIRouter:
           person  anything else: one profile or signature, read by `paste.py`
 
         `why` says which rule fired, and the page offers "read it as one
-        person" for the day a rule is wrong.
+        person" for the day a rule is wrong. `as` (people, firms or job_post)
+        skips the guess for one of the three read from the text alone; the
+        other three need someone on file, so they cannot be forced. Any other
+        `as` is a 400, never a default.
         """
         text = body.get("text") or ""
         if not text.strip():
@@ -78,7 +85,10 @@ def router(con: sqlite3.Connection) -> APIRouter:
         if len(text) > MAX_CHARS:
             raise HTTPException(400, f"that is {len(text):,} characters; this reads up to "
                                      f"{MAX_CHARS:,}. A whole export goes through CRM import")
-        kind, why = pastekinds.classify(text)
+        forced = body.get("as")
+        if forced is not None and forced not in FORCEABLE:
+            raise HTTPException(400, f"as must be one of {', '.join(FORCEABLE)}")
+        kind, why = (forced, "you asked for it") if forced else pastekinds.classify(text)
         if kind == "people":
             rows = pastekinds.people(text)
             have = {x["email"].lower() for x in db.rows(

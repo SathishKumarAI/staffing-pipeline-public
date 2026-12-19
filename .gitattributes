@@ -1,0 +1,2 @@
+# Fonts are binary: a line-ending rewrite would corrupt them.
+*.woff2 binary

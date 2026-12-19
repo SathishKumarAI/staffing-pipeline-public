@@ -1,0 +1,32 @@
+/* companies.css
+
+   Owns: the Companies screen as redesign 06 has it (2026-12-19): the stage
+   tabs (status counts drawn as a tab bar), the five-column rows, the verified
+   tick, the stage badge, and the firm's record docked at the right. Does not
+   own the record's content (firm.js, overlays.css) or the shared tabs
+   (system.css).
+
+   Imported after system.css. */
+
+#view-companies .status-counts.page-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto;
+  gap: 2px; }
+#view-companies .status-counts .count, #view-companies .status-counts .count:not(.zero) {
+  background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  padding: 8px 10px; margin-bottom: -1px; color: var(--subtext); font: 500 13px/1 var(--font-sans);
+  white-space: nowrap; }
+#view-companies .status-counts .count b { color: var(--overlay); font-weight: 600; margin-left: 4px; }
+#view-companies .status-counts .count[aria-selected="true"] { color: var(--accent);
+  border-bottom-color: var(--accent); font-weight: 600; }
+
+#companies tbody th { text-align: left; font-weight: 400; }
+#companies .name-btn { font-weight: 600; }
+#companies .sub { display: block; color: var(--subtext); font-size: 12.5px; }
+#companies .ok-mark { color: var(--accent); font-weight: 700; margin-left: 4px; }
+.firm-row { cursor: pointer; }
+.firm-row:hover { background: var(--surface0); }
+.stage-badge { background: var(--surface0); color: var(--text); font-weight: 500; }
+#f-field.btn-secondary { appearance: auto; }
+
+/* The firm's record, from any screen: a panel at the right, still modal. */
+#firm-record { margin: 0 0 0 auto; height: 100vh; max-height: 100vh;
+  width: min(440px, 100vw); border-radius: 0; border-width: 0 0 0 1px; }

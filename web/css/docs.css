@@ -1,0 +1,18 @@
+/* docs.css
+
+   Owns: Library > Docs as redesign 19 has it (2026-12-19): the search and
+   handbook row, the "For developers" fold, a reading pane 720px wide and
+   centred, and the "On this page" outline at the right. Does not own the
+   list-and-page layout base (late.css .docs-layout) or the rendered doc
+   (panels.css .doc-body).
+
+   Imported after system.css. */
+
+.docs-three { grid-template-columns: 240px minmax(0, 1fr) 200px; }
+.docs-three .doc-body { max-width: 720px; margin: 0 auto; width: 100%; }
+.docs-dev > summary { cursor: pointer; font-weight: 600; padding: 8px 10px; color: var(--subtext); }
+.doc-outline { position: sticky; top: 64px; display: flex; flex-direction: column; gap: 2px; }
+.doc-outline button { text-align: left; font-size: 12.5px; padding: 4px 8px; }
+.doc-outline button.sub { padding-left: 18px; color: var(--subtext); }
+#docs-q { min-width: 240px; }
+@media (max-width: 1100px) { .docs-three { grid-template-columns: 1fr; } .doc-outline { display: none; } }

@@ -19,7 +19,14 @@ def test_a_new_database_starts_light_entry_and_mid_and_not_yet_asked(client):
     s = client.get("/api/settings").json()
     assert s["values"]["theme"] == "light" and s["values"]["level"] == "entry_mid"
     assert s["values"]["asked"] is False
-    assert set(s["choices"]) == {"level", "degree", "visa", "theme", "motion"}
+    assert set(s["choices"]) == {"level", "degree", "visa", "theme", "motion", "density"}
+    assert s["values"]["density"] == "comfortable"
+
+
+def test_density_is_one_of_two_words_and_anything_else_is_a_400(client):
+    assert client.put("/api/settings", json={"density": "compact"}).status_code == 200
+    assert client.put("/api/settings", json={"density": "tiny"}).status_code == 400
+    assert client.get("/api/settings").json()["values"]["density"] == "compact"
 
 
 def test_a_bad_value_is_a_400_and_nothing_of_that_request_is_stored(client):

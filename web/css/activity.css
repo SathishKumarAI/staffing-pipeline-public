@@ -1,0 +1,10 @@
+/* activity.css
+
+   Owns: Settings > Activity as redesign 20 has it (2026-12-19): the result
+   switch, the one-line "what happened" and the technical-detail switch.
+   Does not own the result chips (lists.css .lvl) or the switch (system.css .seg).
+
+   Imported after system.css. */
+
+#act-levels .num { color: var(--overlay); margin-left: 2px; }
+#act-rows .act-what { max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

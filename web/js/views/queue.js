@@ -1,41 +1,66 @@
-/* This week: what is due, and what to start.
+/* This week: what to start, and how much is due.
 
-   Owns the two lists on the first tab and the buttons on them. The draft panel
-   that opens under a due task belongs to drafts.js. */
+   Owns the firms to start (a table since redesign 04, 2026-12-19), the picked
+   count against 5 to 8 and the tier mix against the 20% cap, the one-line due
+   banner that sends you to Today, and the exclusions. Also owns Done and
+   Snooze for every task card, wherever it is drawn. */
 
-import { api, el, esc, state, tierChip, toast, today } from '../core.js';
+import { api, el, esc, state, tierChip, toast } from '../core.js';
 import { change, changeById, click, clickById } from '../actions.js';
-import { taskCard } from './taskcard.js';
 import { drawStats } from '../stats.js';
+
+let suggested = [];
+const PICK = [5, 8];
+const CAP = 0.2;                 // tier 2's share of a week, the rule in the hint
+
+/* How many are ticked against 5 to 8, and their tier mix against the cap. */
+function progress() {
+  const ids = new Set([...document.querySelectorAll('[data-pick]:checked')].map((i) => +i.dataset.pick));
+  const picked = suggested.filter((c) => ids.has(c.id));
+  const n = picked.length;
+  const by = [1, 2, 3, 4].map((t) => picked.filter((c) => c.tier === t).length);
+  const over = n && by[1] / n > CAP;
+  el('#start-picks').textContent = `Start ${n} firm${n === 1 ? '' : 's'}`;
+  el('#start-picks').disabled = !n;
+  el('#picks-progress').innerHTML = `
+    <span class="meta"><b>${n}</b> of ${PICK[0]} to ${PICK[1]} picked</span>
+    <span class="bar-track"><span class="bar-fill" style="width:${Math.min(100, (n / PICK[1]) * 100)}%"></span></span>
+    <span class="tier-mix ${over ? 'over' : ''}" title="Tier mix of the picked firms">${by.map((k, i) =>
+    (k ? `<span class="mix t${i + 1}" style="flex:${k}">T${i + 1} ${k}</span>` : '')).join('')}</span>
+    <span class="meta ${over ? 'warn' : ''}">${over ? `Tier 2 is over ${CAP * 100}% of the picks` : `Tier 2 at most ${CAP * 100}%`}</span>`;
+}
+change.pick = () => progress();
 
 export async function drawQueue() {
   const tier = el('#q-tier').value;
   const q = await api('/api/queue' + (tier ? `?tier=${tier}` : ''));
   const overdueIds = new Set(q.overdue.map((t) => t.id));
-  el('#q-count').textContent = tier
-    ? `${q.due.length} due · ${q.suggested.length} to start, tier ${tier} only`
-    : '';
+  el('#q-count').textContent = tier ? `Tier ${tier} only` : '';
 
-  // Same card as Today's, one copy, in taskcard.js. The two things that really
-  // differ are passed in: this list is flat, so the date cell has to carry the
-  // word "overdue" that Today's headings carry instead.
-  el('#due').innerHTML = q.due.length ? q.due.map((t) => taskCard(t, q.kinds, {
-    cls: overdueIds.has(t.id) ? 'overdue' : '',
-    due: (t.due_date < today() ? 'overdue · ' : '') + t.due_date,
-  })).join('') : '<p class="empty">Nothing due. Start a few companies below.</p>';
+  /* Due work is done on Today, where it is grouped by firm and has Your day
+     beside it. Listing it again here was the same 21 cards on two screens. */
+  const late = q.due.filter((t) => overdueIds.has(t.id)).length;
+  el('#due').innerHTML = q.due.length ? `<div class="due-banner">
+      <span><b>${q.due.length}</b> task${q.due.length === 1 ? '' : 's'} due${late ? `, ${late} overdue` : ''}.
+      Handle them on Today.</span>
+      <button class="btn-secondary" data-goview="today">Go to Today</button></div>` : '';
 
-  el('#suggested').innerHTML = q.suggested.length ? q.suggested.map((c) => `
-    <div class="card">
-      <input type="checkbox" data-pick="${c.id}" checked>
-      ${tierChip(c.tier)}
-      <div class="grow">
-        <div class="name">${esc(c.name)} ${c.verified ? '' : '<span class="unverified">· unverified, check it first</span>'}</div>
-        <div class="meta">${esc(c.category)} · ${esc(c.hq)}</div>
-      </div>
-      <div class="due">${esc(state.tierLabels[c.tier] || '')}</div>
-      ${c.category ? `<button data-exclude="${esc(c.category)}" class="ghost"
-        title="Stop suggesting this whole category. Nothing on any company row changes.">Not my field</button>` : ''}
-    </div>`).join('') : '<p class="empty">Every company is already in play.</p>';
+  suggested = q.suggested;
+  el('#suggested').innerHTML = q.suggested.length ? `<div class="scroll"><table class="picks">
+    <thead><tr><th class="sel"><span class="sr-only">Pick</span></th><th>Firm</th><th>HQ</th><th>Tier</th>
+      <th>Why suggested</th><th class="row-actions"></th></tr></thead>
+    <tbody>${q.suggested.map((c) => `<tr>
+      <td class="sel"><input type="checkbox" data-pick="${c.id}" checked aria-label="Start ${esc(c.name)}"></td>
+      <th scope="row"><span class="name">${esc(c.name)}</span>${c.verified ? ''
+        : ' <span class="unverified">unverified, check it first</span>'}<span class="sub">${esc(c.category)}</span></th>
+      <td>${esc(c.hq)}</td>
+      <td>${tierChip(c.tier)}</td>
+      <td><span class="badge why">${esc(state.tierLabels[c.tier] || '')}</span></td>
+      <td class="row-actions">${c.category ? `<details class="row-menu"><summary aria-label="More for ${esc(c.name)}">⋯</summary>
+        <div class="menu"><button data-exclude="${esc(c.category)}"
+          title="Stop suggesting this whole category. Nothing on any company row changes.">Not my field</button></div></details>` : ''}</td>
+    </tr>`).join('')}</tbody></table></div>` : '<p class="empty">Every company is already in play.</p>';
+  progress();
 
   // The exclusions live on the week, not in a settings screen: a category you
   // ruled out in March is a decision that gets made again every Monday.
@@ -52,6 +77,12 @@ export async function drawQueue() {
 // Registered here, but fired from Today as well — so it redraws whatever is on
 // screen rather than assuming the queue. A task ticked on Today used to stay
 // visible because this redrew a hidden section.
+/* The task card's checkbox. A change, not a click: only buttons are clicks. */
+change.done = async (box) => {
+  box.disabled = true;
+  try { await click.done(box.dataset.done); } finally { box.disabled = false; }
+};
+
 click.done = async (taskId) => {
   await api(`/api/tasks/${taskId}/done`, { method: 'POST' });
   toast('Done. Outreach schedules its one follow-up automatically.');

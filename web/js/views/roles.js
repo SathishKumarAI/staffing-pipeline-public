@@ -6,7 +6,7 @@
    Does not own which boards exist (a firm's own record sets its board) or the
    fetch (src/staffing/postings.py). */
 
-import { api, el, esc, goTo, state, toast } from '../core.js';
+import { ago, api, el, esc, goTo, state, toast } from '../core.js';
 import { changeById, click, clickById } from '../actions.js';
 import { checkAgainst } from './materials.js';
 import { saveSettings } from '../settings.js';
@@ -56,26 +56,30 @@ export async function drawRoles() {
     btn.textContent = src.sources.length ? 'Refresh' : 'No board to read yet';
   }
 
-  // Only what the card above does not say: how many a search found, or that
-  // the list is cut short. With no search and nothing cut, it says nothing.
-  const searching = el('#roles-q').value.trim();
-  el('#roles-count').textContent = [
-    searching ? `${n(r.total)} match` : '',
-    r.total > r.roles.length ? `first ${r.roles.length} shown` : '',
-  ].filter(Boolean).join(', ');
-  el('#roles-out').innerHTML = r.roles.length ? r.roles.map((x) => `
-    <div class="role">
-      <div class="role-line">
-        <button class="ghost" data-role="${x.id}" aria-expanded="false">${esc(x.title)}</button>
-        <span class="meta">${esc(x.company)}${x.location ? `, ${esc(x.location)}` : ''}${
-    x.posted ? `, posted ${esc(String(x.posted).slice(0, 10))}` : ''}</span>
-        ${x.fit ? `<span class="tag-new" title="${x.fit.found} of ${x.fit.total} skills the post names are in your resume">${x.fit.percent}% fit</span>` : ''}
+  /* Redesign 11: a table, filtered by the chips in the browser (the 200 that
+     came back are the ones a chip can narrow; the count says when there are
+     more). Pressing a title opens the post under its row, as before. */
+  const on = new Set([...document.querySelectorAll('#roles-chips [aria-pressed="true"]')].map((b) => b.dataset.rolechip));
+  const rows = r.roles.filter((x) => (!on.has('new') || x.first_seen === r.today)
+    && (!on.has('remote') || /remote/i.test(x.location || ''))
+    && (!on.has('fit') || (x.fit && x.fit.percent >= 80)));
+  el('#roles-count').textContent = `${n(rows.length)} shown of ${n(r.total)}`;
+  el('#roles-out').innerHTML = rows.length ? `<div class="scroll"><table class="roles-table">
+    <thead><tr><th>Role</th><th>Firm</th><th>Location</th><th>Posted</th><th>Match</th><th></th></tr></thead>
+    <tbody>${rows.map((x) => `<tr class="role">
+      <th scope="row"><button class="name-btn" data-role="${x.id}" aria-expanded="false">${esc(x.title)}</button>
         ${x.first_seen === r.today ? '<span class="tag-new">new today</span>' : ''}
-        ${x.task_id ? `<span class="tag-new">${x.applied_at
-    ? `applied ${esc(x.applied_at)}` : 'on your task list'}</span>` : ''}
-      </div>
-      <div class="role-body" data-roleout="${x.id}" hidden></div>
-    </div>`).join('')
+        ${x.task_id ? `<span class="tag-new">${x.applied_at ? `applied ${esc(x.applied_at)}` : 'on your task list'}</span>` : ''}</th>
+      <td>${esc(x.company)}</td>
+      <td>${esc(x.location || '')}</td>
+      <td class="num" title="${esc(String(x.posted || x.first_seen || ''))}">${esc(ago(String(x.posted || x.first_seen || '').slice(0, 10)) || '')}</td>
+      <td>${x.fit ? `<span class="mini-bar ${x.fit.percent >= 66 ? 'ok' : x.fit.percent >= 34 ? 'warn' : 'thin'}"
+        title="${x.fit.found} of ${x.fit.total} skills the post names are in your resume"><span style="width:${x.fit.percent}%"></span></span>
+        <span class="num">${x.fit.percent}%</span>` : '<span class="meta">-</span>'}</td>
+      <td>${x.task_id ? '' : `<button class="btn-secondary" data-roletrack="${x.id}">Track</button>`}</td>
+    </tr>
+    <tr class="role-body-row"><td colspan="6"><div class="role-body" data-roleout="${x.id}" hidden></div></td></tr>`).join('')}
+    </tbody></table></div>`
     : `<p class="empty">${r.kept ? 'No kept role says that. Try one word.'
       : src.sources.length ? 'Nothing kept yet. Press Refresh to read the boards.'
         : 'No firm has a job board set. Add the listed employers above, or set one in a firm record.'}</p>`;
@@ -140,7 +144,8 @@ click.addemployers = async () => {
 };
 
 click.role = async (id, b) => {
-  const out = b.closest('.role').querySelector('[data-roleout]');
+  // The body sits in the row under the title's row since redesign 11.
+  const out = b.closest('.role').nextElementSibling.querySelector('[data-roleout]');
   const open = out.hidden;
   out.hidden = !open;
   b.setAttribute('aria-expanded', String(open));
@@ -188,6 +193,16 @@ click.rolecheck = async (id) => {
 };
 
 changeById['roles-sort'] = () => drawRoles();
+
+click.rolechip = (_v, b) => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', String(on));
+  // The match is only worked out in the best-fit order, so that chip asks for it.
+  if (on && b.dataset.rolechip === 'fit') el('#roles-sort').value = 'fit';
+  return drawRoles();
+};
+click.roleskeys = () => el('#roles-keywords').showModal();
+click.roleskeysclose = () => el('#roles-keywords').close();
 let typing;
 el('#roles-q').addEventListener('input', () => {
   clearTimeout(typing);

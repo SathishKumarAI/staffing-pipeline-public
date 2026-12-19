@@ -1,0 +1,20 @@
+/* roles.css
+
+   Owns: Roles as redesign 11 has it (2026-12-19): the Keywords panel docked at
+   the right, the chips, and the roles table with the post opening under its
+   row. Does not own the mini bar (crm.css), the head row (board.css) or the
+   tags (lists.css).
+
+   Imported after system.css. */
+
+.side-panel { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(420px, 100vw);
+  border: 0; border-left: var(--hairline); background: var(--mantle); color: var(--text);
+  padding: 20px; display: none; }
+.side-panel[open] { display: flex; flex-direction: column; gap: 12px; }
+.side-panel::backdrop { background: rgba(0,0,0,.18); }
+.side-panel .stack { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.side-panel .stack input { width: 100%; }
+.roles-table tbody th { text-align: left; font-weight: 400; }
+.roles-table .name-btn { font-weight: 600; text-align: left; }
+.roles-table .role-body-row td { padding: 0; border-top: 0; }
+.roles-table .role-body:not([hidden]) { padding: 10px 12px; }

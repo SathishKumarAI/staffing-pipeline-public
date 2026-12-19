@@ -1,0 +1,23 @@
+/* status.css
+
+   Owns: Status as redesign 16 has it (2026-12-19): the countdown cards, the
+   compact dates card, the checklist groups as folds, and the muted note at
+   the foot. Does not own the stat card (system.css) or a checklist line
+   (late.css).
+
+   Imported after system.css. */
+
+.status-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;
+  margin-bottom: 16px; }
+.status-cards .stat-card b em { font-style: normal; font-size: 15px; font-weight: 500; color: var(--overlay); }
+.status-cards .stat-card b.date { font-size: 20px; }
+.status-cards .bar-track { display: block; margin-top: 8px; }
+.status-cards .bar-fill { background: var(--accent); }
+.status-cards .is-red .bar-fill { background: var(--red); }
+.status-form { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; max-width: 860px; }
+.status-form h3 { flex-basis: 100%; margin: 0; }
+.status-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--subtext); }
+.status-group { border-top: var(--hairline); padding: 8px 0; }
+.status-group > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+#status-items { columns: auto; max-width: 860px; }
+.status-note { margin-top: 20px; }

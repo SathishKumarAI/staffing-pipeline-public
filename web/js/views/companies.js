@@ -1,9 +1,13 @@
-/* The 200-row table: filters, the three inline edits, job boards.
+/* The firm table: filters, stage tabs, and five columns (redesign 06).
 
-   Owns the search box, the four filter selects, the status count chips, and
-   everything in a table row. */
+   Owns the search box, the filter selects, the stage tabs, everything in a
+   table row, and the three chips the firm's record also shows (exported).
+   Since 2026-12-19 a row is read, not edited: tier, priority, stage, notes,
+   links, the board, History and Signal are in the firm's record, which opens
+   from the row as a panel at the right. Ten columns with a text box per row
+   made the table wide and noisy, and Priority said "-" on every row. */
 
-import { api, el, esc, state, toast } from '../core.js';
+import { api, el, esc, state, tierChip, toast } from '../core.js';
 import { change, changeById, click } from '../actions.js';
 import { drawStats } from '../stats.js';
 import './timeline.js';        // registers the History panel's actions
@@ -31,6 +35,17 @@ export const stageSelect = (c) => `<select class="${chipClass.status(c.status)}"
   data-status="${c.id}" title="Stage" aria-label="Stage">${state.statuses.map((s) =>
     `<option ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>`;
 
+/* The one thing to do next, as a rule you can read: an unverified firm is
+   checked first, a firm not started needs a named recruiter, a closed one
+   needs nothing, and otherwise the next stage is the step. */
+function nextStep(c) {
+  if (!c.verified) return 'Verify the firm';
+  const i = state.statuses.indexOf(c.status);
+  if (i === 0) return 'Find a recruiter';
+  if (c.status === state.statuses.at(-1) || i < 0) return '';
+  return `Move to ${state.statuses[i + 1]}`;
+}
+
 export async function drawCompanies() {
   const p = new URLSearchParams();
   if (el('#q').value) p.set('q', el('#q').value);
@@ -39,46 +54,22 @@ export async function drawCompanies() {
   if (el('#f-status').value) p.set('status', el('#f-status').value);
   const rows = await api('/api/companies?' + p);
 
+  const on = el('#f-status').value;
+  el('#status-counts').querySelectorAll('[data-status-filter]').forEach((b) =>
+    b.setAttribute('aria-selected', String(b.dataset.statusFilter === on)));
   el('#companies').innerHTML = `
-    <thead><tr><th>Company</th><th>Category</th><th>HQ</th><th>Tier</th>
-      <th>Priority</th><th>Status</th><th>Notes</th><th>Links</th><th>Open roles</th>
-      <th class="row-actions">History</th></tr></thead>
-    <tbody>${rows.map((c) => `
-      <tr>
-        <td><button class="name-btn" data-firm="${c.id}"
-            title="Open ${esc(c.name)}'s record">${esc(c.name)}</button> ${c.verified ? '' : `<span class="unverified" role="img"
-            title="Not verified yet: check the firm is real before you write to it"
-            aria-label="not verified">●</span>`}</td>
-        <td>${esc(c.category)}</td>
+    <thead><tr><th>Company</th><th>HQ</th><th>Tier</th><th>Stage</th><th>Next step</th></tr></thead>
+    <tbody>${rows.length ? rows.map((c) => `
+      <tr class="firm-row" data-firmrow="${c.id}">
+        <th scope="row"><button class="name-btn" data-firm="${c.id}"
+            title="Open ${esc(c.name)}'s record">${esc(c.name)}</button>${c.verified
+          ? ' <span class="ok-mark" role="img" aria-label="verified" title="Verified">✓</span>'
+          : ''}<span class="sub">${esc(c.category)}</span></th>
         <td>${esc(c.hq)}</td>
-        <td>${tierSelect(c)}</td>
-        <td>${prioritySelect(c)}</td>
-        <td>${stageSelect(c)}</td>
-        <!-- Yours, not the spreadsheet's: re-import refreshes category and
-             website and deliberately leaves this alone, which is only useful if
-             there is somewhere to write it. -->
-        <td><input data-notes="${c.id}" value="${esc(c.notes)}" size="16"
-              title="${esc(c.notes) || 'Your note on this firm — saved on blur, kept through a re-import'}"
-              placeholder="…"></td>
-        <td>${c.website ? `<a href="${esc(c.website)}" target="_blank">site</a> ` : ''}
-            ${c.linkedin ? `<a href="${esc(c.linkedin)}" target="_blank">in</a>` : ''}</td>
-        <td data-jobs-out="${c.id}">${c.board_type
-          ? `<button data-jobs="${c.id}" class="ghost">${esc(c.board_type)} ▸</button>`
-          : `<button data-board="${c.id}" class="ghost">board…</button>`}
-          ${!c.board_type && c.board_checked
-            // Three states, not two: nobody looked / looked and they name none /
-            // found. Without this line the last two read the same, which is the
-            // lie the board-slug rule exists to prevent.
-            ? `<span class="meta">none named, checked ${esc(c.board_checked)}</span>` : ''}</td>
-        <td class="row-actions">
-          <button data-log="company:${c.id}" class="ghost">History ▸</button>
-          <button data-signal="${c.id}" class="ghost">Signal ▸</button>
-        </td>
-      </tr>
-      <tr><td colspan="10" class="log-cell">
-        <div class="log-panel" data-log-out="company:${c.id}" hidden></div>
-        <div class="log-panel" data-signal-out="company:${c.id}" hidden></div>
-      </td></tr>`).join('')}</tbody>`;
+        <td>${tierChip(c.tier)}</td>
+        <td><span class="badge stage-badge">${esc(c.status)}</span></td>
+        <td>${nextStep(c) ? `<button class="link-btn" data-firm="${c.id}">${esc(nextStep(c))}</button>` : ''}</td>
+      </tr>`).join('') : '<tr><td colspan="5" class="empty">No firm matches that. Clear a filter, or add firms with Capture.</td></tr>'}</tbody>`;
 }
 
 /* ------------------------------------------------------------------ actions */
@@ -184,6 +175,13 @@ changeById['f-field'] = async (t) => {
   await drawCompanies();
   return drawStats();
 };
+
+/* A row opens the firm's record wherever it is pressed, as the name does. On
+   the table, not the document; a button or link in the row keeps its own job. */
+el('#companies').addEventListener('click', (e) => {
+  const row = e.target.closest('tr[data-firmrow]');
+  if (row && !e.target.closest('button, a')) click.firm(row.dataset.firmrow);
+});
 
 // 'q' is here as well as on the input listener below: `change` fires when the
 // box loses focus, which catches a paste that never triggered a keystroke.

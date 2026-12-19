@@ -10,7 +10,8 @@
 import { ago, api, el, esc } from '../core.js';
 import { changeById, click } from '../actions.js';
 
-let level = '';
+let level = null;           // null until the first draw picks: failures first, if any
+let tech = false;           // the request and the time taken, behind a switch (redesign 20)
 const WORD = { info: 'done', warn: 'refused', error: 'failed' };
 
 // The log is UTC; the screen shows the reader's own clock.
@@ -23,6 +24,10 @@ const when = (iso) => {
 
 export async function drawActivity() {
   const p = new URLSearchParams({ limit: '300' });
+  if (level === null) {
+    const first = await api('/api/activity?limit=1');
+    level = first.levels.error ? 'error' : '';
+  }
   if (level) p.set('level', level);
   if (el('#act-area').value) p.set('area', el('#act-area').value);
   if (el('#act-q').value.trim()) p.set('q', el('#act-q').value.trim());
@@ -31,8 +36,8 @@ export async function drawActivity() {
   const all = Object.values(r.levels).reduce((a, b) => a + b, 0);
   el('#act-levels').innerHTML = [['', 'Everything', all], ['info', 'Done', r.levels.info || 0],
     ['warn', 'Refused', r.levels.warn || 0], ['error', 'Failed', r.levels.error || 0]]
-    .map(([key, label, n]) => `<button class="count ${key === level ? '' : 'zero'}"
-      data-actlevel="${key}">${label}<b>${n.toLocaleString()}</b></button>`).join('');
+    .map(([key, label, n]) => `<button aria-pressed="${key === level}"
+      data-actlevel="${key}">${label} <span class="num">${n.toLocaleString()}</span></button>`).join('');
 
   const sel = el('#act-area');
   const chosen = sel.value;
@@ -48,19 +53,20 @@ export async function drawActivity() {
   ].filter(Boolean).join(', ');
   el('#act-rows').innerHTML = r.rows.length ? `
     <thead><tr><th>When</th><th>Result</th><th>What happened</th><th>Part</th>
-      <th>Request</th><th class="num">Took</th></tr></thead>
+      ${tech ? '<th>Request</th><th class="num">Took</th>' : ''}</tr></thead>
     <tbody>${r.rows.map((x) => `<tr class="act-${esc(x.level)}">
-      <td title="${esc(x.at)} UTC">${when(x.at)} <span class="meta">${esc(ago(x.at.slice(0, 10)))}</span></td>
+      <td title="${esc(when(x.at))} (${esc(x.at)} UTC)">${esc(ago(x.at.slice(0, 10)) || when(x.at))}</td>
       <td><span class="lvl lvl-${esc(x.level)}">${WORD[x.level] || esc(x.level)}</span></td>
-      <td>${esc(x.what)}</td>
+      <td class="act-what" title="${esc(x.what)}">${esc(x.what)}</td>
       <td class="meta">${esc(x.area)}</td>
-      <td class="meta"><code>${esc(x.method)} ${esc(x.path)}</code> ${x.status}</td>
-      <td class="num">${x.ms} ms</td></tr>`).join('')}</tbody>`
+      ${tech ? `<td class="meta"><code>${esc(x.method)} ${esc(x.path)}</code> ${x.status}</td>
+      <td class="num">${x.ms} ms</td>` : ''}</tr>`).join('')}</tbody>`
     : `<tbody><tr><td class="empty">${all ? 'No entry matches. Clear the search or pick Everything.'
       : 'Nothing has been changed yet. Each save, task and refresh will be listed here.'}</td></tr></tbody>`;
 }
 
 click.actlevel = (key) => { level = key; return drawActivity(); };
+changeById['act-tech'] = (box) => { tech = box.checked; return drawActivity(); };
 changeById['act-area'] = () => drawActivity();
 let typing;
 el('#act-q').addEventListener('input', () => {

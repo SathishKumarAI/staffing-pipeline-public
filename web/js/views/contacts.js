@@ -11,6 +11,7 @@
    stop setting. */
 
 import { ago, api, avatar, copyable, el, esc, state, tierChip, toast } from '../core.js';
+import { chipsHtml, pager, reachCell, resetPage, rowMenu, slice, turnPage } from './contactlist.js';
 import { change, changeById, click, clickById } from '../actions.js';
 import './timeline.js';        // registers the History panel's actions
 import './research.js';        // registers the Signal panel's actions
@@ -20,7 +21,9 @@ import { drawPoints } from './points.js';   // also registers the point actions
 import { closeRecord, openRecordId, showRecord } from './record.js';
 import { initBulk, resetBulk } from './bulk.js';
 
-const COLS_KEY = 'staffing.contacts.columns';
+// v2 since redesign 07: a choice saved for the old nine columns would hide the
+// new Reach column from exactly the people who had set one.
+const COLS_KEY = 'staffing.contacts.columns.v2';
 
 /* Every column, in the order they are drawn. `always` marks the ones the table
    cannot usefully lose: the person's name, and the actions that operate on the
@@ -43,6 +46,7 @@ const COLUMNS = [
     avatar(c.name)}<button class="name-btn" data-record="${c.id}"
       title="Open ${esc(c.name)}'s record">${esc(c.name)}</button>${c.profile_url
     ? `<a href="${esc(c.profile_url)}" target="_blank" rel="noreferrer">in</a>` : ''}</span>`
+    + `<span class="sub">${c.title ? esc(c.title) : 'No title on file'}</span>`
     // A badge, not a column: it says "open Edit, there is more here" and the
     // detail is only useful once you are already looking at the person.
     + (c.extra_points ? `<span class="also-badge"
@@ -51,10 +55,12 @@ const COLUMNS = [
   { key: 'title', label: 'Title', has: (c) => !!c.title, cell: (c) => esc(c.title)
     + (c.kind && c.kind !== 'recruiter'
       ? ` <span class="tag-new">${esc(c.kind.replace('_', ' '))}</span>` : '') },
-  { key: 'company', label: 'Company', has: (c) => !!(c.company_name || c.company_raw),
+  { key: 'company', label: 'Firm', has: (c) => !!(c.company_name || c.company_raw),
     cell: (c) => (c.company_name
     ? tierChip(c.tier) + ' ' + esc(c.company_name)
-    : `<span class="unverified">unmatched: ${esc(c.company_raw)}</span>`) },
+    : c.company_raw ? `${esc(c.company_raw)} <span class="badge warn-badge"
+        title="This firm is not in Companies">Not in Companies</span>` : '<span class="meta">—</span>') },
+  { key: 'reach', label: 'Reach', has: (c) => !!(c.email || c.phone), cell: reachCell },
   { key: 'email', label: 'Email', has: (c) => !!c.email, cell: (c) => (c.email
     ? copyable(c.email) : '<span class="meta">—</span>') },
   { key: 'phone', label: 'Phone', has: (c) => !!c.phone, cell: (c) => (c.phone
@@ -88,7 +94,7 @@ const COLUMNS = [
    a deletion, and a saved choice in localStorage still wins over this list.
    `title` stays despite being empty on 403 of 505: when it IS there it is the
    thing that tells you whether to write to this person at all. */
-const DEFAULT_COLS = ['name', 'title', 'company', 'email', 'phone', 'contact', 'created'];
+const DEFAULT_COLS = ['name', 'company', 'reach', 'contact', 'created'];
 
 function chosen() {
   try {
@@ -101,27 +107,6 @@ function chosen() {
 function setChosen(keys) {
   try { localStorage.setItem(COLS_KEY, JSON.stringify(keys)); } catch { /* ignore */ }
 }
-
-/* Four actions, as icons. As words they ran to 296px a row and pushed Delete
-   past the right edge of the frame on every one of 505 rows: the buttons
-   existed and could not be reached. */
-const ACTIONS = (c) => `
-  <button data-log="contact:${c.id}" class="icon-btn" title="History" aria-label="History"
-    ><svg class="ic" viewBox="0 0 24 24"><use href="#i-history"/></svg></button>
-  <button data-psignal="${c.id}" class="icon-btn" title="Signal" aria-label="Signal"
-    ><svg class="ic" viewBox="0 0 24 24"><use href="#i-signal"/></svg></button>
-  <button data-editc="${c.id}" class="icon-btn" title="Edit" aria-label="Edit"
-    ><svg class="ic" viewBox="0 0 24 24"><use href="#i-edit"/></svg></button>
-  ${c.dropped_at
-    ? `<button data-restorec="${c.id}" data-name="${esc(c.name)}" class="ghost"
-         title="Put ${esc(c.name)} back on the list">Restore</button>`
-    : `<button data-dropc="${c.id}" data-name="${esc(c.name)}" class="icon-btn"
-         title="Drop ${esc(c.name)} — keeps everything, hides them from the list"
-         aria-label="Drop ${esc(c.name)}"
-         ><svg class="ic" viewBox="0 0 24 24"><use href="#i-archive"/></svg></button>`}
-  <button data-delc="${c.id}" data-name="${esc(c.name)}" class="icon-btn danger"
-    title="Delete ${esc(c.name)}" aria-label="Delete ${esc(c.name)}"
-    ><svg class="ic" viewBox="0 0 24 24"><use href="#i-trash"/></svg></button>`;
 
 /* Dropping someone, with the why attached.
 
@@ -217,7 +202,9 @@ export async function drawContacts() {
   const cols = COLUMNS.filter((c) => c.always || keys.includes(c.key)
                                      || forced.includes(c.key));
   const span = cols.length + 2;      // the tick column and the actions column
-  el('#c-count').textContent = `${rows.length} recruiter(s)`;
+  el('#c-chips').innerHTML = chipsHtml(filter, rows.length);
+  const shown = slice(rows);
+  el('#c-pager').innerHTML = pager(rows.length);
   /* Exports exactly what is filtered on screen, never the whole table — the
      rule /crm already lives by, and it is what makes the drop list a backup
      rather than a hiding place: with the Dropped filter on, this is a file of
@@ -229,20 +216,20 @@ export async function drawContacts() {
   link.href = `/api/contacts/export.csv?q=${encodeURIComponent(q)}`
     + `&sort=${encodeURIComponent(sort)}&filter=${encodeURIComponent(filter)}`;
   link.textContent = dropped
-    ? 'Export the dropped as CSV'
-    : 'Export these as CSV';
+    ? 'Export the set-aside as CSV'
+    : 'Export CSV';
   drawColumnPicker(rows);
 
   el('#contacts').innerHTML = `
     <thead><tr><th class="sel"><input type="checkbox" id="c-sel-all"
         aria-label="Select every recruiter shown"></th>${cols.map((c) =>
       `<th>${esc(c.label)}</th>`).join('')}<th class="row-actions"></th></tr></thead>
-    <tbody>${rows.length ? rows.map((c) => `
+    <tbody>${rows.length ? shown.map((c) => `
       <tr>
         <td class="sel"><input type="checkbox" data-sel="${c.id}"
           aria-label="Select ${esc(c.name)}"></td>
         ${cols.map((col) => `<td>${col.cell(c)}</td>`).join('')}
-        <td class="row-actions">${ACTIONS(c)}</td>
+        <td class="row-actions">${rowMenu(c)}</td>
       </tr>
       <tr><td colspan="${span}" class="log-cell">
         <div class="log-panel" data-log-out="contact:${c.id}" hidden></div>
@@ -272,12 +259,32 @@ initBulk(() => ROWS, () => DROP_REASONS);
 
 /* ------------------------------------------------------------------ actions */
 
-for (const id of ['c-sort', 'c-filter']) changeById[id] = () => drawContacts();
-changeById['c-q'] = () => drawContacts();
+const fresh = () => { resetPage(); return drawContacts(); };
+for (const id of ['c-sort', 'c-filter', 'c-q']) changeById[id] = fresh;
 let typing;
 el('#c-q').addEventListener('input', () => {
   clearTimeout(typing);
-  typing = setTimeout(drawContacts, 220);
+  typing = setTimeout(fresh, 220);
+});
+
+// A chip is the same value as the More filters select, so the two agree.
+click.cchip = (v) => { el('#c-filter').value = v; return fresh(); };
+click.cpage = (by) => { turnPage(+by); return drawContacts(); };
+clickById['c-add-open'] = () => {
+  const fold = el('#view-contacts .fold-add');
+  fold.open = true;
+  fold.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  fold.querySelector('[name="name"]').focus();
+};
+
+/* The ⋯ menu: one open at a time, and it closes once an item is pressed. On
+   the table, not the document: it is this list's menu and nobody else's. */
+el('#contacts').addEventListener('toggle', (e) => {
+  if (!e.target.open || !e.target.matches('.row-menu')) return;
+  el('#contacts').querySelectorAll('.row-menu[open]').forEach((d) => { if (d !== e.target) d.open = false; });
+}, true);
+el('#contacts').addEventListener('click', (e) => {
+  if (e.target.closest('.row-menu .menu button')) e.target.closest('.row-menu').open = false;
 });
 
 change.col = () => {
