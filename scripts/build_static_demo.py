@@ -1,12 +1,12 @@
 """Build the static demo: every screen, sample data, no server.
 
 Owns: making `site/` from `web/` plus the API's answers on the demo data
-(`staffing.demo.build`) saved as JSON files, so Cloudflare Pages (or any static
-host) can serve the app for free. Does not own the sample data (`demo.py`) or
+(`staffing.demo.build`) saved as JSON files, so Cloudflare (or any static host)
+can serve the app for free. Does not own the sample data (`demo.py`) or
 how the page reads the files (`web/static-demo.js`).
 
     python scripts/build_static_demo.py          # writes site/
-    npx wrangler pages deploy site --project-name staffing-pipeline-demo
+    npx wrangler deploy             # wrangler.jsonc: a Worker serving site/
 
 Only GET answers are saved. In the page, every other request is answered with a
 403 that says this is a static copy; nothing is ever saved. A GET is looked up
@@ -109,9 +109,10 @@ def build() -> int:
     assert page.count(tag) == 1, "index.html no longer loads /js/main.js as expected"
     page = page.replace(tag, '<script src="/static-demo.js"></script>\n  ' + tag)
     (SITE / "index.html").write_text(page, encoding="utf-8")
-    # Each screen is a literal route on the server; on Pages it is a rewrite.
-    (SITE / "_redirects").write_text("".join(f"/{v} /index.html 200\n" for v in VIEWS),
-                                     encoding="utf-8")
+    # Each screen is a literal route on the server. On Cloudflare the Worker in
+    # wrangler.jsonc serves index.html for any path that is not a file
+    # (single-page-application), which keeps /today in the address bar. A
+    # _redirects rewrite came back as a 307 to / there, so none is written.
     return saved
 
 

@@ -33,7 +33,9 @@
     if (/^\/api\/journal\/\d{4}-\d{2}-\d{2}$/.test(url.pathname)) tries.push(key('/api/journal/_day', []));
     for (const file of tries) {
       const r = await realFetch(file);
-      if (r.ok) return r;
+      // A missing file comes back as index.html with a 200 on the host's
+      // single-page fallback, so only a JSON answer counts as found.
+      if (r.ok && (r.headers.get('content-type') || '').includes('json')) return r;
     }
     return json({ detail: 'Not in the static demo.' }, 404);
   };

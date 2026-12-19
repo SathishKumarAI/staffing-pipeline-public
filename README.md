@@ -51,15 +51,18 @@ docker compose logs tunnel | grep trycloudflare.com
 refuses every route that reads a local file, fetches the web, asks the model or takes an
 upload. The tunnel is a free Cloudflare quick tunnel with a random address.
 
-## The static demo on Cloudflare Pages
+## The static demo on Cloudflare
 
-Free, and no computer needs to stay on. Sample data only; nothing a visitor
-changes is saved.
+View it: <https://staffing-pipeline-demo.sathishkumar786-ml.workers.dev>. It is
+for looking only, with made-up data; nothing a visitor changes is saved. To use
+the app, run your own copy (above).
+
+To publish your own, free, with no computer left on:
 
 ```bash
 python scripts/build_static_demo.py          # writes site/
 npx wrangler login                           # once
-npx wrangler pages deploy site --project-name staffing-pipeline-demo
+npx wrangler deploy                          # wrangler.jsonc: a Worker serving site/
 ```
 
 ## Safety

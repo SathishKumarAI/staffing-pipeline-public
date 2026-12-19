@@ -53,6 +53,10 @@ site/
 docs/adva.md
 docs/Staffing-pipeline-redesign-prompts.zip
 
+# wrangler's own working files (the static demo's deploy).
+.wrangler/
+.dev.vars*
+
 # This public copy ships no docs folder.
 docs/
 STATUS.md
