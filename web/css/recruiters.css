@@ -1,0 +1,102 @@
+/* recruiters.css
+
+   Owns: The Recruiters screen: table floor, armed delete, the Columns and Views popovers, the contact-points panel, the initials avatar.
+   Does not own: The record that opens from a name: overlays.css.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* --- the recruiters table ------------------------------------------------ */
+/* A width floor, so the table scrolls inside its frame rather than squeezing
+   the action column until Delete falls off the right edge — which it did, on
+   every one of 505 rows. */
+#contacts { min-width: 900px; }
+#contacts td { vertical-align: top; overflow-wrap: break-word; }
+#contacts td:nth-child(2) { max-width: 190px; }
+#contacts td:last-child { width: 1%; }
+
+/* A destructive action, armed. Red only on the second look: a delete button
+   that is red at rest makes every row look dangerous. */
+.icon-btn.danger:hover { color: var(--red); border-color: var(--red); }
+.icon-btn.armed { color: var(--base); background: var(--red); border-color: var(--red); }
+
+/* Choosing columns. A disclosure rather than a dialog: it is a preference, not
+   a decision, and it should not take the screen away to make it. */
+.columns { position: relative; }
+.columns > summary { list-style: none; cursor: pointer; display: inline-flex;
+  align-items: center; gap: 7px; padding: 6px 11px; font-size: 13px;
+  color: var(--subtext); background: var(--mantle);
+  border: 1px solid var(--surface1); border-radius: var(--r-control); }
+.columns > summary::-webkit-details-marker { display: none; }
+.columns > summary:hover { background: var(--surface0); color: var(--text); }
+.columns[open] > summary { background: var(--surface0); color: var(--text); }
+#c-columns-list, #c-views-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0;
+  min-width: 210px; background: var(--mantle); border: var(--hairline);
+  border-radius: var(--r-card); box-shadow: var(--shadow-2); padding: var(--sp-2); }
+.col-toggle { display: flex; align-items: center; gap: 9px; padding: 5px 8px;
+  border-radius: 8px; font-size: 13.5px; cursor: pointer; }
+.col-toggle:hover { background: var(--surface0); }
+.col-toggle input:disabled { cursor: default; }
+.col-toggle .meta { margin-left: auto; }
+#c-columns-reset { width: 100%; margin-top: var(--sp-2); }
+/* Saved views share the column picker's popover. A row is the view and the
+   button that deletes it; the form under them names the one on screen. */
+#c-views-list { min-width: 320px; }
+#c-views-list .empty { padding: var(--sp-2); margin: 0; font-size: 13px; }
+#c-views-list .log-form { margin-top: var(--sp-2); padding: var(--sp-2);
+  border-top: var(--hairline); border-radius: 0; flex-wrap: nowrap; }
+.view-row { display: flex; align-items: center; gap: 4px; }
+
+/* ---- the other ways to reach one person -------------------------------- */
+/* A status is never colour alone: each row carries the word as well, because
+   `old` and `bounced` are the two you must not misread as `current`. */
+.points { margin-top: var(--sp-3); border-top: 1px solid var(--surface0);
+  padding-top: var(--sp-3); }
+.points-head { margin: 0 0 var(--sp-2); font-size: 13px; font-weight: 600;
+  color: var(--subtext); }
+.points-head .meta { font-weight: 400; }
+.point-list { list-style: none; margin: 0 0 var(--sp-2); padding: 0;
+  display: flex; flex-direction: column; gap: 4px; }
+.point { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  padding: 5px var(--sp-2); border-radius: 8px; background: var(--surface0); }
+.point-kind { min-width: 62px; font-size: 12.5px; color: var(--overlay); }
+.point-val { font-variant-numeric: tabular-nums; word-break: break-word; }
+.point-label { font-size: 12.5px; color: var(--overlay); }
+.point-status { font-size: 12px; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--surface2); color: var(--subtext); }
+.point.old .point-status { border-color: var(--peach); color: var(--peach); }
+.point.bounced .point-status { border-color: var(--red); color: var(--red); }
+/* Struck through, not hidden: you keep a dead address precisely so you can see
+   it is dead. */
+.point.bounced .point-val { text-decoration: line-through; opacity: .75; }
+.point-acts { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.point-acts select { font-size: 12.5px; padding: 2px 4px; }
+.point-add { margin-top: var(--sp-2); }
+.also-badge { margin-left: 6px; font-size: 11.5px; padding: 0 6px;
+  border-radius: 999px; border: 1px solid var(--surface2); color: var(--overlay); }
+
+/* --- a person ------------------------------------------------------------ */
+/* Initials on a disc, beside the name: the row is about a person, and a person
+   row is recognised by shape before it is read (LinkedIn, Attio). The disc is
+   greyscale on purpose - a hue per person would be eight colours meaning
+   nothing, in a UI where colour is reserved for tier and severity. */
+.person { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.avatar { flex: none; width: 24px; height: 24px; border-radius: 999px;
+  display: inline-grid; place-items: center; background: var(--surface0);
+  color: var(--subtext); font-size: 10.5px; font-weight: 650;
+  box-shadow: inset 0 0 0 1px var(--surface1); }
+
+/* --- several rows at once ------------------------------------------------- */
+/* The tick column is as narrow as a tick. The bar sits over the table and
+   sticks under the top bar, so on row 400 the action for the rows you ticked
+   is still on screen. */
+#contacts .sel { width: 1%; padding-right: 0; vertical-align: middle; }
+.bulk-bar { position: sticky; top: calc(var(--topbar-h) + 6px); z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  margin-bottom: var(--sp-2); padding: 7px 10px; background: var(--mantle);
+  border: 1px solid var(--accent); border-radius: var(--r-control);
+  box-shadow: var(--shadow-2); }
+.bulk-bar b { font-size: 13.5px; margin-right: var(--sp-2); }
+/* `display: flex` above beats the hidden attribute, so the bar showed
+   "0 selected" over the table with nothing ticked. */
+.bulk-bar[hidden] { display: none; }
+

@@ -1,0 +1,1793 @@
+{
+ "sections": [
+  {
+   "id": "your-guide",
+   "title": "From your own guide",
+   "intro": "The plan this app was built on, in short. The other sections add what to say once a recruiter answers.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "A staffing firm is not a job board",
+     "text": "Do not apply to all 200 and wait. Recruiters work on relationships and a specialty. Ten well-chosen firms that you work properly bring more interviews than 100 forms sent blind.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 1",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Put your time where a relationship can form",
+     "text": "Specialists in your field and small regional firms get most of your effort: about 70 percent of new outreach. The very large firms get about 20 percent: register once, set alerts, apply to named roles. Consulting firms hire directly, so treat them as employers: about 10 percent.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 3 and 6",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Find the person, not the firm",
+     "text": "Search for a named recruiter in your specialty at that firm. A named person answers more often than a general inbox.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 4",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Write two or three sentences, with one fact",
+     "text": "Say who you are, the role and level you want, and one real skill or result. Do not send a message that only asks to connect.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 4",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Apply on the firm's site as well",
+     "text": "A message to a recruiter and a formal application are not the same thing. The application puts you in the firm's own system, where a search can find you.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 4",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Ask about roles that are not posted",
+     "text": "Ask if they have an opening that fits now. Then ask to send your resume for their files anyway. Staffing firms fill roles that never reach a job board.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 4",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Follow up once, then stop",
+     "text": "If you hear nothing, write once more after 5 to 7 working days. After two touches, leave it. Do not chase.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 4",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Five to eight new firms a week",
+     "text": "More than that and the quality drops, and you cannot follow up. Keep 30 minutes each Friday to update your tracker and choose next week's firms.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 6",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Fix your materials before the first message",
+     "text": "One resume written for your target field. A short blurb about you. Your availability, rate and salary written down, and the same for every firm. References ready, because a firm moves fast once a client role opens.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 7",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Check an unverified firm before you write",
+     "text": "About half the list was never checked by hand. Take ten seconds to confirm the firm still exists under that name and that the website is the right one.",
+     "sources": [
+      {
+       "title": "Your guide: Working the Staffing and Consulting List, section 8",
+       "url": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-call",
+   "title": "The recruiter's first call",
+   "intro": "The first call is a screen. The recruiter checks that you fit the client's budget, dates and paperwork before they submit you. Have short, factual answers ready.",
+   "items": [
+    {
+     "kind": "qa",
+     "q": "Tell me about yourself.",
+     "why": "It opens the call and shows which parts of your background you think matter most for this role.",
+     "say": "I am an ML engineer with about [N] years of experience. Most recently at [company] I built [system], which [result with a number]. Before that I worked on [one line]. I am now looking for [type of role] where I can [goal].",
+     "avoid": "Do not tell your whole history, add personal detail that has nothing to do with the job, or list what is wrong with your current job.",
+     "sources": [
+      {
+       "title": "Common Interview Questions for a Job and How to Tackle Them (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/common-job-interview-questions"
+      },
+      {
+       "title": "10 Phone Interview Questions Recruiters Like to Ask (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/research/10-phone-interview-questions-recruiters-like-to-ask"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "What are you looking for in your next role?",
+     "why": "They want to match you to the roles they are filling and learn why you are moving.",
+     "say": "I want [contract / full-time] work in [area, for example LLM applications or ML platform]. I prefer [remote / hybrid in city]. The two things that matter most to me are [priority 1] and [priority 2]. I will not consider [dealbreaker].",
+     "avoid": "Do not say you are open to anything. A recruiter cannot match a profile that has no limits.",
+     "sources": [
+      {
+       "title": "Phone Interview Questions and Answers (With 14 Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/phone-interview-questions-and-answers"
+      },
+      {
+       "title": "How to Deal With Pushy Recruiters (Dice)",
+       "url": "https://www.dice.com/career-advice/how-to-deal-with-pushy-recruiters"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "What rate or salary are you looking for?",
+     "why": "They must confirm you fit the budget the client approved before they submit you.",
+     "say": "What range has the client approved for this role? From my research for [role] in [location], I am looking at [low] to [high] per hour on W2. The exact number depends on the full scope and the benefits.",
+     "avoid": "Do not give a number you have not researched, and do not put a figure in your range that you would not accept.",
+     "sources": [
+      {
+       "title": "What is your Desired Salary & Compensation? Tips and sample answers (Levels.fyi)",
+       "url": "https://www.levels.fyi/blog/what-is-desired-salary-and-compensation.html"
+      },
+      {
+       "title": "Phone Interview Questions and Answers (With 14 Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/phone-interview-questions-and-answers"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Are you authorized to work in the US? Will you need sponsorship?",
+     "why": "The client needs to know that you can work legally and whether a visa is involved. US Department of Justice guidance treats these two questions as ones an employer may ask.",
+     "say": "Yes, I am authorized to work in the US. [I will not need sponsorship now or later. / I am on [status], valid until [date], and I will need [sponsorship or a transfer].]",
+     "avoid": "Do not give a vague or wrong answer. This is general information, not legal advice. Ask an immigration lawyer about your own case.",
+     "sources": [
+      {
+       "title": "IER's Frequently Asked Questions (FAQs) (US Department of Justice, Civil Rights Division)",
+       "url": "https://www.justice.gov/crt/frequently-asked-questions-faqs"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "When can you start? What is your notice period?",
+     "why": "The client has a start date in mind, and the recruiter must know if your dates fit.",
+     "say": "I can start [N] weeks after a written offer. I will give my current employer [N] weeks of notice. I have [planned time off on dates], and nothing else affects my start.",
+     "avoid": "Do not promise a date you cannot keep. Ask for the planned start date too, because a firm date is a sign the project is funded.",
+     "sources": [
+      {
+       "title": "Phone Interview Questions and Answers (With 14 Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/phone-interview-questions-and-answers"
+      },
+      {
+       "title": "6 Questions You Should Ask Before Accepting A Contract Position (Motion Recruitment)",
+       "url": "https://motionrecruitment.com/blog/6-questions-you-should-ask-before-accepting-a-contract-position"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Why are you leaving? Can you explain this gap?",
+     "why": "They want to know your reason for moving and whether a client will see a risk.",
+     "say": "I learned [skill] at [company], and now I want [growth or type of work]. For the gap: I left in [month] because [short honest reason]. During that time I [course, project or contract work]. I am ready to start now.",
+     "avoid": "Do not criticize a past employer or teammate. Do not give a long story about the gap. State it, then return to the job.",
+     "sources": [
+      {
+       "title": "Common Interview Questions for a Job and How to Tackle Them (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/common-job-interview-questions"
+      },
+      {
+       "title": "How To Explain Employment Gaps in an Interview (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/how-to-explain-employment-gaps"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Are you interviewing anywhere else?",
+     "why": "They want to know your timeline, how much competition they have, and whether another firm already submitted you.",
+     "say": "Yes. I am in [early / final] rounds for [N] roles of the same type. I expect to decide by [date]. I have already been submitted to [client names], so please do not send me there again.",
+     "avoid": "Do not invent other interviews or offers. You do not need to name companies, except where a double submission is possible.",
+     "sources": [
+      {
+       "title": "How to Answer, 'What Other Companies Are You Interviewing With?' (Insight Global)",
+       "url": "https://insightglobal.com/blog/where-else-are-you-interviewing/"
+      },
+      {
+       "title": "Working With an External Recruiter? Here's Why You Need to Be Honest (TopResume)",
+       "url": "https://topresume.com/career-advice/working-with-external-recruiters"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Do you want W2 or C2C?",
+     "why": "The firm must know how it will pay you, because the rate and the paperwork change with the answer.",
+     "say": "I prefer [W2 / C2C through my own company]. On W2 my rate is [X] per hour. On C2C it is [Y] per hour, because then I pay my own payroll taxes, insurance and time off.",
+     "avoid": "Do not quote the same number for both. Tax and classification rules depend on your facts. This is general information, so check with an accountant.",
+     "sources": [
+      {
+       "title": "W2 vs C2C vs 1099: Tech Contractor Engagement Models Explained (KORE1)",
+       "url": "https://www.kore1.com/w2-vs-c2c-vs-1099/"
+      },
+      {
+       "title": "Independent contractor (self-employed) or employee? (IRS)",
+       "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Will you relocate? Are you open to onsite or hybrid work?",
+     "why": "Clients set the work location, and the recruiter must filter on it early.",
+     "say": "I am based in [city]. I can do [remote / hybrid up to N days a week / onsite] in [area]. I [will / will not] relocate for [condition]. Is this role remote for the full contract, and is that written in the job description?",
+     "avoid": "Do not say yes to onsite work to pass the screen if you plan to refuse later. Confirm the real arrangement now, because a role can be sold as remote and then become onsite at the offer.",
+     "sources": [
+      {
+       "title": "7 Questions to Ask a Recruiter Before Accepting an Interview (Dice)",
+       "url": "https://www.dice.com/career-advice/7-questions-to-ask-a-recruiter-before-accepting-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Can I submit you for this role?",
+     "why": "The firm needs your permission, often called right to represent, to put you in front of one client for one job.",
+     "say": "Before I say yes: who is the end client, and what is the job ID? [Check your submission log.] Yes, you may submit me for this one role at [rate]. Please send me an email that states the client, the role and the rate.",
+     "avoid": "Do not give permission to two firms for the same job. Some clients remove a candidate who arrives twice.",
+     "sources": [
+      {
+       "title": "Can Two Recruiters Submit You for the Same Job? (Real Rules) (Leon Staffing)",
+       "url": "https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/"
+      },
+      {
+       "title": "How Many Staffing Agencies Should You Use per Role (KORE1)",
+       "url": "https://www.kore1.com/how-many-staffing-agencies-per-role/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-recruiter",
+   "title": "Questions to ask the recruiter",
+   "intro": "A recruiter who knows the role can answer most of these. Weak answers tell you how close the firm is to the client.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Who is the end client?",
+     "text": "Ask for the client's name and the job ID before you agree to anything. You cannot check for a double submission without the name. If you were already sent to that client, say so at once.",
+     "sources": [
+      {
+       "title": "Can Two Recruiters Submit You for the Same Job? (Real Rules) (Leon Staffing)",
+       "url": "https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/"
+      },
+      {
+       "title": "Working With an External Recruiter? Here's Why You Need to Be Honest (TopResume)",
+       "url": "https://topresume.com/career-advice/working-with-external-recruiters"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Is this role exclusive to you, and do you work directly with the client?",
+     "text": "Ask if the firm has the role alone or competes with other firms, and if it is a direct vendor or works through another vendor. More firms on one job means more risk that you are sent twice. More layers usually means less information reaches you.",
+     "sources": [
+      {
+       "title": "10 Questions to Ask a Recruiter Before You Sign On (Dice)",
+       "url": "https://www.dice.com/career-advice/10-questions-ask-recruiter-sign"
+      },
+      {
+       "title": "Can Two Recruiters Submit You for the Same Job? (Real Rules) (Leon Staffing)",
+       "url": "https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "What is the bill rate, and what is my pay rate?",
+     "text": "The client pays the firm a bill rate. The firm pays you a pay rate. The difference pays for employer payroll taxes, insurance, benefits, payroll work, recruiting, and the firm's margin. You can ask for both numbers.",
+     "sources": [
+      {
+       "title": "Staffing Agency Markup Explained: Bill Rate vs Pay Rate (Frontline Source Group)",
+       "url": "https://www.frontlinesourcegroup.com/blog-contract-markup-value.html"
+      },
+      {
+       "title": "Staffing Agency Bill Rate: A How-To Guide for Staffing Firms (Bullhorn)",
+       "url": "https://www.bullhorn.com/blog/staffing-agency-bill-rate-temporary-staffing-firms/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How long is the contract, and what happens at the end?",
+     "text": "Ask for the length, the chance of an extension, and what the firm does for you when the contract ends. For contract-to-hire, ask how often this client converts contractors, how long it usually takes, and what salary comes with conversion.",
+     "sources": [
+      {
+       "title": "6 Questions You Should Ask Before Accepting A Contract Position (Motion Recruitment)",
+       "url": "https://motionrecruitment.com/blog/6-questions-you-should-ask-before-accepting-a-contract-position"
+      },
+      {
+       "title": "The Ups (and Downs) of Contract-to-Hire Work (Dice)",
+       "url": "https://www.dice.com/career-advice/the-ups-and-downs-of-contract-to-hire-work"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "What are the employment terms?",
+     "text": "Ask if the role is W2 or 1099, and what benefits or paid time off come with it. Decide which type you prefer before you talk about rate, because the same hourly number is worth different amounts under each.",
+     "sources": [
+      {
+       "title": "6 Questions You Should Ask Before Accepting A Contract Position (Motion Recruitment)",
+       "url": "https://motionrecruitment.com/blog/6-questions-you-should-ask-before-accepting-a-contract-position"
+      },
+      {
+       "title": "W2 vs C2C vs 1099: Tech Contractor Engagement Models Explained (KORE1)",
+       "url": "https://www.kore1.com/w2-vs-c2c-vs-1099/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "What does the interview process look like?",
+     "text": "Ask how many rounds there are, who you will meet, and what each person cares about. Ask how long the job has been open and how many candidates were rejected. A good recruiter helps you prepare.",
+     "sources": [
+      {
+       "title": "7 Questions to Ask a Recruiter Before Accepting an Interview (Dice)",
+       "url": "https://www.dice.com/career-advice/7-questions-to-ask-a-recruiter-before-accepting-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Why is the role open?",
+     "text": "A new project or a growing team is a good sign. If the last person left because of the manager or the team, treat that as a warning and check the story yourself.",
+     "sources": [
+      {
+       "title": "7 Questions to Ask a Recruiter Before Accepting an Interview (Dice)",
+       "url": "https://www.dice.com/career-advice/7-questions-to-ask-a-recruiter-before-accepting-an-interview"
+      },
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Who is the hiring manager, and how long have you worked with them?",
+     "text": "A recruiter with a long relationship can tell you what the manager needs and what the team is like. Ask how many people they placed with this manager and how long those people stayed.",
+     "sources": [
+      {
+       "title": "7 Questions to Ask a Recruiter Before Accepting an Interview (Dice)",
+       "url": "https://www.dice.com/career-advice/7-questions-to-ask-a-recruiter-before-accepting-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Will you submit me only with my permission?",
+     "text": "Ask if the recruiter calls you before each submission, how many resumes they send per job, and if other recruiters at the firm can see your resume. Ask for one point of contact. Tell them you work with other firms and must approve every submission first.",
+     "sources": [
+      {
+       "title": "10 Questions to Ask a Recruiter Before You Sign On (Dice)",
+       "url": "https://www.dice.com/career-advice/10-questions-ask-recruiter-sign"
+      },
+      {
+       "title": "How to Deal With Pushy Recruiters (Dice)",
+       "url": "https://www.dice.com/career-advice/how-to-deal-with-pushy-recruiters"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "When will I get feedback, and what is the next step?",
+     "text": "End each call by asking for the next step and a date. A date gives you a fair time to follow up, and it lets you plan your other processes.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      },
+      {
+       "title": "No Response After an Interview? Here's What to Do If You've Been Ghosted (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/no-response-after-an-interview-heres-what-to-do-if-youve-been-ghosted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "title": "Find the recruiter and write to them",
+   "intro": "Where to find a recruiter's name and address, three emails to start from, and prompts for writing a personal one with Claude. You send every message yourself.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Start with what the firm and the recruiter published",
+     "text": "Most recruiters want to be found. Look in this order: the job post itself (many name the recruiter and an address), the firm's own team or contact page, the signature at the bottom of any email the firm has sent you, and the recruiter's LinkedIn profile under Contact info. In this app, Paste reads a signature or a profile, CRM import reads your old exports, and scripts/mailread.py harvests signatures from a mailbox export. Check what you already hold before you look anywhere else.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "LinkedIn, by hand",
+     "text": "Search for the firm, open its People tab, and filter by a title such as technical recruiter. Open one person's profile and read Contact info. The Save this recruiter bookmark button files the profile you have open. Do it one person at a time, yourself. Do not install a browser extension that reads LinkedIn pages for addresses: LinkedIn restricts accounts for it, and this app never automates LinkedIn for the same reason.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Hunter: the firm's address pattern, and a check that an address exists",
+     "text": "Type the firm's web domain into Hunter's Domain Search. It lists addresses found on public pages and the pattern the firm uses, for example first.last@firm.com. Its Email Finder takes a person's name. Its Email Verifier checks an address before you write to it. The free plan is small and its limits change, so read the pricing page. One review notes it is the only one of these tools that prices verification separately and cheaply.",
+     "sources": [
+      {
+       "title": "Hunter: find and verify professional email addresses",
+       "url": "https://hunter.io/"
+      },
+      {
+       "title": "Best Email Finder Tools in 2026: 14 Tools Compared (Rework)",
+       "url": "https://resources.rework.com/tools/sales-intelligence/best-email-finder-tools-2026"
+      },
+      {
+       "title": "8 Best Free Email Finders for Verified B2B Contacts (Instantly)",
+       "url": "https://instantly.ai/blog/8-best-free-email-finders-for-verified-b2b-contacts/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Apollo: search people by title and company",
+     "text": "Apollo is a database of contacts at companies; its site counts 240 million. Look up the firm and the people whose title holds the word recruiter; for some it shows an address. The free allowance has been changed several times and reviews disagree on the number, so check it yourself. Run any address it gives you through a verifier before you send.",
+     "sources": [
+      {
+       "title": "Apollo.io",
+       "url": "https://www.apollo.io/"
+      },
+      {
+       "title": "Best Email Finder Tools in 2026: 14 Tools Compared (Rework)",
+       "url": "https://resources.rework.com/tools/sales-intelligence/best-email-finder-tools-2026"
+      },
+      {
+       "title": "8 Best Free Email Finders for Verified B2B Contacts (Instantly)",
+       "url": "https://instantly.ai/blog/8-best-free-email-finders-for-verified-b2b-contacts/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "RocketReach: a lookup by name",
+     "text": "RocketReach returns addresses, and sometimes a phone number, for a person you look up, and says it verifies them with each lookup. One review gives its free plan 5 lookups a month, so keep it for the one recruiter you could not find any other way.",
+     "sources": [
+      {
+       "title": "RocketReach",
+       "url": "https://rocketreach.co/"
+      },
+      {
+       "title": "8 Best Free Email Finders for Verified B2B Contacts (Instantly)",
+       "url": "https://instantly.ai/blog/8-best-free-email-finders-for-verified-b2b-contacts/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Work out the address, then verify it",
+     "text": "When you know one address at a firm, you usually know the pattern for all of them. If Dana Lee is dana.lee@firm.com, Sam Roe is probably sam.roe@firm.com. Probably is not good enough: verify the address before you send, because a bounce tells the firm's mail system you are guessing. If it bounces anyway, mark it bounced in the recruiter's record here. The address is kept and marked, so you do not write to it again in six weeks.",
+     "sources": [
+      {
+       "title": "Hunter: find and verify professional email addresses",
+       "url": "https://hunter.io/"
+      },
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Call the office",
+     "text": "A staffing firm's branch has a phone number and someone who answers it. Say which kind of role you do and ask who places it. You get a name, often an address, and the recruiter hears about you from a colleague. It takes two minutes and almost nobody does it.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "What not to do",
+     "text": "Do not buy a list. Do not send one message to fifty people. Do not scrape a site or run a tool over a search result. A recruiter can tell a mass message in one line. One recruiting tool reports that messages giving a specific reason for writing get 47% more replies than those without. One person, one reason, one message. This is general information, not legal advice: rules on unsolicited email differ by country.",
+     "sources": [
+      {
+       "title": "5 recruiting email best practices (Gem)",
+       "url": "https://www.gem.com/blog/5-recruiting-email-best-practices-to-boost-your-open-reply-and-interested"
+      },
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How long, and what subject line",
+     "text": "Keep the body under about 120 words, in two or three short paragraphs; one guide says 80 to 100 is ideal, another suggests 101 to 150 for a recruiter's own first message. Keep the subject line to 1 to 5 words, 4 or fewer if you can, and make it say the role and what you are. Send it Tuesday to Thursday, 8 to 10 in the morning in the recruiter's time zone. These figures come from tools that study recruiters' and sales teams' own outreach, not from studies of job seekers, and the vendors do not agree on everything. The part they agree on: short, specific and easy to answer.",
+     "sources": [
+      {
+       "title": "How to Write Better Subject Lines, According to Data (Reply.io)",
+       "url": "https://reply.io/reply-research-subject-lines/"
+      },
+      {
+       "title": "47 cold email tips (lemlist)",
+       "url": "https://help.lemlist.com/en/articles/4452701-47-cold-email-tips-guaranteed-to-skyrocket-your-reply-rate-to-the-moon"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Template: a first email to a recruiter",
+     "why": "For a recruiter at a firm that places your kind of role, when no specific job is open. The draft buttons in this app fill a shorter version from My materials.",
+     "say": "Subject: ML engineer, [your city or remote], available [date]\n\nHi [first name],\n\nI am an ML engineer with [N] years of experience. Most recently I [one thing you built, with one number].\n\nI saw that [firm] places [the kind of role, in the words their site uses]. I am looking for [contract / full-time] work in [area], [remote / hybrid in city], from [date].\n\nMy resume is attached. If you have a role open that fits, I can talk [two specific times].\n\n[Your name]\n[Phone]",
+     "avoid": "Do not send it with a bracket left in. Do not praise the firm. Say one true, specific thing about why you chose it, or say nothing.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      },
+      {
+       "title": "47 cold email tips (lemlist)",
+       "url": "https://help.lemlist.com/en/articles/4452701-47-cold-email-tips-guaranteed-to-skyrocket-your-reply-rate-to-the-moon"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Template: about one role they posted",
+     "why": "When the recruiter posted a role you fit. It answers the three things they screen on first: can you do it, when, and on what terms.",
+     "say": "Subject: [Job title], [job ID if the post has one]\n\nHi [first name],\n\nI am writing about the [job title] role you posted on [where, and the date].\n\nThe post asks for [the two requirements that matter most]. At [company] I [what you did that is the same work, with one number].\n\nI am available from [date], on [W2 / C2C], at [rate or \"a rate we can discuss\"]. My resume is attached.\n\nIs the role still open?\n\n[Your name]\n[Phone]",
+     "avoid": "Do not list every skill in the post. Name the two that matter and show one piece of work that proves them.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Template: the one follow-up",
+     "why": "Six days after a first note with no answer. This app adds that task once and never a second time.",
+     "say": "Subject: Re: [the same subject as your first email]\n\nHi [first name],\n\nI wrote on [date] about [role or kind of work]. I am still available, and since then [one new fact: a certification, a finished project, a changed start date].\n\nIf the timing is wrong, tell me and I will not write again.\n\n[Your name]",
+     "avoid": "Do not write 'just checking in' or 'bumping this'. Add one new fact or do not send it.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How to keep it from reading as written by a machine",
+     "text": "A recruiter reads many messages a day and has learned the signs. Cut any sentence that could go to a different recruiter unchanged. Cut the opening that says nothing ('I hope this finds you well', 'I am reaching out because'). Cut 'passionate', 'excited', 'leverage', 'results-driven', and any list of three adjectives. Use a number where you used an adjective: not 'large scale', but '700,000 documents'. Write it the way you would say it on the phone. Then read it aloud once: where you stumble, it is not your sentence.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      },
+      {
+       "title": "5 recruiting email best practices (Gem)",
+       "url": "https://www.gem.com/blog/5-recruiting-email-best-practices-to-boost-your-open-reply-and-interested"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How to use Claude for this, in five steps",
+     "text": "1. Fill My materials here and copy your blurb. 2. Copy what the recruiter published: the profile, the signature or the job post. 3. Paste both into the drafting prompt below, with two or three emails you wrote yourself, so it has your voice to match. 4. Read what comes back against the facts: the prompt tells Claude to mark what it could not support, and you remove or fix those. 5. Change at least one sentence by hand, then send it yourself. Claude's guidance for prompts is the same as for a colleague: say plainly what you want, give the context, and show examples. Note that text you paste into Claude leaves this computer; this app itself sends nothing anywhere.",
+     "sources": [
+      {
+       "title": "Prompting best practices: be clear and direct (Anthropic)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"
+      },
+      {
+       "title": "Prompting best practices: use examples (Anthropic)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+      },
+      {
+       "title": "Best practices for prompt engineering (Claude blog)",
+       "url": "https://claude.com/blog/best-practices-for-prompt-engineering"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Prompt: draft one personal email",
+     "why": "The main prompt. Each part is in its own tag so your facts are not read as instructions, and your own emails are the examples it matches.",
+     "say": "You will help me write one short email to one recruiter. I will send it myself.\n\n<me>\n[Paste your About-me blurb from My materials, your target role, years, availability, rate and location.]\n</me>\n\n<recruiter>\n[Paste what you know: their name, title, firm, and the text of their profile, signature or job post. Only what they published.]\n</recruiter>\n\n<reason>\n[Why this person and why now, in your own words. One sentence is enough. If you have no reason, say so.]\n</reason>\n\n<my_voice>\n[Paste two or three emails you wrote yourself. Any subject. These show how I write.]\n</my_voice>\n\nWrite the email.\n\nRules:\n- At most 110 words in the body. A subject line of 2 to 6 words that names the role.\n- Use only facts from the tags above. If a fact you need is missing, put it in [brackets] and list it after the email. Never invent a number, a project, a mutual contact or praise for their firm.\n- One specific detail from <recruiter> that shows I read it. Not flattery.\n- One clear question or next step at the end.\n- Match the sentence length and plainness of <my_voice>. Contractions as I use them.\n- Do not use: \"I hope this email finds you well\", \"I am reaching out\", \"passionate\", \"leverage\", \"synergy\", \"excited to\", \"thrilled\", \"delve\", \"in today's\", exclamation marks, or a list of three adjectives.\n- No dashes used as pauses. Plain sentences.\n\nAfter the email, list every sentence that could be sent unchanged to a different recruiter. I will rewrite those.",
+     "avoid": "Do not skip <my_voice>. Without examples of your own writing, every draft sounds the same as everybody else's.",
+     "sources": [
+      {
+       "title": "Prompting best practices: be clear and direct (Anthropic)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"
+      },
+      {
+       "title": "Prompting best practices: use examples (Anthropic)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+      },
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Prompt: teach it how you write, once",
+     "why": "Run this one time. Keep the six-line style note it gives you and paste it under <my_voice> in later prompts, so you do not paste whole emails each time.",
+     "say": "Below are emails I wrote myself. Read them and describe how I write, so that you can match it later.\n\n<my_emails>\n[Paste three to five emails you wrote. Remove other people's names.]\n</my_emails>\n\nGive me:\n1. My usual sentence length, in words.\n2. How I open and how I close.\n3. Words and phrases I use often.\n4. Things I never do (for example: exclamation marks, long greetings).\n5. A six-line style note I can paste into a later prompt under the heading <my_voice>.\n\nDescribe what is there. Do not improve it.",
+     "avoid": "Do not paste emails that hold other people's private details.",
+     "sources": [
+      {
+       "title": "Prompting best practices: use examples (Anthropic)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+      },
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Prompt: check a draft before you send it",
+     "why": "Use it on any draft, yours or Claude's. It looks for the three things that lose a reply: a claim you cannot prove, a sentence that fits anyone, and a phrase that reads as a template.",
+     "say": "Here is an email I am about to send to a recruiter. Do not rewrite it yet.\n\n<email>\n[Paste your draft.]\n</email>\n\n<facts_i_can_prove>\n[Paste your resume lines or your blurb.]\n</facts_i_can_prove>\n\nCheck it and answer in this order:\n1. Every claim in the email that is not supported by <facts_i_can_prove>. Quote it.\n2. Every sentence that could be sent unchanged to any recruiter at any firm. Quote it.\n3. Every phrase that reads as written by a machine or a template. Quote it and say why.\n4. The word count of the body, and whether the recruiter can tell in the first two lines what I do and what I want.\n5. The one change that would most improve the chance of a reply.\n\nThen, only if I ask, give one rewritten version that keeps my wording wherever it was already plain.",
+     "avoid": "Do not ask it to 'make this better'. That request is how drafts get longer and vaguer.",
+     "sources": [
+      {
+       "title": "Prompting best practices: be clear and direct (Anthropic)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"
+      },
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Prompt: cut it to 90 words and write the subject line",
+     "why": "When the draft is true and specific and still too long.",
+     "say": "Shorten this email to at most 90 words without adding anything.\n\n<email>\n[Paste your draft.]\n</email>\n\nRules:\n- Keep every fact and every number. Remove greetings that say nothing, repeated ideas and adjectives.\n- Keep my words where you can. Do not replace a plain word with a longer one.\n- Give me three subject lines of 2 to 6 words. Each must name the role or the skill. No questions with \"quick\", no \"opportunity\".\n- After it, list what you removed, so I can put something back.",
+     "avoid": "Do not accept a shorter version that dropped your one number.",
+     "sources": [
+      {
+       "title": "How to Write Better Subject Lines, According to Data (Reply.io)",
+       "url": "https://reply.io/reply-research-subject-lines/"
+      },
+      {
+       "title": "Written for this app, 2026-12-13",
+       "url": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "title": "Make connections",
+   "intro": "How to meet people in the field you want: alumni, informational interviews, a connection note, and the work-authorization question. Each item was read against its source page on 2026-12-18. You send every message yourself.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Start with alumni of your own school",
+     "text": "An informational interview is a short conversation to learn about a field, not to ask for a job. Alumni are the easiest people to ask: career centers note they often take a special interest in giving back to students from their school. Look for them in your school's alumni directory and on LinkedIn, filtered by your school.",
+     "sources": [
+      {
+       "title": "UC Berkeley Career Engagement: Informational Interviews",
+       "url": "https://career.berkeley.edu/start-exploring/informational-interviews/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Ask for 20 minutes, and say so",
+     "text": "Be clear about what you are asking for. A short, fixed time is easier to say yes to; one career office suggests 20 minutes. Offer two or three times, and keep to the time you asked for.",
+     "sources": [
+      {
+       "title": "Harvard Griffin GSAS Guide to Building Professional Connections",
+       "url": "https://careerservices.fas.harvard.edu/resources/harvard-griffin-gsas-guide-to-building-professional-connections/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Never ask for a job in the conversation",
+     "text": "Do not ask your contact for a job, even indirectly. You are there to learn how the work and the hiring really happen. If there is a role, a good conversation is what makes them offer to pass your name on.",
+     "sources": [
+      {
+       "title": "Harvard Extension School Guide to Building your Network",
+       "url": "https://careerservices.fas.harvard.edu/resources/harvard-extension-school-guide-to-building-your-network/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Ask open questions, and ask who else to meet",
+     "text": "Avoid questions that can be answered yes or no; ask what and how. Before you finish, ask: \"Are there other people you think I should meet as I continue to look into this field?\" Each conversation can lead to the next one.",
+     "sources": [
+      {
+       "title": "Harvard Extension School Guide to Building your Network",
+       "url": "https://careerservices.fas.harvard.edu/resources/harvard-extension-school-guide-to-building-your-network/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "A LinkedIn note is short, and you get few of them",
+     "text": "Without Premium, LinkedIn lets you add a personal note to up to three connection requests a month, of up to 200 characters each. Spend them on the people you most want to reach, and write one specific line about why.",
+     "sources": [
+      {
+       "title": "LinkedIn Help: Personalize invitations to connect",
+       "url": "https://linkedin.com/help/linkedin/answer/46662/personalizing-invitations-to-connect?lang=en"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "The work-authorization question, for F-1 students",
+     "text": "If you have employment authorization now, the answer to \"Are you authorized to work in the US?\" is yes. If you are eligible for CPT or OPT and will apply, you may answer yes, but add a short line that explains it. This is general information, not legal advice; confirm with your DSO. See the Status screen for your own dates.",
+     "sources": [
+      {
+       "title": "Carnegie Mellon Office of International Education: Work Authorization",
+       "url": "https://www.cmu.edu/oie/employment/resources/work-authorization.html"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Template: asking an alumnus for 20 minutes",
+     "why": "For someone from your school who works where you want to work, when you have no introduction. Keep it under 120 words.",
+     "say": "Subject: [School] [degree] student, 20 minutes about [their field]\n\nHi [first name],\n\nI am a [degree] student at [school], graduating in [month year]. I saw that you work on [one specific thing from their profile] at [company].\n\nI am trying to learn how people get into [the field]. Could I have 20 minutes of your time in the next two weeks? I can talk [two specific times], or any time that suits you.\n\nThank you,\n[Your name]",
+     "avoid": "Do not attach a resume or ask about openings in this first note. Do not send it with a bracket left in.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-18",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Template: a LinkedIn connection note",
+     "why": "For one of your few personal notes a month. It must fit in 200 characters.",
+     "say": "Hi [first name], I am a [school] [degree] student moving into [field]. Your work on [one specific thing] stood out to me. I would like to follow your work and learn from it.",
+     "avoid": "Do not ask for a job or a referral in the note. Count the characters before you send it.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-18",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Thank them the same day, and write it down",
+     "text": "Send a short thank-you the same day, naming one thing you learned. Then file the person in Recruiters (or Add a recruiter), log the conversation, and write a line in the Journal, so you know when to write again.",
+     "sources": [
+      {
+       "title": "Written for this app, 2026-12-18",
+       "url": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-to-talk",
+   "title": "How to talk to recruiters",
+   "intro": "Recruiters place people they trust. Be clear, be consistent, and be easy to work with.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Give every firm the same rate and dates",
+     "text": "Recruiters talk to each other, and clients see more than one firm. Trying to move to a second firm for a higher rate after you were submitted can remove you from the job.",
+     "sources": [
+      {
+       "title": "Working With an External Recruiter? Here's Why You Need to Be Honest (TopResume)",
+       "url": "https://topresume.com/career-advice/working-with-external-recruiters"
+      },
+      {
+       "title": "Can Two Recruiters Submit You for the Same Job? (Real Rules) (Leon Staffing)",
+       "url": "https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Use numbers and outcomes",
+     "text": "Give two or three strong results, not a long list. Attach a number to each one where you can. Say what you did yourself, with 'I', even when the work was a team effort.",
+     "sources": [
+      {
+       "title": "Showing Interviewers Why They Should Hire You (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/interview-question-why-should-we-hire-you"
+      },
+      {
+       "title": "Using the STAR method for your next behavioral interview (MIT Career Advising and Professional Development)",
+       "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Follow up on a schedule",
+     "text": "If they gave you a date, wait until a day or two after it. With no date, wait about a week. Keep the message short: who you are, which role, that you are still interested, and when you are free. Two or three messages in total is enough.",
+     "sources": [
+      {
+       "title": "How To Write a Follow-Up Email (With Templates and Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/career-development/follow-up-email"
+      },
+      {
+       "title": "No Response After an Interview? Here's What to Do If You've Been Ghosted (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/no-response-after-an-interview-heres-what-to-do-if-youve-been-ghosted"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Say no fast and politely",
+     "text": "If a role does not fit, send a short reply that thanks them and says you are not interested. Then state what you do want: the type of company, the role, the work setup, and your dealbreakers. A good recruiter will send better matches next time.",
+     "sources": [
+      {
+       "title": "How to Deal With Pushy Recruiters (Dice)",
+       "url": "https://www.dice.com/career-advice/how-to-deal-with-pushy-recruiters"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "When a recruiter goes quiet",
+     "text": "Send one short, polite follow-up and continue your search. Silence can mean the hiring is slow, the role is on hold, other interviews are still in progress, or the client chose someone else. The employer is the recruiter's client, so your calls are not always first. Do not show anger, in private or in public.",
+     "sources": [
+      {
+       "title": "No Response After an Interview? Here's What to Do If You've Been Ghosted (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/no-response-after-an-interview-heres-what-to-do-if-youve-been-ghosted"
+      },
+      {
+       "title": "Pros and Cons of Working With a Staffing Agency to Find a Job (Kelly Services)",
+       "url": "https://www.mykelly.com/career-advice/pros-and-cons-of-working-with-a-staffing-agency"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Be honest about your other processes",
+     "text": "Tell your recruiter about other recruiters, pending offers, and any job you have accepted. Never claim an offer you do not have, because some companies ask to see the letter.",
+     "sources": [
+      {
+       "title": "Working With an External Recruiter? Here's Why You Need to Be Honest (TopResume)",
+       "url": "https://topresume.com/career-advice/working-with-external-recruiters"
+      },
+      {
+       "title": "Levels.fyi Ultimate Negotiation Guide",
+       "url": "https://www.levels.fyi/blog/ultimate-negotiation-guide.html"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Confirm what was agreed in writing",
+     "text": "After each call, send a short recap email: client, role, rate, and next step. Ask the recruiter to confirm it. Your own notes do not bind anyone, but a confirmed email is a record both sides can point to.",
+     "sources": [
+      {
+       "title": "Levels.fyi Ultimate Negotiation Guide",
+       "url": "https://www.levels.fyi/blog/ultimate-negotiation-guide.html"
+      },
+      {
+       "title": "Salary Negotiation: Make More Money, Be More Valued (Kalzumeus)",
+       "url": "https://www.kalzumeus.com/2012/01/23/salary-negotiation/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Keep a submission log",
+     "text": "Record the date, end client, job ID, and recruiter for every submission. Check the log before you approve a new one. If you find a duplicate early, ask the later recruiter to hold or withdraw it.",
+     "sources": [
+      {
+       "title": "Can Two Recruiters Submit You for the Same Job? (Real Rules) (Leon Staffing)",
+       "url": "https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "approaches",
+   "title": "Choices and trade-offs",
+   "intro": "Most choices here have no single right answer. Each option lists what you gain, what you give up, and when it fits.",
+   "items": [
+    {
+     "kind": "compare",
+     "title": "W2, C2C or 1099",
+     "options": [
+      {
+       "name": "W2 through the staffing firm",
+       "pros": [
+        "The firm withholds income tax and pays the employer share of payroll tax",
+        "Benefits or paid time off may come through the firm",
+        "Least paperwork for you"
+       ],
+       "cons": [
+        "The hourly rate is usually lower than C2C",
+        "You depend on the firm's benefits, which differ from firm to firm"
+       ],
+       "best_when": "You want simple pay and taxes, or you need employer benefits."
+      },
+      {
+       "name": "C2C (corp-to-corp)",
+       "pros": [
+        "Usually a higher hourly rate",
+        "Your company invoices like any other vendor"
+       ],
+       "cons": [
+        "You pay all payroll tax, your own health cover and insurance",
+        "You pay an accountant and carry unpaid gaps",
+        "Onboarding is slower"
+       ],
+       "best_when": "You already run a real business entity and the higher rate covers the extra costs."
+      },
+      {
+       "name": "1099 as an individual",
+       "pros": [
+        "Little paperwork and quick to start",
+        "Nothing is withheld from your pay"
+       ],
+       "cons": [
+        "You owe the full self-employment tax",
+        "No benefits or paid time off",
+        "The label does not decide your status: the IRS looks at behavioral control, financial control and the type of relationship"
+       ],
+       "best_when": "The work is short and independent, and you have checked the tax effect with an accountant."
+      }
+     ],
+     "sources": [
+      {
+       "title": "W2 vs C2C vs 1099: Tech Contractor Engagement Models Explained (KORE1)",
+       "url": "https://www.kore1.com/w2-vs-c2c-vs-1099/"
+      },
+      {
+       "title": "Independent contractor (self-employed) or employee? (IRS)",
+       "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee"
+      }
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Contract, contract-to-hire or full-time",
+     "options": [
+      {
+       "name": "Contract",
+       "pros": [
+        "Hourly pay is often higher than the same permanent role",
+        "You can start quickly",
+        "You know the end date and can plan the next role"
+       ],
+       "cons": [
+        "It ends on a date and you must find the next one",
+        "Benefits depend on the firm and the terms"
+       ],
+       "best_when": "You want a higher rate and can manage gaps between contracts."
+      },
+      {
+       "name": "Contract-to-hire",
+       "pros": [
+        "A path to a permanent job",
+        "You and the team test the fit first",
+        "Useful when you are between jobs"
+       ],
+       "cons": [
+        "Conversion is not guaranteed",
+        "The permanent salary can be lower than the contract pay"
+       ],
+       "best_when": "The client has a record of converting contractors and tells you the timeline and salary in advance."
+      },
+      {
+       "name": "Full-time",
+       "pros": [
+        "Stable pay and employer benefits",
+        "No end date to plan around"
+       ],
+       "cons": [
+        "Base pay can be lower than a contract rate",
+        "Less freedom to change projects"
+       ],
+       "best_when": "You want stability more than a high hourly rate."
+      }
+     ],
+     "sources": [
+      {
+       "title": "The Ups (and Downs) of Contract-to-Hire Work (Dice)",
+       "url": "https://www.dice.com/career-advice/the-ups-and-downs-of-contract-to-hire-work"
+      },
+      {
+       "title": "6 Questions You Should Ask Before Accepting A Contract Position (Motion Recruitment)",
+       "url": "https://motionrecruitment.com/blog/6-questions-you-should-ask-before-accepting-a-contract-position"
+      }
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "One recruiter or several firms",
+     "options": [
+      {
+       "name": "One trusted recruiter",
+       "pros": [
+        "No risk of a double submission",
+        "The recruiter learns your goals well",
+        "Less of your time on calls"
+       ],
+       "cons": [
+        "You see only that firm's clients",
+        "You depend on one person's effort"
+       ],
+       "best_when": "The recruiter has a strong record of placing people like you with clients you want."
+      },
+      {
+       "name": "Several firms at once",
+       "pros": [
+        "You see more roles, which matters for contract work",
+        "You can compare how firms work"
+       ],
+       "cons": [
+        "Two firms can send you to the same job, and some clients reject duplicates",
+        "You must track every submission and tell each firm about the others"
+       ],
+       "best_when": "You keep a submission log and require approval before every submission."
+      }
+     ],
+     "sources": [
+      {
+       "title": "10 Questions to Ask a Recruiter Before You Sign On (Dice)",
+       "url": "https://www.dice.com/career-advice/10-questions-ask-recruiter-sign"
+      },
+      {
+       "title": "How to Deal With Pushy Recruiters (Dice)",
+       "url": "https://www.dice.com/career-advice/how-to-deal-with-pushy-recruiters"
+      }
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Email, phone or LinkedIn message for first contact",
+     "options": [
+      {
+       "name": "Email",
+       "pros": [
+        "Leaves a written record",
+        "Room for a resume and exact details",
+        "The reader answers when free"
+       ],
+       "cons": [
+        "Easy to ignore",
+        "A long email is not read"
+       ],
+       "best_when": "You have the person's address and want a record of rate, dates and role."
+      },
+      {
+       "name": "Phone call",
+       "pros": [
+        "Fast answers",
+        "Tone is clear and trust builds sooner"
+       ],
+       "cons": [
+        "No record unless you send a recap",
+        "The timing can be bad for the other person"
+       ],
+       "best_when": "The recruiter asked for a call, or the matter is urgent or sensitive."
+      },
+      {
+       "name": "LinkedIn message",
+       "pros": [
+        "Your profile is one click away",
+        "LinkedIn's own data shows short, personal messages get more replies than long or bulk ones"
+       ],
+       "cons": [
+        "Poor for long detail",
+        "Some people check it rarely"
+       ],
+       "best_when": "You have no email address and can state your point in a few lines."
+      }
+     ],
+     "sources": [
+      {
+       "title": "How to Improve Your InMail Response Rate, According to LinkedIn Data (LinkedIn Talent Blog)",
+       "url": "https://www.linkedin.com/business/talent/blog/talent-strategy/these-inmails-get-best-response-rates"
+      },
+      {
+       "title": "How To Write a Follow-Up Email (With Templates and Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/career-development/follow-up-email"
+      }
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Name your number first or ask for their range first",
+     "options": [
+      {
+       "name": "Ask for their range first",
+       "pros": [
+        "You do not anchor yourself too low",
+        "You learn the budget before you commit"
+       ],
+       "cons": [
+        "Some recruiters will not move forward without a number",
+        "The first number from their side can pull the talk down"
+       ],
+       "best_when": "You do not know the market range for this role yet."
+      },
+      {
+       "name": "Name your number first",
+       "pros": [
+        "The first number tends to pull the final result toward it",
+        "It saves time when you know the range"
+       ],
+       "cons": [
+        "A number that is too low costs you money",
+        "A number that is too high can screen you out"
+       ],
+       "best_when": "You have solid market data and can open a little above your target with reasons."
+      }
+     ],
+     "sources": [
+      {
+       "title": "What is Anchoring in Negotiation? (Harvard PON)",
+       "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/what-is-anchoring-in-negotiation/"
+      },
+      {
+       "title": "Salary Negotiation: Make More Money, Be More Valued (Kalzumeus)",
+       "url": "https://www.kalzumeus.com/2012/01/23/salary-negotiation/"
+      }
+     ]
+    },
+    {
+     "kind": "compare",
+     "title": "Agency recruiter or direct application",
+     "options": [
+      {
+       "name": "Agency recruiter",
+       "pros": [
+        "Can put you in front of a hiring manager directly",
+        "One conversation can lead to several roles",
+        "May know of roles that are not advertised",
+        "You do not pay a fee"
+       ],
+       "cons": [
+        "The employer is the recruiter's client, not you",
+        "Quality differs a lot from firm to firm",
+        "Many placements start as contract work"
+       ],
+       "best_when": "You want contract roles, or access to clients that hire mainly through staffing partners."
+      },
+      {
+       "name": "Direct application",
+       "pros": [
+        "No firm between you and the employer",
+        "You control every message and every number"
+       ],
+       "cons": [
+        "Nobody speaks for you inside the company",
+        "Your resume goes through the normal screening queue"
+       ],
+       "best_when": "You want a permanent role at a specific company, and no firm has submitted you there."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Pros and Cons of Working With a Staffing Agency to Find a Job (Kelly Services)",
+       "url": "https://www.mykelly.com/career-advice/pros-and-cons-of-working-with-a-staffing-agency"
+      },
+      {
+       "title": "10 Questions to Ask a Recruiter Before You Sign On (Dice)",
+       "url": "https://www.dice.com/career-advice/10-questions-ask-recruiter-sign"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "negotiation",
+   "title": "Negotiating rate and offer",
+   "intro": "Prepare before you talk numbers. Know the market, know your floor, and keep every agreement in writing.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Know your market rate",
+     "text": "Look up pay for your role, level and location before the first call. Use more than one source, for example a compensation site for tech roles and the government wage data by occupation and area. Then set a range from that data, with a bottom you would really accept.",
+     "sources": [
+      {
+       "title": "What is your Desired Salary & Compensation? Tips and sample answers (Levels.fyi)",
+       "url": "https://www.levels.fyi/blog/what-is-desired-salary-and-compensation.html"
+      },
+      {
+       "title": "Occupational Employment and Wage Statistics (US Bureau of Labor Statistics)",
+       "url": "https://www.bls.gov/oes/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Anchor with a researched range",
+     "text": "The first number in a negotiation pulls later numbers toward it. If you name one, open a little above your target and give your reasons. Do not treat 'the rate is fixed' as final without one polite question about it.",
+     "sources": [
+      {
+       "title": "Meet Your Salary Expectations (Harvard PON)",
+       "url": "https://www.pon.harvard.edu/daily/business-negotiations/meet-your-salary-expectations/"
+      },
+      {
+       "title": "How To Negotiate Salary After a Job Offer (With 13 Tips) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/pay-salary/how-to-negotiate-salary"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Convert rates with rough arithmetic",
+     "text": "These are rough numbers only. A full-time year is about 2,080 hours (40 hours x 52 weeks). The US federal pay system divides by 2,087. So 70 dollars an hour is about 145,000 dollars a year if every week is paid, and less if holidays and gaps are unpaid. One staffing firm's rule of thumb puts a C2C rate 25 to 40 percent above the equal W2 rate, because on C2C you pay both halves of payroll tax, your insurance and your own time off. Check your own case with an accountant.",
+     "sources": [
+      {
+       "title": "Computing Hourly Rates of Pay Using the 2,087-Hour Divisor (US Office of Personnel Management)",
+       "url": "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor/"
+      },
+      {
+       "title": "W2 vs C2C vs 1099: Tech Contractor Engagement Models Explained (KORE1)",
+       "url": "https://www.kore1.com/w2-vs-c2c-vs-1099/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Know your walk-away point",
+     "text": "Your BATNA is what you will do if this deal fails: another offer, your current job, or more search time. List real options, not hopes. Put them in the same terms as the offer, then compare. Decide your minimum before the call, and be ready to say no below it.",
+     "sources": [
+      {
+       "title": "What is BATNA? How to Find Your Best Alternative to a Negotiated Agreement (Harvard PON)",
+       "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
+      },
+      {
+       "title": "How To Negotiate Salary After a Job Offer (With 13 Tips) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/pay-salary/how-to-negotiate-salary"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Negotiate the whole package",
+     "text": "Rate is one item. You can also ask about paid time off, remote days, hours, contract length, start date, and training. If one item is stuck, set it aside and move to another, then trade between them.",
+     "sources": [
+      {
+       "title": "Salary Negotiation: Make More Money, Be More Valued (Kalzumeus)",
+       "url": "https://www.kalzumeus.com/2012/01/23/salary-negotiation/"
+      },
+      {
+       "title": "How To Counteroffer Your Salary After Receiving a Job Offer (Indeed)",
+       "url": "https://www.indeed.com/career-advice/pay-salary/how-to-counter-offer"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Pause, and do not accept on the spot",
+     "text": "After you hear a number, wait a few seconds before you answer. A pause gives you time to think and stops you from giving something away too early. You do not need to decide on the first call. Thank them and ask for time to review.",
+     "sources": [
+      {
+       "title": "Silence in Negotiation: Why Saying Nothing Can Be Powerful (Harvard PON)",
+       "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/dear-negotiation-coach-when-silence-is-golden-nb/"
+      },
+      {
+       "title": "Levels.fyi Ultimate Negotiation Guide",
+       "url": "https://www.levels.fyi/blog/ultimate-negotiation-guide.html"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Get it in writing",
+     "text": "Ask for a written offer before you resign or turn down other roles. If terms change in a call, ask for a revised written version. If a formal document is not ready, ask for an email that confirms the rate and the start date.",
+     "sources": [
+      {
+       "title": "How To Counteroffer Your Salary After Receiving a Job Offer (Indeed)",
+       "url": "https://www.indeed.com/career-advice/pay-salary/how-to-counter-offer"
+      },
+      {
+       "title": "Harvard College: Evaluating and Negotiating Job and Internship offers (Harvard FAS Mignone Center for Career Success)",
+       "url": "https://careerservices.fas.harvard.edu/resources/harvard-college-evaluating-and-negotiating-job-and-internship-offers/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Ask for a raise at extension time",
+     "text": "An extension is a new agreement, so it is a fair time to discuss rate. Tell your recruiter early that you expect an extension and want to review the rate. Let the recruiter carry the request to the client. Bring market data and what you delivered. Note that the client decides on the extension, not the firm.",
+     "sources": [
+      {
+       "title": "IT contract renewal: what to expect of agents (ContractorUK)",
+       "url": "https://www.contractoruk.com/agencies/it_contract_renewal.html"
+      },
+      {
+       "title": "How To Negotiate Salary After a Job Offer (With 13 Tips) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/pay-salary/how-to-negotiate-salary"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "When they ask for your current salary",
+     "text": "Many US states and some cities now restrict employers from asking about pay history. One tracker counted 22 state-wide bans and 24 local ones in April 2026, and the rules differ by place. This is general information, not legal advice. In any state you can move the talk to the future: 'I would rather focus on the range for this role. I am looking for [low] to [high].'",
+     "sources": [
+      {
+       "title": "A running list of states and localities that have outlawed pay history questions (HR Dive)",
+       "url": "https://www.hrdive.com/news/salary-history-ban-states-list/516662/"
+      },
+      {
+       "title": "Salary Negotiation: Make More Money, Be More Valued (Kalzumeus)",
+       "url": "https://www.kalzumeus.com/2012/01/23/salary-negotiation/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Counter-offer etiquette",
+     "text": "Thank them first and say you are still interested. Ask for two or three days if you need them. Then give one clear number, a little above your target, with your reasons. Do not give ultimatums. Stay polite whatever the answer is, and ask for the final terms in writing.",
+     "sources": [
+      {
+       "title": "How To Counteroffer Your Salary After Receiving a Job Offer (Indeed)",
+       "url": "https://www.indeed.com/career-advice/pay-salary/how-to-counter-offer"
+      },
+      {
+       "title": "Levels.fyi Ultimate Negotiation Guide",
+       "url": "https://www.levels.fyi/blog/ultimate-negotiation-guide.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hiring-manager",
+   "title": "The hiring manager interview",
+   "intro": "The manager wants proof that you can do the work and work with the team. Answer with real examples and results.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Use the STAR method for stories",
+     "text": "Give the Situation, the Task, the Action, and the Result. Spend most of the time on what you did. End with a result, with a number if you have one, and what you learned. Prepare three to five stories you can adapt, and keep each answer to about two minutes.",
+     "sources": [
+      {
+       "title": "Using the STAR method for your next behavioral interview (MIT Career Advising and Professional Development)",
+       "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+      },
+      {
+       "title": "How To Use the STAR Interview Response Technique (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/how-to-use-the-star-interview-response-technique"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Walk me through a project you are proud of.",
+     "why": "It shows how you solve problems, work with others, and deliver.",
+     "say": "The goal was [business problem]. I owned [your part] on a team of [N]. I chose [approach] because [reason], built [what], and tested it with [method]. The result was [metric change]. If I did it again, I would [lesson].",
+     "avoid": "Do not describe only what the team did. The manager is hiring you, so say what you did.",
+     "sources": [
+      {
+       "title": "10 Phone Interview Questions Recruiters Like to Ask (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/research/10-phone-interview-questions-recruiters-like-to-ask"
+      },
+      {
+       "title": "Using the STAR method for your next behavioral interview (MIT Career Advising and Professional Development)",
+       "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Tell me about a time you failed.",
+     "why": "They want to see that you own mistakes and learn from them.",
+     "say": "On [project], I [what went wrong] because I [your part in it]. I told [who] at once and fixed it by [action]. Since then I [changed habit or check], and [what improved].",
+     "avoid": "Do not blame other people or pick a failure that is not real. Do not spend most of the answer on the failure. Spend it on the fix and the lesson.",
+     "sources": [
+      {
+       "title": "10 Behavioral Interview Questions (With Sample Answers) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/behavioral-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Tell me about a conflict with a teammate.",
+     "why": "They want to see how you act when people disagree.",
+     "say": "A teammate and I disagreed about [topic]. I asked for a short meeting, listened to their reasons, and showed mine with [data or test]. We agreed to [compromise]. The result was [outcome], and we worked well together after that.",
+     "avoid": "Do not speak badly of the other person or present yourself as the only one who was right.",
+     "sources": [
+      {
+       "title": "10 Behavioral Interview Questions (With Sample Answers) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/behavioral-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Why do you want this role at this company?",
+     "why": "They want to know that you studied the company and are not applying everywhere.",
+     "say": "Three things. First, [product or problem] is work I want to do. Second, the role needs [skill], which I used at [company] to [result]. Third, [fact about the team or company] fits how I like to work.",
+     "avoid": "Do not give a general answer, such as that you heard good things about the company.",
+     "sources": [
+      {
+       "title": "Common Interview Questions for a Job and How to Tackle Them (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/common-job-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "What is your biggest strength? What is your biggest weakness?",
+     "why": "They want to check self-knowledge and how your strengths fit the job.",
+     "say": "My strength is [skill from the job description]. For example, [short result]. My weakness is [real weakness]. To manage it, I [specific step], and [what has improved].",
+     "avoid": "Do not present a strength as a weakness, such as 'I work too hard'. Interviewers expect that answer.",
+     "sources": [
+      {
+       "title": "Common Interview Questions for a Job and How to Tackle Them (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/common-job-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Tell me about a technical trade-off you made.",
+     "why": "They want to see how you make design decisions, not only that you know the tools.",
+     "say": "We had to choose between [option A] and [option B]. What mattered was [cost, latency, accuracy, time]. I compared them with [test or numbers] and chose [A] because [reason]. We gave up [downside] and controlled it with [mitigation].",
+     "avoid": "Do not present your choice as free of cost. Name what you gave up.",
+     "sources": [
+      {
+       "title": "Technical Interview Questions and Answers (With Tips) (Indeed)",
+       "url": "https://ca.indeed.com/career-advice/interviewing/technical-interview-questions"
+      },
+      {
+       "title": "10 Behavioral Interview Questions (With Sample Answers) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/behavioral-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "How do you handle ambiguity?",
+     "why": "They want to know if you have a method when the goal or the path is not clear.",
+     "say": "On [project], the request was only [vague goal]. I wrote down what I knew and what I did not, asked [stakeholder] the two questions that mattered most, and built a small first version to test my guess. That showed [finding], and we then [result].",
+     "avoid": "Do not say that unclear work bothers you, or that you wait until someone gives full instructions.",
+     "sources": [
+      {
+       "title": "4 Interview Questions About Dealing With Ambiguity (With Answers) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/dealing-with-ambiguity-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "How do you explain technical work to non-technical people?",
+     "why": "They want to know that you can work with product, business and client teams.",
+     "say": "First I find out what the person already knows and what they must decide. Then I drop the jargon and use a comparison from their work. For example, I explained [concept] to [team] as [analogy], and after that they [decision or result].",
+     "avoid": "Do not answer with jargon, or say that you leave the explaining to someone else.",
+     "sources": [
+      {
+       "title": "IT Interview Question Preparation Guide (With 9 Examples and 1 Template) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/it-interview-questions"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Where do you see yourself in three to five years?",
+     "why": "They want to know if your goals fit the role and if you are likely to stay.",
+     "say": "In the next few years I want to get deeper in [area] and take more ownership of [type of work]. This role fits because [link to the job]. Later I would like to [lead projects / mentor / own a system].",
+     "avoid": "Do not call the role a step to something else, describe goals that have no link to the job, or say you have no plan.",
+     "sources": [
+      {
+       "title": "How To Answer 'Where Do You See Yourself in 5 Years?' (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/interview-question-where-do-you-see-yourself-in-five-years"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Why should we hire you?",
+     "why": "They want a short summary they can use to support you inside the company.",
+     "say": "You need someone who can [main challenge of the role]. I have done that: at [company] I [result with a number]. I also bring [second skill], shown by [short example]. I want this role because [reason], and I can be useful from the first month.",
+     "avoid": "Do not make claims without proof, such as 'I am a hard worker', and do not speak about other candidates.",
+     "sources": [
+      {
+       "title": "Showing Interviewers Why They Should Hire You (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/interview-question-why-should-we-hire-you"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "How do you evaluate an LLM or RAG system?",
+     "why": "They want to know that you measure quality and do not judge by a few good demos.",
+     "say": "I evaluate retrieval and generation separately. For retrieval, I check that the returned passages are relevant and complete for a test set of real questions. For the answer, I measure groundedness in the retrieved context, relevance to the question, and correctness. On [project] I used [tool or LLM judge with human spot checks] and tracked the scores for each change.",
+     "avoid": "Do not say you read some outputs and they looked good. Do not treat a grounded answer as a correct one, because an answer can follow the context and still be wrong.",
+     "sources": [
+      {
+       "title": "Develop a RAG Solution on Azure: Large Language Model End-to-End Evaluation Phase (Microsoft Learn)",
+       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase"
+      },
+      {
+       "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation (arXiv)",
+       "url": "https://arxiv.org/abs/2309.15217"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Tell me about a model in production that drifted.",
+     "why": "They want to know that you watch models after release and act when they decay.",
+     "say": "At [company], [model] lost [metric] over [period]. Our monitoring showed that the input data had changed: [what changed]. I confirmed it by comparing live data statistics with the training data. Then I retrained on recent data, checked the new model against the old one, and added an alert for that feature.",
+     "avoid": "Do not describe release as the end of the work. Models can decay in ways normal software does not.",
+     "sources": [
+      {
+       "title": "MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud Architecture Center)",
+       "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+      }
+     ]
+    },
+    {
+     "kind": "qa",
+     "q": "Would you build a model or buy one?",
+     "why": "They want to see business judgment as well as technical skill.",
+     "say": "It depends on four things: total cost, how much control and customization we need, compliance and risk, and what the team can maintain. For [use case] I would start with a hosted model plus retrieval, because [reason]. I would keep the design able to change models later. I would build only if [data rules or differentiation] require it.",
+     "avoid": "Do not give one answer for all cases, and do not ignore the cost of running and retraining a model you build.",
+     "sources": [
+      {
+       "title": "LLM build vs. buy: A decision framework for LLM adoption (TechTarget)",
+       "url": "https://www.techtarget.com/searchEnterpriseAI/tip/LLM-build-vs-buy-A-decision-framework-for-LLM-adoption"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-manager",
+   "title": "Questions to ask the hiring manager",
+   "intro": "Pick three to five. Good questions show interest and tell you if the job is a good one.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "What does success look like in the first 30, 60 and 90 days?",
+     "text": "The answer shows if the manager has clear priorities for the role or expects you to find them alone. It also tells you what to deliver first.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Is this a new position, or am I replacing someone?",
+     "text": "A new role can mean growth or a change in the team. A replacement can point to turnover or an old problem. Compare the answer with what the recruiter told you.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      },
+      {
+       "title": "7 Questions to Ask a Recruiter Before Accepting an Interview (Dice)",
+       "url": "https://www.dice.com/career-advice/7-questions-to-ask-a-recruiter-before-accepting-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How is performance measured, and how often will I get feedback?",
+     "text": "You learn how your work will be judged and how soon you will know where you stand. This matters most on a contract, where an extension depends on it.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How does the team handle disagreement?",
+     "text": "A careful answer is a good sign. A quick or dismissive answer is a warning about how the team works.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "What tools and technologies will I use most?",
+     "text": "You learn the real stack, which can differ from the job description, and what you must learn before you start.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "How does the team work across schedules and locations?",
+     "text": "Ask about remote or hybrid rules, core hours, and how people who are not in the office stay included. Confirm that it matches what the recruiter said.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      },
+      {
+       "title": "7 Questions to Ask a Recruiter Before Accepting an Interview (Dice)",
+       "url": "https://www.dice.com/career-advice/7-questions-to-ask-a-recruiter-before-accepting-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Is there anything in my background you want me to expand on?",
+     "text": "This brings out doubts while you can still answer them. Use it near the end, and answer briefly with one example.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "What are the next steps, and when will you decide?",
+     "text": "A timeline tells you when to follow up and helps you manage other processes. Ask the manager about the team and the work. Take pay questions to your recruiter.",
+     "sources": [
+      {
+       "title": "Questions you should ask during an interview (Robert Half)",
+       "url": "https://www.roberthalf.com/ca/en/insights/landing-job/questions-you-should-ask-during-an-interview"
+      },
+      {
+       "title": "Who Does What? Hiring Relationships & Expectations (Levels.fyi)",
+       "url": "https://www.levels.fyi/blog/hiring-relationships-expectations.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "title": "After the interview",
+   "intro": "The time after an interview still counts. Follow up on time, stay polite, and close every open process.",
+   "items": [
+    {
+     "kind": "tip",
+     "title": "Send a thank-you note in one to two days",
+     "text": "Send a short email within 24 to 48 hours. Thank each person by name, mention one specific point from your talk, and repeat one or two reasons you fit. If the firm manages contact with the client, send the note to your recruiter and ask them to pass it on.",
+     "sources": [
+      {
+       "title": "How Long After an Interview Should You Send a Thank You Note? (Indeed)",
+       "url": "https://www.indeed.com/career-advice/interviewing/how-long-to-wait-after-interview-for-thank-you-letter"
+      },
+      {
+       "title": "How To Write a Follow-Up Email (With Templates and Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/career-development/follow-up-email"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Follow up when you hear nothing",
+     "text": "Wait until a day or two after the date they gave you. With no date, wait about a week after your thank-you note. Send one short, polite message that repeats your interest. If there is still no answer, continue your search.",
+     "sources": [
+      {
+       "title": "No Response After an Interview? Here's What to Do If You've Been Ghosted (Robert Half)",
+       "url": "https://www.roberthalf.com/us/en/insights/landing-job/no-response-after-an-interview-heres-what-to-do-if-youve-been-ghosted"
+      },
+      {
+       "title": "How To Write a Follow-Up Email (With Templates and Examples) (Indeed)",
+       "url": "https://www.indeed.com/career-advice/career-development/follow-up-email"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Handle a rejection and ask for feedback",
+     "text": "Reply within a few days, in the same channel they used. Thank them, accept the decision, and ask one or two specific questions, for example about your interview. Feedback is a favor, so do not argue with it or try to change the decision.",
+     "sources": [
+      {
+       "title": "How to Ask for Feedback After Job Rejection (With Examples!) (Duke Career Hub, republished from The Muse)",
+       "url": "https://careerhub.students.duke.edu/blog/2024/11/01/how-to-ask-for-feedback-after-job-rejection-with-examples/"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Handle an offer deadline",
+     "text": "If you need more time, ask in a call. Repeat your interest, say how much time you need, and say why. You may get less time than you ask for. If you get more time, tell the other employers, because that can speed up their process.",
+     "sources": [
+      {
+       "title": "Harvard College: Evaluating and Negotiating Job and Internship offers (Harvard FAS Mignone Center for Career Success)",
+       "url": "https://careerservices.fas.harvard.edu/resources/harvard-college-evaluating-and-negotiating-job-and-internship-offers/"
+      },
+      {
+       "title": "Levels.fyi Ultimate Negotiation Guide",
+       "url": "https://www.levels.fyi/blog/ultimate-negotiation-guide.html"
+      }
+     ]
+    },
+    {
+     "kind": "tip",
+     "title": "Tell other recruiters you accepted",
+     "text": "When you accept an offer, stop interviewing and tell every recruiter and employer still in process. Decline quickly and with thanks. Recruiters remember people who close the loop, and you may work with them again.",
+     "sources": [
+      {
+       "title": "Working With an External Recruiter? Here's Why You Need to Be Honest (TopResume)",
+       "url": "https://topresume.com/career-advice/working-with-external-recruiters"
+      },
+      {
+       "title": "Harvard College: Evaluating and Negotiating Job and Internship offers (Harvard FAS Mignone Center for Career Success)",
+       "url": "https://careerservices.fas.harvard.edu/resources/harvard-college-evaluating-and-negotiating-job-and-internship-offers/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

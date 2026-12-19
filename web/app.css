@@ -1,0 +1,22 @@
+/* The stylesheet, as a list of its parts.
+
+   This file was 1,088 lines. It is now only the order: every part is a
+   contiguous slice of the old file and they are imported in the old order, so
+   the cascade is the one that was there. ORDER IS LOAD-BEARING. late.css
+   overrides lists.css and panels.css by coming after them, not by being more
+   specific; move an import and a screen changes with nothing failing.
+
+   One <link> in index.html and bookmarklet.html, to this file. Adding a part:
+   write css/<name>.css, add it here in the right place, and add its row to
+   css/README.md. A test checks that every import below is a file that exists. */
+
+@import url("/css/tokens.css");
+@import url("/css/base.css");
+@import url("/css/shell.css");
+@import url("/css/lists.css");
+@import url("/css/panels.css");
+@import url("/css/board-crm.css");
+@import url("/css/late.css");
+@import url("/css/insights.css");
+@import url("/css/recruiters.css");
+@import url("/css/overlays.css");

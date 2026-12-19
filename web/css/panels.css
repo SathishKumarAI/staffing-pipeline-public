@@ -1,0 +1,428 @@
+/* panels.css
+
+   Owns: What opens under or beside a row: forms, the fatal box, drafts, Review groups, the segmented status control, Today, the history log.
+   Does not own: The contact-points panel (recruiters.css) and the record (overlays.css).
+
+   Loaded by ../app.css, which sets the order. */
+
+/* materials form ---------------------------------------------------------- */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; max-width: 780px; }
+.form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--subtext); }
+.form label.wide, .form .wide { grid-column: 1 / -1; }
+.form label.check { flex-direction: row; align-items: center; gap: 8px; }
+.form input, .form textarea { width: 100%; }
+.form textarea { resize: vertical; font: inherit; background: var(--mantle);
+  border: 1px solid var(--surface1); border-radius: 8px; padding: 8px 10px; color: var(--text); }
+/* State reads from a tinted surface and its own words, not a coloured stripe
+   down one edge. The stripe is the cheapest possible signal and it makes every
+   panel look like the same alert. */
+.gap-list { background: var(--warn-wash); border: 1px solid var(--warn-line);
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--r-card);
+  margin-bottom: var(--sp-4); font-size: 14px; }
+.gap-list.done { background: var(--ok-wash); border-color: var(--ok-line); }
+.gap-list ul { margin: 6px 0 0; padding-left: 18px; color: var(--subtext); }
+
+/* the server is not there ------------------------------------------------- */
+.fatal { background: var(--danger-wash-2); border: 1px solid var(--danger-line-2);
+  padding: var(--sp-5); border-radius: var(--r-card); max-width: 620px;
+  box-shadow: var(--shadow-2); }
+.fatal h2 { margin-top: 0; }
+.fatal code { background: var(--surface0); padding: 2px 6px; border-radius: 4px; }
+
+/* outreach drafts --------------------------------------------------------- */
+.drafts { margin: -6px 0 14px 46px; }
+.draft { background: var(--mantle); border: var(--hairline);
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--r-card);
+  margin-bottom: var(--sp-2); }
+.draft-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; }
+.draft-head strong { font-weight: 600; }
+.draft-head .meta { margin-left: auto; }
+.draft-head .meta.warn { color: var(--yellow); }
+.draft-head .meta.over { color: var(--red); }
+.draft textarea { width: 100%; font: inherit; font-size: 14px; line-height: 1.5;
+  background: var(--base); border: 1px solid var(--surface1); border-radius: 8px;
+  padding: 10px 12px; color: var(--text); resize: vertical; }
+.draft-missing { font-size: 13px; color: var(--yellow); margin: 8px 0 0; }
+.draft-tier { font-size: 13px; margin: 8px 0 0; color: var(--text); }
+.draft-why { font-size: 12.5px; color: var(--subtext); margin: 6px 0 0; padding-left: 18px; }
+.draft-why li { margin-top: 3px; }
+
+/* review, and the per-status counts ---------------------------------------- */
+.group { margin-bottom: 22px; }
+.group h3 { font-size: 14px; font-weight: 600;
+  color: var(--text); margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; }
+.group h3 .n { background: var(--surface0); color: var(--text); border-radius: 20px;
+  padding: 1px 9px; font-size: 12px; letter-spacing: 0; }
+.group ul { list-style: none; margin: 0; padding: 0; }
+.group li { padding: 8px 12px; background: var(--mantle); border: var(--hairline);
+  border-radius: 10px; margin-bottom: var(--sp-1); font-size: 14px; }
+.group .meta.warn { color: var(--peach); }
+/* A local model's opinion. Deliberately plain — it is one input, not a verdict,
+   and it never changes a tier or a status. */
+.scored { margin-top: 6px; }
+.scored .score { display: inline-block; min-width: 22px; font-variant-numeric: tabular-nums;
+  color: var(--text); background: var(--surface0); border-radius: 4px;
+  padding: 0 5px; margin-right: 6px; font-size: 12.5px; }
+
+/* Categories you ruled out. Dimmed, on the week itself — a standing decision
+   should be visible where it keeps taking effect, not filed in a settings tab. */
+.excluded { margin-top: 22px; }
+.excluded .chip { display: inline-flex; align-items: baseline; gap: 8px; margin: 0 6px 6px 0;
+  padding: 4px 10px; background: var(--mantle); border: 1px solid var(--surface1);
+  border-radius: 20px; font-size: 13px; }
+
+/* A segmented control, not a row of loose pills: these are mutually exclusive
+   filters, and the shared track is what says so before you click one. */
+.status-counts { display: inline-flex; flex-wrap: wrap; gap: 2px;
+  margin-bottom: var(--sp-4); padding: 3px; background: var(--mantle);
+  border: var(--hairline); border-radius: 10px; }
+.status-counts .count { background: transparent; border: 0; border-radius: 7px;
+  padding: 5px 13px; font-size: 12.5px; color: var(--subtext); cursor: pointer; }
+.status-counts .count b { color: inherit; margin-left: 5px; font-weight: 650; }
+/* Selected is the filled one. `.zero` is what the views put on every chip that
+   is NOT current, so it is the resting state, not a disabled one. */
+.status-counts .count.zero { color: var(--overlay); }
+.status-counts .count.zero:hover { background: var(--surface0); color: var(--text); }
+.status-counts .count:not(.zero) { background: var(--surface0); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--surface1); font-weight: 600; }
+
+/* today, and the interaction log ------------------------------------------- */
+/* Greyscale like everything else — tier keeps its monopoly on hue. The one
+   exception is the quiet count, which is the whole reason the screen exists. */
+/* The screen opens on a sentence, set in the serif: what is asking for you
+   this morning, said the way you would say it. It was a pill holding four
+   counts joined by dots, which is a status bar; this is the one large line in
+   the app, and nothing else competes with it. */
+.today-line { font: 400 24px/1.3 var(--font-serif); color: var(--subtext);
+  margin: var(--sp-2) 0 var(--sp-5); max-width: 34ch; text-wrap: balance; }
+.today-line b { color: var(--text); font-weight: 600; }
+#today-work h3, #today-quiet h3 { font-size: 14px; font-weight: 600;
+  color: var(--text); margin: 18px 0 8px;
+  display: flex; align-items: baseline; gap: 8px; }
+/* The one place overdue takes a colour on Today: the count over the group. */
+#today-work h3.overdue .n { background: var(--danger-wash); color: var(--red); }
+#today-work h3 .n { background: var(--surface0); color: var(--text);
+  border-radius: 20px; padding: 1px 9px; font-size: 12px; letter-spacing: 0; }
+
+/* A firm and everything open on it, as one thing to pick up.
+
+   Today used to be a flat list: seven firms in play carry three tasks each, so
+   it rendered 21 full-width cards, each repeating the firm's name, its category
+   and the same two links. The head says all of that once; the cards under it
+   are left holding only what differs — the kind, the date and the buttons.
+
+   The indent is what makes a group read as a group. It is deliberately small:
+   the cards must still line up as one column, because the Done buttons down the
+   right edge are the thing you are aiming at. */
+.firm { margin-bottom: var(--sp-3); }
+.firm-head { display: flex; align-items: baseline; gap: 8px; padding: 0 2px 6px; }
+.firm-name { font-weight: 600; font-size: 14.5px; color: var(--text); }
+.firm-head .meta { color: var(--overlay); font-size: 13px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.firm .card { margin-left: var(--sp-4); }
+
+.log { list-style: none; margin: 8px 0 0; padding: 0; }
+.log-item { display: flex; align-items: baseline; gap: 10px; font-size: 14px;
+  padding: 8px 12px; background: var(--mantle); border: var(--hairline);
+  border-radius: 10px; margin-bottom: var(--sp-1); }
+.log-item .grow { flex: 1; }
+.log-when { color: var(--overlay); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.log-chan { color: var(--subtext); font-size: 12.5px; }
+.log-dir { font-weight: 700; }
+.dir-in { color: var(--green); }        /* they answered — the good direction */
+.dir-out { color: var(--subtext); }
+/* The app's own entries. Dimmed so they never read as contact you made. */
+.log-item.system { opacity: .62; }
+.log-item.system .log-dir { color: var(--overlay); }
+
+/* A pinned headline. The only judgement stored about an article, and it is
+   yours — hence the same yellow the drafts use for "you still have to do this". */
+.log-item.pinned { background: var(--warn-wash);
+  border-color: var(--warn-line-strong); }
+.log-item .meta { display: block; }
+.draft-pinned { font-size: 13px; margin: 8px 0 0; }
+
+.log-cell { padding: 0 !important; border: 0 !important; }
+.log-panel { padding: 4px 0 14px; }
+.log-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 8px 12px; background: var(--mantle); border-radius: 8px; }
+.log-form input[data-f="body"] { flex: 1; min-width: 220px; }
+.row-actions { white-space: nowrap; }
+button.danger:hover { border-color: var(--red); color: var(--red); }
+
+/* --- Today, laid out again (2026-12-11) ------------------------------------
+   One card per firm. The rules above gave each TASK a card and indented them
+   under a loose heading, so seven firms were twenty-one boxes. Here the firm is
+   the box: its head on top, its tasks as rows under it, split by a hairline.
+   The task card's markup is untouched (taskcard.js is one file on purpose);
+   these rules only take its border away when it sits inside a firm on Today.
+
+   Two columns from 1100px: what is due, and beside it what is only coming and
+   who went quiet. Below that they stack, due first. */
+.today-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--sp-6); align-items: start; }
+.today-grid > * { min-width: 0; }
+.today-grid h2:first-child { margin-top: 0; }
+@media (max-width: 1100px) { .today-grid { grid-template-columns: 1fr; gap: 0; }
+  .today-grid aside h2:first-child { margin-top: var(--sp-6); } }
+
+#today-work .firm { background: var(--mantle); border: var(--hairline);
+  border-radius: var(--r-card); overflow: hidden; }
+#today-work .firm-head { align-items: center; padding: 9px 14px; }
+/* How many, and how late the oldest is: the sum of the rows below it. */
+.firm-n { margin-left: auto; flex: none; font-size: 12.5px; color: var(--overlay);
+  white-space: nowrap; }
+#today-work .firm .card { margin: 0; padding: 6px 14px; border: 0;
+  border-top: var(--hairline); border-radius: 0; background: transparent; }
+#today-work .firm .card:hover { background: var(--base); }
+#today-work .firm .card .name { font-weight: 500; }
+#today-work .firm .drafts { margin: 0; padding: 0 14px var(--sp-3); }
+/* In the side column a row is firm, task, when: the firm on its own line. */
+#today-soon .log-item .meta, .today-grid aside .log-item .meta { display: block; }
+@media (max-width: 720px) {
+  #today-work .firm-head { flex-wrap: wrap; }
+  .firm-n { margin-left: 0; }
+}
+
+/* --- my materials: progress, and the resume keyword check ------------------ */
+/* A list whose items arrive one after another. Used only for a list drawn in
+   answer to a press (a check, a save), never on scroll and never on hover:
+   the rows do not move again once they are in. --i is the item's index. */
+.alist > * { animation: item-in .26s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes item-in { from { opacity: 0; transform: scale(.94); } }
+
+.score { margin: 0; font-size: 15px; }
+.score b { font: 600 28px/1.1 var(--font-serif); }
+.score .meta { margin-left: 8px; }
+.steps { list-style: none; margin: var(--sp-3) 0; padding: 0; }
+.steps li { display: flex; align-items: center; gap: 10px; min-height: 40px;
+  border-bottom: var(--hairline); font-size: 14px; }
+/* The dot is filled when done; the word beside it says so too, because a
+   filled dot alone is colour carrying the whole meaning. */
+.steps li::before { content: ''; flex: none; width: 10px; height: 10px;
+  border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--surface2); }
+.steps li.done::before { background: var(--accent); box-shadow: none; }
+.steps li .meta { margin-left: auto; }
+.steps li button { text-align: left; }
+
+.ats-form { max-width: none; }
+.ats-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.ats-actions select { max-width: 340px; }
+#ats-out { margin-top: var(--sp-4); max-width: 900px; }
+#ats-out h3 { font: 600 18px/1.25 var(--font-serif); margin: var(--sp-5) 0 var(--sp-1); }
+#ats-out h3 .meta { font-family: inherit; font-weight: 400; font-size: 13px; margin-left: 6px; }
+.kw { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0;
+  margin: var(--sp-2) 0 0; }
+.kw li { padding: 3px 10px; border-radius: 999px; font-size: 13px; }
+.kw li.missing { background: var(--warn-wash); box-shadow: inset 0 0 0 1px var(--warn-line); }
+.kw li.found { background: var(--ok-wash); box-shadow: inset 0 0 0 1px var(--ok-line); }
+table.facts { width: auto; min-width: 420px; }
+
+/* --- playbook --------------------------------------------------------------- */
+/* A row per question, closed until pressed: sixty answers open at once is a
+   wall, and the point of the screen is to find one before a call. */
+#pb-out { display: grid; gap: 0 var(--sp-6); align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); }
+.pb-sec { min-width: 0; }
+.pb-sec h2:first-child { margin-top: var(--sp-4); }
+.pb-item { border-bottom: var(--hairline); }
+.pb-item summary { cursor: pointer; padding: 11px 2px; font-size: 14.5px; font-weight: 500; }
+.pb-item summary:hover { color: var(--accent); }
+.pb-item[open] summary { font-weight: 600; }
+.pb-body { padding: 0 2px var(--sp-4) 18px; font-size: 14px; line-height: 1.55; }
+.pb-body p { margin: 0 0 var(--sp-2); }
+/* The words to say are the part you came for: set apart, and copyable. */
+.pb-say { display: flex; gap: var(--sp-2); align-items: flex-start;
+  background: var(--accent-wash); border-radius: var(--r-control);
+  padding: var(--sp-3); margin: 0 0 var(--sp-2); }
+/* pre-wrap: a template or a prompt has lines, and copying keeps them. */
+.pb-say p { margin: 0; flex: 1; white-space: pre-wrap; }
+.pb-src { color: var(--overlay); font-size: 12.5px; }
+.pb-src a { color: var(--blue); }
+.pb-compare td { vertical-align: top; font-size: 13.5px; }
+.pb-compare ul { margin: 0; padding-left: 16px; }
+
+/* --- roles ------------------------------------------------------------------ */
+#roles-out { display: grid; gap: 0 var(--sp-5); align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); }
+.role { min-width: 0; }
+.info-cards li button { margin-top: var(--sp-2); }
+.role { border-bottom: var(--hairline); }
+.role-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
+  padding: 7px 0; }
+.role-line button { text-align: left; font-weight: 500; }
+.tag-new { font-size: 12px; padding: 1px 8px; border-radius: 999px;
+  background: var(--accent-wash); color: var(--accent); }
+.role-body { padding: 0 0 var(--sp-4) 12px; }
+.role-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  margin-bottom: var(--sp-3); }
+/* The description is the board's own text, so it keeps its own line breaks. */
+.role-text { white-space: pre-wrap; font: inherit; font-size: 13.5px; line-height: 1.55;
+  margin: 0; max-height: 420px; overflow: auto; background: var(--mantle);
+  border: var(--hairline); border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4); }
+
+/* --- activity ---------------------------------------------------------------- */
+/* The level is the one coloured thing in a row, and the chip says its word as
+   well: done, refused, failed. The washes are the ones the rest of the app
+   already uses for good, caution and fault. */
+.lvl { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; }
+.lvl-info { background: var(--ok-wash); box-shadow: inset 0 0 0 1px var(--ok-line); }
+.lvl-warn { background: var(--warn-wash); box-shadow: inset 0 0 0 1px var(--warn-line); }
+.lvl-error { background: var(--danger-wash); box-shadow: inset 0 0 0 1px var(--danger-line);
+  color: var(--red); font-weight: 600; }
+#act-rows td { vertical-align: baseline; }
+#act-rows tr.act-error td:nth-child(3) { color: var(--red); }
+#act-rows code { font-size: 12.5px; }
+
+/* --- lists use the width they are given ------------------------------------- */
+/* A task is a short line. Laid one to a row across 1,500 pixels it was a name
+   at the left, a date at the right and nothing between, and twenty of them
+   were a screen and a half tall. As many columns as fit at 520px each: two at
+   1440, three on a wide monitor, one on a laptop. The draft panel under a
+   card takes the full width, so it opens under the row it belongs to. */
+#due, #suggested { display: grid; gap: 0 var(--sp-3); align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); }
+#due > .drafts { grid-column: 1 / -1; }
+.group ul { display: grid; gap: 0 var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+
+/* An email draft's subject line, above its body. */
+.draft-subject { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+  margin: 0 0 var(--sp-2); font-size: 13.5px; }
+
+/* --- the last of the unused width -------------------------------------------- */
+/* My materials: the form stopped at 780px and left a 400px gap before the
+   checklist. Today: one firm card to a row. Paste: what was read appeared
+   under the box, with the right half of a wide screen empty. */
+.today-grid .form { max-width: none; }
+#today-work { display: grid; gap: 0 var(--sp-3); align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); }
+#today-work > h3 { grid-column: 1 / -1; }
+@media (min-width: 1500px) {
+  #view-paste:not([hidden]) { display: grid; column-gap: var(--sp-6); align-items: start;
+    grid-template-columns: minmax(0, 900px) minmax(0, 1fr); }
+  #view-paste > * { grid-column: 1; }
+  #view-paste > #paste-out { grid-column: 2; grid-row: 1 / span 8; }
+}
+
+/* --- today, third layout ----------------------------------------------------- */
+/* Counts as four cards across the top, each a button to its part of the page. */
+.today-stats { margin-bottom: var(--sp-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.today-stats .stat small { display: block; color: var(--overlay); font-size: 12px; }
+@media (max-width: 720px) { .today-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The one place to start: the only block on the screen with the accent wash. */
+.today-focus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  background: var(--accent-wash); border-radius: var(--r-card);
+  padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4); }
+.today-focus p { margin: 0; }
+.focus-label { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.focus-what { font-size: 15px; }
+/* Your day (plan.js): the timeline inside the same accent wash. */
+.today-focus { flex-direction: column; align-items: stretch; }
+.plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.plan-head .focus-label { margin-right: auto; }
+.plan-head input[type="number"] { width: 64px; }
+.plan .log-when { min-width: 104px; }
+.plan .plan-break { opacity: .62; }
+.plan .plan-now { box-shadow: inset 3px 0 0 var(--accent); }
+.plan-later summary { cursor: pointer; color: var(--overlay); font-size: 13px; }
+/* A firm folds. The summary is the firm's line; its marker is the browser's. */
+#today-work details.firm > summary { cursor: pointer; list-style-position: inside; }
+#today-work details.firm > summary::marker { color: var(--overlay); }
+#today-work details.firm:not([open]) > summary { padding-bottom: 9px; }
+#today-work .card.pointed { background: var(--accent-wash); }
+#today-work .card { transition: background .4s var(--ease); }
+/* A firm's line stays one line: the name whole, the category cut short. */
+#today-work .firm-name { white-space: nowrap; flex: none; }
+#today-work .firm-head .meta { flex: 1 1 0; min-width: 0; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+
+/* --- paste: several rows read at one time ------------------------------------- */
+.paste-kind { margin: 0 0 var(--sp-3); }
+.paste-kind button { margin-left: var(--sp-2); }
+.paste-list { margin-bottom: var(--sp-3); }
+.paste-list td { vertical-align: middle; padding: 5px 8px; }
+.paste-list td:first-child, .paste-list th:first-child { width: 28px; }
+.paste-list input:not([type]) { width: 100%; min-width: 180px; }
+
+/* --- applications: one folding row for each job --------------------------------- */
+.job-new { margin-bottom: var(--sp-5); }
+#jobs-out h3 { margin: var(--sp-5) 0 var(--sp-2); }
+.job { border-bottom: var(--hairline); }
+.job > summary { cursor: pointer; padding: 9px 2px; }
+.job > summary .meta { margin-left: 8px; }
+.job-body { padding: 2px 2px var(--sp-4) 18px; display: grid; gap: var(--sp-3); }
+.job-body .log-form { margin: 0; }
+.job-sub { margin: 0; font-size: 13px; color: var(--subtext); }
+.round { display: grid; gap: 4px; }
+.round textarea { width: 100%; max-width: 780px; resize: vertical; font: inherit;
+  background: var(--mantle); color: var(--text); border: var(--hairline);
+  border-radius: var(--r-control); padding: 6px 9px; }
+.job-text > summary { cursor: pointer; color: var(--subtext); font-size: 13.5px; }
+
+/* --- today: the week's applications against a goal ------------------------------ */
+.today-goal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  margin-bottom: var(--sp-4); }
+.today-goal .bar-track { flex: 1; min-width: 160px; max-width: 420px; margin: 0; }
+.today-goal label { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.today-goal input { width: 68px; }
+
+/* --- my materials: the rate calculator ----------------------------------------- */
+#pay-rows { display: grid; gap: 6px; margin-bottom: var(--sp-3); }
+#pay-rows .log-form { margin: 0; }
+#pay-out { margin-top: var(--sp-3); max-width: 980px; }
+
+/* --- resume check: wording from the local model -------------------------------- */
+.suggest { border-top: var(--hairline); padding: var(--sp-3) 0; max-width: 860px; }
+.suggest p { margin: 4px 0 0; }
+.suggest .kw { display: inline-flex; margin: 0; padding: 0; list-style: none; }
+.suggest .meta.warn { color: var(--peach); }
+
+
+/* Docs (views/docs.js): the list on the left, the doc on the right, read at a
+   comfortable measure. Headings follow the app's serif, sentence case. */
+.docs-layout { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: var(--sp-5); align-items: start; }
+.docs-list { display: flex; flex-direction: column; gap: 2px; position: sticky; top: var(--sp-4);
+  max-height: calc(100vh - 120px); overflow: auto; }
+.docs-list button { justify-content: flex-start; text-align: left; white-space: normal; }
+.docs-list button.on { background: var(--accent-wash); color: var(--accent); }
+.docs-group { margin: var(--sp-4) 0 var(--sp-1); font-size: 12.5px; color: var(--overlay); }
+.docs-hand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.doc-body { max-width: 78ch; line-height: 1.6; overflow-wrap: anywhere; }
+.doc-body:focus { outline: none; }
+.doc-body h1, .doc-body h2, .doc-body h3 { font-family: var(--font-serif); line-height: 1.25; }
+.doc-body pre { overflow: auto; padding: var(--sp-3); background: var(--mantle);
+  border-radius: var(--r-card); font-size: 13px; line-height: 1.45; }
+.doc-body table { font-size: 13.5px; }
+#journal-note { width: 100%; box-sizing: border-box; font: inherit; line-height: 1.5; }
+.docs-list small { display: block; }
+.linklike { all: unset; color: var(--blue); cursor: pointer; text-decoration: underline; }
+.linklike:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) { .docs-layout { grid-template-columns: 1fr; }
+  .docs-list { position: static; max-height: none; } }
+
+/* Strategy (views/strategy.js): each card is a button to where the work is. */
+#strategy-week .stat { text-align: left; }
+#strategy-week .stat span, #strategy-week .stat small { display: block; }
+#strategy-week .bar-track { margin-top: 6px; }
+#strategy-plan ul, #strategy-order ol { max-width: 78ch; line-height: 1.6; }
+
+/* Network (views/network.js): each person's note box under their name. */
+#net-list textarea { width: 100%; box-sizing: border-box; font: inherit; margin-top: 4px; }
+#net-list .log-item { align-items: flex-start; }
+
+/* Practice (views/practice.js): the card with today's pair and the answer box. */
+.practice-card { max-width: 78ch; margin: var(--sp-4) 0; }
+#practice-answer { width: 100%; box-sizing: border-box; font: inherit; line-height: 1.5; }
+
+/* Status (views/status.js): the warnings, and the checklist with its sources. */
+.warn-line { color: var(--peach); font-weight: 600; margin: var(--sp-2) 0; }
+#status-dates { margin: var(--sp-4) 0; }
+#status-dates .stat span, #status-dates .stat small { display: block; }
+#status-dates .stat small { color: var(--overlay); font-size: 12px; }
+.checklist { list-style: none; padding: 0; margin: 0; max-width: 860px; }
+.checklist li { border-top: var(--hairline); padding: var(--sp-3) 0; }
+.checklist .check { align-items: flex-start; gap: var(--sp-2); }
+.checklist small { display: block; margin: 2px 0 0 26px; }

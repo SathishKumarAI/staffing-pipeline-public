@@ -1,0 +1,68 @@
+/* base.css
+
+   Owns: Bare elements: body, links, buttons, inputs, the icon button, focus, scrollbars, selection.
+   Does not own: Anything with a component class. A rule here applies on every screen.
+
+   Loaded by ../app.css, which sets the order. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--base); color: var(--text);
+  font: 14.5px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  /* lining-nums as well: the heading serif on Windows (Constantia) defaults to
+     old-style figures, where a zero is the letter o - "0 due today" read as
+     "o due today" in the one line that is all numbers. */
+  font-variant-numeric: lining-nums tabular-nums;   /* columns of figures line up */
+}
+
+/* The surfaces the browser draws for us still belong to the design. Leaving
+   them default is the loudest signal that a page was assembled, not built. */
+::selection { background: var(--sel-bg); color: var(--sel-fg); }
+* { scrollbar-color: var(--surface1) transparent; scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 999px;
+  border: 2px solid var(--base); }
+*::-webkit-scrollbar-thumb:hover { background: var(--surface2); }
+*::-webkit-scrollbar-track { background: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:focus:not(:focus-visible) { outline: none; }
+
+a { color: var(--blue); text-decoration-color: var(--link-line);
+    text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--blue); }
+
+button, select, input {
+  font: inherit; color: var(--text); background: var(--mantle);
+  border: 1px solid var(--surface1); border-radius: var(--r-control);
+  padding: 6px 11px; caret-color: var(--accent);
+  transition: background .14s var(--ease), border-color .14s var(--ease),
+              transform .14s var(--ease);
+}
+input::placeholder { color: var(--overlay); }
+button { cursor: pointer; }
+button:hover { background: var(--surface0); border-color: var(--surface2); }
+input:hover, select:hover { border-color: var(--surface2); }
+/* The press, not a bounce. iOS reads as responsive because the control moves
+   under the finger and settles instantly. */
+button:active { transform: scale(.97); }
+button:disabled { opacity: .5; cursor: default; transform: none; }
+button.primary { background: var(--accent); color: var(--on-accent);
+  border-color: transparent; font-weight: 600; }
+button.primary:hover { background: var(--accent-hover); border-color: transparent; }
+/* A ghost button is still a button. Transparent with no border read as a link
+   and people did not know they could press it — so it keeps a surface and an
+   edge, just a quieter one than `.primary`. */
+button.ghost { background: var(--mantle); border-color: var(--surface1);
+  color: var(--subtext); padding: 4px 10px; font-size: 13px; }
+button.ghost:hover { background: var(--surface0); color: var(--text);
+  border-color: var(--surface2); }
+
+/* An icon on a square. Used where the label would be longer than the action. */
+.icon-btn { display: inline-grid; place-items: center; width: 30px; height: 30px;
+  padding: 0; background: var(--mantle); border: 1px solid var(--surface1);
+  border-radius: 7px; color: var(--subtext); }
+.icon-btn:hover { background: var(--surface0); color: var(--text); }
+.icon-btn .ic { width: 17px; height: 17px; }
+button.danger { color: var(--red); }

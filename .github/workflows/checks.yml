@@ -1,0 +1,26 @@
+# The two commands in README's "Checks" section, run on every push.
+#
+# Since 2026-12-13 GitHub has refused to start these jobs ("recent account
+# payments have failed"), so every run reads as a failure in 3 s. Run the same
+# commands locally until the account billing is fixed.
+name: checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: python -m pytest tests -q  # -m puts the repo root on sys.path for `from tests...`
+      # the drafts carry their own runnable check, and it is the one that
+      # catches a template quietly drifting out of its length band
+      - run: python -m staffing.outreach

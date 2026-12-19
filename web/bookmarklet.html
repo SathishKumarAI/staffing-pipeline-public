@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmark buttons · Staffing pipeline</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <!-- This page's own layout. It borrows every colour, radius and font from the
+       app's tokens and adds only what a set-up page needs: a reading column,
+       numbered steps, and three cards. Nothing here is used by index.html. -->
+  <style>
+    .bm { max-width: 860px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) 64px; }
+    .bm-top { display: flex; align-items: center; gap: 10px; padding-bottom: var(--sp-4);
+      border-bottom: var(--hairline); }
+    .bm-top b { font-size: 14px; }
+    .bm-top a { margin-left: auto; font-size: 13.5px; }
+    .bm h1 { font: 600 32px/1.15 var(--font-serif); letter-spacing: -.01em;
+      margin: var(--sp-6) 0 var(--sp-3); }
+    .bm .lead { font-size: 16px; line-height: 1.6; color: var(--subtext); max-width: 62ch; margin: 0; }
+    .bm h2 { margin-top: 40px; }
+    .bm p, .bm li { max-width: 68ch; }
+
+    /* Steps are numbered because they are done in order, once. */
+    .steps { list-style: none; counter-reset: step; margin: var(--sp-4) 0 0; padding: 0;
+      display: grid; gap: var(--sp-3); }
+    .steps > li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr;
+      gap: 12px; align-items: start; }
+    .steps > li::before { content: counter(step); display: grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 999px; background: var(--surface0);
+      font: 600 13px/1 var(--font-sans); color: var(--subtext); }
+    .steps b { display: block; }
+    .steps span { color: var(--subtext); font-size: 14px; }
+
+    .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--sp-4); margin-top: var(--sp-4); }
+    .bm-card { background: var(--mantle); border: var(--hairline); border-radius: var(--r-card);
+      padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-3); }
+    .bm-card h3 { margin: 0; font: 600 17px/1.25 var(--font-serif); }
+    .bm-card dl { margin: 0; display: grid; gap: var(--sp-3); font-size: 14px; }
+    .bm-card dt { font-size: 12.5px; color: var(--overlay); }
+    .bm-card dd { margin: 2px 0 0; }
+    .bm-card ol { margin: 2px 0 0; padding-left: 18px; }
+    /* The thing you drag. It looks like a button because that is what it will
+       be on the bookmarks bar; the hand says "pick me up". */
+    .bm-drag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      padding: 8px 14px; border-radius: var(--r-control); background: var(--accent);
+      color: var(--on-accent); font-weight: 600; text-decoration: none; cursor: grab; }
+    .bm-drag:hover { background: var(--accent-hover); }
+    .bm-drag .ic { width: 16px; height: 16px; }
+    .bm-card .row { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+    .bm-said { font-size: 13px; color: var(--subtext); min-height: 20px; }
+
+    .never { background: var(--ok-wash); border: 1px solid var(--ok-line);
+      border-radius: var(--r-card); padding: var(--sp-4) var(--sp-5); margin-top: var(--sp-4); }
+    .never ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .bm table { margin-top: var(--sp-4); background: var(--mantle); border: var(--hairline);
+      border-radius: var(--r-card); border-collapse: separate; border-spacing: 0; overflow: hidden; }
+    .bm th { position: static; background: var(--mantle); }
+    .bm td { vertical-align: top; }
+    .bm tr:last-child td { border-bottom: 0; }
+    .bm code { background: var(--surface0); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    .bm details { margin-top: var(--sp-4); }
+    .bm summary { cursor: pointer; color: var(--subtext); font-size: 14px; }
+    @media (max-width: 720px) { .bm h1 { font-size: 26px; } .bm { padding: var(--sp-4) 16px 48px; } }
+  </style>
+  <!-- The same theme the app is on: its choice is stored under one key. -->
+  <script>
+    try { var t = localStorage.getItem('staffing.theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="i-grab"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></g>
+    </defs>
+  </svg>
+
+  <main class="bm">
+    <div class="bm-top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <b>Staffing pipeline</b>
+      <a href="/">Back to the pipeline</a>
+    </div>
+
+    <h1>Four buttons for your bookmarks bar</h1>
+    <p class="lead">A bookmark button is a bookmark that does one job when you press
+      it. These four take what is on the page in front of you and hand it to
+      this app, which runs on your own computer. Nothing is sent anywhere else.</p>
+
+    <h2>Set them up, once</h2>
+    <ol class="steps">
+      <li><div><b>Show your bookmarks bar.</b>
+        <span>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>. On a Mac, press
+          <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>B</kbd>. A strip appears under the address box.</span></div></li>
+      <li><div><b>Drag a green button from below onto that strip.</b>
+        <span>Put the pointer on the button, hold the mouse button down, move up to
+          the strip, and let go. Do this for each button you want.</span></div></li>
+      <li><div><b>Done.</b>
+        <span>The button stays on the strip. To remove one later, right-click it and
+          choose Delete.</span></div></li>
+    </ol>
+
+    <h2>What each button does</h2>
+    <div class="buttons">
+      <section class="bm-card">
+        <h3>Save this recruiter</h3>
+        <div class="row"><a class="bm-drag" data-src="/bookmarklet.js" href="#"
+          ><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-grab"/></svg>Save this recruiter</a></div>
+        <dl>
+          <div><dt>Use it when</dt><dd>You have a recruiter's LinkedIn profile open.</dd></div>
+          <div><dt>What it does</dt><dd>Reads the name, job title, company and city
+            from that page and files the person under Recruiters. If their company is
+            on your list, it adds a task to write to them.</dd></div>
+          <div><dt>What you see</dt><dd>A small box at the bottom right of the page that says it was saved.</dd></div>
+        </dl>
+      </section>
+
+      <section class="bm-card">
+        <h3>Read what I highlighted</h3>
+        <div class="row"><a class="bm-drag" data-src="/bookmarklet-select.js" href="#"
+          ><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-grab"/></svg>Read what I highlighted</a></div>
+        <dl>
+          <div><dt>Use it when</dt><dd>You see a recruiter's details anywhere: the
+            bottom of an email, a job post, a web page.</dd></div>
+          <div><dt>How</dt><dd><ol><li>Drag the mouse over the text so it is highlighted.</li>
+            <li>Press the button.</li></ol></dd></div>
+          <div><dt>What you see</dt><dd>The Paste screen opens with the name, email and
+            phone it found. Nothing is saved until you press <b>File this recruiter</b>.</dd></div>
+        </dl>
+      </section>
+
+      <section class="bm-card">
+        <h3>Find this firm</h3>
+        <div class="row"><a class="bm-drag" data-src="/bookmarklet-firm.js" href="#"
+          ><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-grab"/></svg>Find this firm</a></div>
+        <dl>
+          <div><dt>Use it when</dt><dd>You are on a staffing firm's website or its
+            LinkedIn company page.</dd></div>
+          <div><dt>What it does</dt><dd>Opens your Companies list searched for that
+            firm's name, so you see whether it is on your list and what stage it is at.</dd></div>
+          <div><dt>If it picks the wrong name</dt><dd>Highlight the firm's name on the page first, then press the button.</dd></div>
+        </dl>
+      </section>
+
+      <section class="bm-card">
+        <h3>Save this job</h3>
+        <div class="row"><a class="bm-drag" data-src="/bookmarklet-job.js" href="#"
+          ><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-grab"/></svg>Save this job</a></div>
+        <dl>
+          <div><dt>Use it when</dt><dd>You have one job's page open, on any site.</dd></div>
+          <div><dt>How</dt><dd><ol><li>To keep the description too, drag the mouse over it so it is highlighted.</li>
+            <li>Press the button.</li></ol></dd></div>
+          <div><dt>What you see</dt><dd>The Applications screen opens with the title, the
+            link and the text you highlighted in the form. Check the firm's name. Nothing is
+            saved until you press <b>Track this job</b>.</dd></div>
+        </dl>
+      </section>
+    </div>
+    <p class="bm-said" id="said" role="status"></p>
+
+    <details>
+      <summary>Dragging does not work on my browser</summary>
+      <ol class="steps">
+        <li><div><b>Copy a button's code.</b>
+          <span><button class="ghost" data-copy="/bookmarklet.js">Copy: Save this recruiter</button>
+            <button class="ghost" data-copy="/bookmarklet-select.js">Copy: Read what I highlighted</button>
+            <button class="ghost" data-copy="/bookmarklet-firm.js">Copy: Find this firm</button>
+            <button class="ghost" data-copy="/bookmarklet-job.js">Copy: Save this job</button></span></div></li>
+        <li><div><b>Right-click the bookmarks bar and choose Add page.</b>
+          <span>Some browsers call it Add bookmark.</span></div></li>
+        <li><div><b>Type a name, then paste into the box marked URL.</b>
+          <span>Press <kbd>Ctrl</kbd> <kbd>V</kbd> to paste, then Save.</span></div></li>
+      </ol>
+    </details>
+
+    <h2>What these buttons never do</h2>
+    <div class="never">
+      <ul>
+        <li>They never send a connection request, a message or a follow. You press Connect yourself.</li>
+        <li>They never click anything on LinkedIn for you. Doing that breaks LinkedIn's rules and gets accounts restricted.</li>
+        <li>They never read a page you did not press them on.</li>
+        <li>They never send anything outside this computer. The address they talk to is <code id="addr">127.0.0.1</code>, which means "this machine".</li>
+      </ul>
+    </div>
+
+    <h2>If nothing happens</h2>
+    <table>
+      <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Nothing at all, or "Could not reach the pipeline"</td>
+          <td>The app is not running.</td>
+          <td>Start it, then press the button again.</td></tr>
+        <tr><td>It worked before and stopped</td>
+          <td>Each button remembers the address this page had when you dragged it. If the app now starts on a different number, the old buttons point at the old one.</td>
+          <td>Open this page again and drag the buttons onto the bar again. Delete the old ones.</td></tr>
+        <tr><td>The browser asks about a "private network" or "local network"</td>
+          <td>It is checking that you meant to let a web page talk to your own computer.</td>
+          <td>Choose Allow. It asks once.</td></tr>
+        <tr><td>"No profile found on this page"</td>
+          <td>You pressed it on a search page, where a person shows in a side panel.</td>
+          <td>Open the person's full profile, then press again.</td></tr>
+        <tr><td>"Could not find a job title on this page"</td>
+          <td>The page has no heading, or it is a list of jobs.</td>
+          <td>Open the one job, then press again.</td></tr>
+        <tr><td>"Highlight some text first"</td>
+          <td>Nothing on the page was selected.</td>
+          <td>Drag the mouse over the text, then press again.</td></tr>
+        <tr><td>"The browser blocked the new tab"</td>
+          <td>That site does not allow pop-ups yet.</td>
+          <td>Click the blocked pop-up icon in the address box and choose Always allow.</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <script>
+    // Each button's code is its script with this page's own port written in,
+    // so a button made here talks to the app that made it.
+    var port = location.port || '80';
+    var said = document.getElementById('said');
+    document.getElementById('addr').textContent = '127.0.0.1:' + port;
+    var built = {};
+    function code(src) {
+      return built[src] ? Promise.resolve(built[src]) : fetch(src).then(function (r) {
+        if (!r.ok) throw new Error(src + ' answered ' + r.status);
+        return r.text();
+      }).then(function (t) {
+        built[src] = 'javascript:' + encodeURIComponent(t.split('__PORT__').join(port));
+        return built[src];
+      });
+    }
+    document.querySelectorAll('.bm-drag').forEach(function (a) {
+      code(a.dataset.src).then(function (c) { a.href = c; }).catch(function (e) {
+        said.textContent = 'Could not build this button: ' + e.message + '. Reload the page.';
+      });
+      // Pressing it here would run it on this page, where it has nothing to read.
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        said.textContent = 'Drag "' + a.textContent.trim() + '" up to your bookmarks bar. Pressing it here does nothing.';
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        code(b.dataset.copy).then(function (c) { return navigator.clipboard.writeText(c); })
+          .then(function () { said.textContent = 'Copied. Now paste it into the URL box of a new bookmark.'; })
+          .catch(function (e) { said.textContent = 'Could not copy: ' + e.message; });
+      });
+    });
+  </script>
+</body>
+</html>

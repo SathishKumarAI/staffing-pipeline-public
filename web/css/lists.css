@@ -1,0 +1,154 @@
+/* lists.css
+
+   Owns: The things rows are made of: the stat strip, .card, the tier chip, tables and their sticky actions column, .empty, the toast.
+   Does not own: One screen's own column widths: those are in late.css, which must load after this.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* stat strip ------------------------------------------------------------- */
+/* Numbers first, label under, in one panel rather than eight floating boxes —
+   these are one reading, and eight separate cards make you scan eight times. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 1px; margin-bottom: var(--sp-5); background: var(--grid-line);
+  border: var(--hairline); border-radius: var(--r-card); overflow: hidden; }
+.stat { background: var(--mantle); padding: var(--sp-3) var(--sp-4); }
+.stat b { display: block; font: 600 25px/1.15 var(--font-serif); }
+.stat span { color: var(--overlay); font-size: 12px; }
+.stat.warn b { color: var(--red); }
+/* A cell you can press: the board's stage strip. Same panel, same numbers
+   first; an empty stage is dimmed, not hidden, because a stage with nothing in
+   it is information. */
+button.stat { border: 0; border-radius: 0; text-align: left; }
+button.stat:hover { background: var(--surface0); }
+button.stat.zero b { color: var(--overlay); }
+
+/* cards + rows ----------------------------------------------------------- */
+.card {
+  background: var(--mantle); border: var(--hairline);
+  border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-2); display: flex; gap: var(--sp-3); align-items: center;
+  transition: border-color .14s var(--ease);
+}
+/* A row does not lift when you point at it. Its edge darkens, which says
+   "this one" without moving the buttons you are aiming at. */
+.card:hover { border-color: var(--surface2); }
+/* Overdue is stated by the date in the row and, on Today, by the heading over
+   the group. The card itself carries nothing: a red edge on twenty cards is an
+   alarm nobody can act on, and it was on twenty of twenty-three. */
+.card .grow { flex: 1; min-width: 0; }
+.card .name { font-weight: 600; }
+.card .meta { color: var(--overlay); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .due { color: var(--subtext); font-size: 13px; white-space: nowrap; }
+.card.overdue .due { color: var(--red); }
+
+.tier {
+  font-size: 11px; font-weight: 700; letter-spacing: .2px; padding: 2px 7px;
+  border-radius: 5px; background: var(--surface0); white-space: nowrap;
+}
+.tier.t1 { color: var(--tier1); background: var(--tier1-bg); }
+.tier.t2 { color: var(--tier2); background: var(--tier2-bg); }
+.tier.t3 { color: var(--tier3); background: var(--tier3-bg); }
+.tier.t4 { color: var(--tier4); background: var(--tier4-bg); }
+
+/* A select that reads as a chip. It is still a real <select>: the keyboard,
+   the screen reader and the phone picker all work, and no menu was written.
+   Companies had three boxed dropdowns on each of 200 rows; the value was the
+   smallest thing in each box. `field-sizing` lets the chip be as wide as the
+   value it shows where the browser supports it, and is ignored elsewhere. */
+select.chip { appearance: none; -webkit-appearance: none; field-sizing: content;
+  border: 0; border-radius: 5px; padding: 2px 7px; cursor: pointer;
+  font-size: 12px; font-weight: 600; letter-spacing: .2px;
+  background: var(--surface0); color: var(--overlay); }
+select.chip:hover { box-shadow: inset 0 0 0 1px var(--surface2); }
+select.chip.on { color: var(--text); }
+/* A stage that is under way takes the accent; Not Started and Closed stay grey. */
+select.chip.stage.on { background: var(--accent-wash); color: var(--accent); }
+select.chip option { background: var(--mantle); color: var(--text); font-weight: 400; }
+.unverified { color: var(--yellow); font-size: 12px; }
+
+/* table ------------------------------------------------------------------ */
+.filters { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center;
+  margin-bottom: var(--sp-4); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: var(--hairline);
+  font-size: 14px; }
+th { color: var(--overlay); font-weight: 500; font-size: 12.5px;
+  position: sticky; top: 0; background: var(--base);
+  z-index: 1; border-bottom-color: var(--surface0); }
+/* --base, not --mantle: .scroll's own background IS --mantle, so hovering a row
+   to the same token painted nothing at all. A hover that does nothing is worse
+   than none — it says the row is not interactive while every row carries four
+   buttons. */
+tbody tr:hover { background: var(--base); }
+td.num { text-align: right; color: var(--subtext); }
+/* The table is the one thing allowed to scroll sideways, inside its own frame;
+   the page itself never does. When it does scroll, it has to look like it can —
+   the gradient on the right edge is the only thing telling you there is a
+   column past the fold, and without it the buttons out there may as well not
+   exist. It is painted on the frame and fades out as you reach the end. */
+.scroll { overflow-x: auto; border: var(--hairline); border-radius: var(--r-card);
+  background: var(--mantle);
+  background-image: linear-gradient(to left, var(--fade-edge), transparent 56px);
+  background-attachment: local, scroll; background-repeat: no-repeat;
+  background-position: right center; background-size: 56px 100%; }
+.scroll table { min-width: 100%; }
+.scroll th { background: var(--mantle); }
+
+/* The actions column does not scroll away. The gradient above can say a column
+   is out there; it cannot make it reachable, and reachable is the whole point
+   of the column that holds every button in the table.
+   Measured 2026-09-26, .scroll's scrollWidth - clientWidth with each button's
+   rect compared against the frame's right edge:
+     1280px window  /contacts 267px hidden — History, Signal, Edit, Delete all
+                    unreachable · /companies 255px — both · /crm 258px — both
+     1440px window  /contacts 107px — Signal, Edit, Delete · /crm 98px — Trace
+                    and File, and File is the only reason that screen exists
+     1680px and up  nothing hidden
+   Silent, too: the column's own th is empty, Chrome's overlay scrollbar is
+   invisible until you scroll, and a row ending in whitespace reads as the end
+   of the row. "There is more to the right" looked exactly like "there is
+   nothing more" — the failure shape CLAUDE.md names three other times.
+   z-index: the header cell is already sticky to the top, so the corner cell has
+   to outrank both a scrolling body cell (2) and a sticky header cell (1). */
+.scroll td.row-actions, .scroll th.row-actions {
+  position: sticky; right: 0; background: var(--mantle); z-index: 2;
+  border-left: var(--hairline);
+  /* display MUST stay table-cell here, and this is the whole trick. The rule
+     further down sets .row-actions to display:flex to keep Trace and File on
+     one line; a <td> set to flex stops being a table cell and gets wrapped in
+     an ANONYMOUS one, so `position: sticky` then applies to a box sitting
+     inside a cell that is itself scrolling away — and the sticky box has
+     nothing to move within. Measured: with flex, every button rect was
+     byte-identical before and after adding sticky. The buttons stay on one
+     line by nowrap + a margin instead, which is what flex+gap was buying. */
+  display: table-cell; white-space: nowrap; }
+.scroll td.row-actions > * + * { margin-left: 4px; }
+.scroll thead th.row-actions { z-index: 3; }
+/* Columns are underneath this one. Set by chrome.js while the table is wider
+   than its frame and not scrolled to its end. The edge gradient on .scroll was
+   meant to say this and cannot: it is painted on the frame's right edge, which
+   is exactly where this column sits. Measured 2026-12-11 on Companies at
+   1280px: 800 of 1,400 controls under here, and nothing on screen said so. */
+.scroll.has-more td.row-actions, .scroll.has-more th.row-actions {
+  box-shadow: -14px 0 14px -10px var(--fade-edge), inset 1px 0 0 var(--surface2); }
+/* And in words, in the header, because an edge alone is easy to miss on a
+   white card: the shadow there is nearly the card's own colour. */
+.scroll.has-more th.row-actions::before { content: "\2039  more columns";
+  display: block; font-size: 11.5px; font-weight: 400; color: var(--subtext); }
+/* Sticky cells are painted out of flow, so tr:hover cannot reach them. */
+.scroll tbody tr:hover td.row-actions { background: var(--base); }
+
+/* One sentence and, where there is somewhere to go, one button. It sits where
+   the rows would be, at the size of a row. */
+.empty { color: var(--overlay); font-size: 13.5px; margin: 0; padding: 8px 0; }
+.empty button { margin-left: 6px; }
+.toast {
+  position: fixed; right: var(--sp-4); bottom: var(--sp-4);
+  background: var(--mantle); border: 1px solid var(--surface1);
+  padding: 11px 16px; border-radius: var(--r-control); box-shadow: var(--shadow-2);
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+  max-width: min(420px, calc(100vw - 36px));
+}
+.toast.show { opacity: 1; transform: none; }
+.toast.error { color: var(--red); border-color: var(--danger-line); }

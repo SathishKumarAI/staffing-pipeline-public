@@ -1,0 +1,215 @@
+/* overlays.css
+
+   Owns: What floats over the page in a <dialog>: Ctrl+K and the recruiter record, plus the name button that opens it.
+   Does not own: The toast and the popovers, which are not dialogs.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* --- Ctrl+K -------------------------------------------------------------- */
+/* The button that opens this is in the rail: .rail-search, in shell.css. */
+kbd { font: 500 11px/1 var(--font-sans); color: var(--overlay); padding: 3px 5px;
+  border: 1px solid var(--surface1); border-radius: 4px; background: var(--base); }
+#palette { width: min(560px, calc(100vw - 32px)); margin-top: 14vh; padding: 0;
+  background: var(--mantle); color: var(--text); border: var(--hairline);
+  border-radius: var(--r-card); box-shadow: var(--shadow-2); }
+#palette::backdrop { background: rgba(0,0,0,.32); }
+#palette-in { width: 100%; border: 0; border-bottom: var(--hairline);
+  border-radius: 0; background: transparent; padding: 13px 16px; font-size: 15px; }
+#palette-in:focus-visible { outline: none; }
+#palette-out { list-style: none; margin: 0; padding: var(--sp-2);
+  max-height: 52vh; overflow-y: auto; }
+#palette-out .empty { padding: var(--sp-3); font-size: 13.5px; }
+.pal-group { padding: 8px 10px 4px; font-size: 12px; color: var(--overlay); }
+.pal-row { display: flex; align-items: center; gap: 8px; width: 100%;
+  text-align: left; border: 0; background: transparent; padding: 7px 10px;
+  border-radius: var(--r-control); }
+.pal-row:hover, .pal-row:focus-visible { background: var(--surface0); outline: none; }
+.pal-row .meta { margin-left: auto; color: var(--overlay); font-size: 12.5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+
+/* --- one recruiter's record ---------------------------------------------- */
+/* A panel down the right edge, over the list, so the list stays where it was
+   when you close it. Full height and its own scroll: a person with a long
+   history must not push the close button off the screen. */
+dialog.record { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(540px, 100vw);
+  height: 100dvh; max-height: none; padding: var(--sp-5); overflow-y: auto;
+  background: var(--mantle); color: var(--text); border: 0;
+  border-left: var(--hairline); box-shadow: var(--shadow-2); }
+dialog.record::backdrop { background: rgba(0,0,0,.28); }
+dialog.record h3 { font: 600 18px/1.25 var(--font-serif); margin: var(--sp-5) 0 var(--sp-2); }
+.record-head { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.record-head .grow { flex: 1; min-width: 0; }
+.record-head .avatar { width: 44px; height: 44px; font-size: 16px; }
+dialog.record .record-head h3 { margin: 0; font-size: 22px; }
+.record-head p { margin: 2px 0 0; color: var(--subtext); font-size: 13.5px; }
+.record-facts { display: grid; grid-template-columns: max-content 1fr;
+  gap: 6px var(--sp-4); margin: var(--sp-4) 0 0; font-size: 14px; }
+.record-facts dt { color: var(--overlay); font-size: 13px; }
+.record-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+/* The name on a row, which opens the record. It is a button and it reads as
+   the name: no box, and an underline on hover the way a link has. */
+.name-btn { border: 0; background: none; padding: 0; text-align: left;
+  font-weight: 550; color: var(--text); }
+.name-btn:hover { background: none; text-decoration: underline;
+  text-underline-offset: 3px; }
+
+/* --- one firm's record ---------------------------------------------------- */
+/* The same panel as a recruiter's, with a square mark: a person is a disc and
+   a firm is a block, the way LinkedIn tells the two apart at a glance. */
+.avatar.sq { border-radius: 8px; }
+.record-set { display: flex; align-items: center; gap: 6px; margin-top: var(--sp-4); }
+.record-notes { display: flex; flex-direction: column; gap: 5px; margin-top: var(--sp-3);
+  font-size: 13px; color: var(--subtext); }
+.record-notes input { width: 100%; }
+dialog.record h3 .n { font: 600 12px/1 var(--font-sans); color: var(--subtext);
+  background: var(--surface0); border-radius: 20px; padding: 2px 8px;
+  margin-left: 4px; vertical-align: middle; }
+/* People at the firm. A row opens that person's record. */
+.record-list { display: flex; flex-direction: column; gap: 2px; }
+.record-list button { display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 6px 8px; border: 0; background: transparent; text-align: left; }
+.record-list button:hover { background: var(--surface0); }
+.record-list .meta { margin-left: auto; color: var(--overlay); font-size: 12.5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
+dialog.record .card { margin-left: 0; }
+dialog.record .log-form input[data-boardurl] { flex: 1; min-width: 200px; }
+dialog.record p.meta { margin: 0 0 var(--sp-2); color: var(--overlay); font-size: 13px; }
+dialog.record .drafts { margin-left: 0; }
+
+/* --- the keyboard ---------------------------------------------------------- */
+/* The row j and k have reached. An outline, inside the row, so nothing moves
+   and it is not mistaken for the hover fill. */
+.kb-row { outline: 2px solid var(--accent); outline-offset: -2px; }
+#keys-help { width: min(440px, calc(100vw - 32px)); padding: var(--sp-5);
+  background: var(--mantle); color: var(--text); border: var(--hairline);
+  border-radius: var(--r-card); box-shadow: var(--shadow-2); }
+#keys-help::backdrop { background: rgba(0,0,0,.32); }
+#keys-help header { display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--sp-3); }
+#keys-help h3 { margin: 0; font: 600 18px/1.25 var(--font-serif); }
+#keys-help td { border: 0; padding: 4px 0; font-size: 13.5px; }
+#keys-help td:first-child { width: 96px; white-space: nowrap; }
+#keys-help .hint { margin: var(--sp-3) 0 0; }
+
+/* --- settings: a page (views/settingspage.js). The tools list keeps its rows. -- */
+#view-settings .set-list { max-width: 720px; }
+#view-settings .set-list a, #view-settings .set-list button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%;
+  padding: 10px; border: 0; border-radius: var(--r-control); background: transparent;
+  color: var(--text); font-size: 14px; text-align: left; text-decoration: none; }
+#view-settings .set-list a:hover, #view-settings .set-list button:hover { background: var(--grid-line); }
+#view-settings .set-list small { margin-left: auto; color: var(--overlay); font-size: 12.5px;
+  text-align: right; }
+@media (max-width: 520px) { #view-settings .set-list small { display: none; } }
+/* One field per row: icon, label, control, and "Saved" for a moment after a change. */
+.set-field { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(160px, 260px) 52px;
+  align-items: center; gap: var(--sp-3); max-width: 720px; padding: var(--sp-2) 0;
+  border-bottom: var(--hairline); }
+.set-field small { display: block; color: var(--overlay); font-size: 12px; }
+.set-field select, .set-field input { width: 100%; }
+.set-saved { color: var(--accent); font-size: 12.5px; font-style: normal; }
+.set-welcome { display: flex; gap: var(--sp-2); align-items: center; max-width: 720px;
+  background: var(--accent-wash); border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4); }
+@media (max-width: 640px) { .set-field { grid-template-columns: 22px minmax(0, 1fr); }
+  .set-field select, .set-field input { grid-column: 2; } .set-saved { grid-column: 2; } }
+
+/* --- help: the dialog, and the i beside a heading --------------------------- */
+#help { width: min(680px, calc(100vw - 32px)); max-height: min(80vh, 760px);
+  padding: var(--sp-4) var(--sp-5); background: var(--mantle); color: var(--text);
+  border: var(--hairline); border-radius: var(--r-card); box-shadow: var(--shadow-2); }
+#help[open] { display: flex; flex-direction: column; }
+#help::backdrop { background: rgba(0,0,0,.32); }
+#help header { display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--sp-2); }
+#help h3 { margin: 0; font: 600 18px/1.25 var(--font-serif); }
+#help-body { overflow: auto; font-size: 14px; line-height: 1.55; }
+#help-body h3 { margin-top: var(--sp-5); padding-top: var(--sp-3); border-top: var(--hairline); }
+#help-body h4 { margin: var(--sp-4) 0 var(--sp-1); font-size: 13px; font-weight: 600;
+  color: var(--overlay); }
+#help-body p { margin: 0 0 var(--sp-2); }
+#help-body dl { margin: 0; }
+#help-body dt { font-weight: 600; margin-top: var(--sp-2); }
+#help-body dd { margin: 0; color: var(--subtext); }
+/* Small and quiet: it is there when you want it and not a second heading. */
+.help-i { border: 0; background: transparent; padding: 2px; margin-left: 4px;
+  color: var(--overlay); vertical-align: middle; border-radius: 50%; line-height: 0; }
+.help-i .ic { width: 16px; height: 16px; }
+.help-i:hover { color: var(--accent); background: var(--grid-line); }
+
+/* An explanation folded away by help.js; its words are behind the i. */
+.hint.folded { display: none; }
+/* The i for a block that has no heading: a thin row above it, at the right. */
+/* No height of its own: the i sits in the gap the block already has above it.
+   As a row it cost 20px a block and read as a stray mark. */
+.help-at { position: relative; height: 0; }
+.help-at .help-i { position: absolute; right: 0; bottom: 2px; }
+
+/* A line in a firm's record: a submission, a kept job post. */
+.sub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding: 7px 0; border-bottom: var(--hairline); font-size: 14px; }
+.sub-row .meta.warn { color: var(--peach); }
+dialog.record .log-form { flex-wrap: wrap; }
+
+/* --- the sidebar, third pass: closer to claude.ai ---------------------------- */
+/* Here, last in the cascade, because it restyles rules in shell.css and
+   late.css without moving them: tighter rows, a quieter current-screen mark,
+   search as a plain row, and the foot chip as the door to Settings. */
+.rail { gap: var(--sp-3); }
+.rail-top { display: flex; flex-direction: column; gap: 1px; }
+.rail-new, .rail-search { display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 6px 10px; border: 0; border-radius: var(--r-control); background: transparent;
+  color: var(--text); font-size: 13.5px; text-align: left; }
+.rail-new:hover, .rail-search:hover { background: var(--grid-line); }
+/* The one accent on the rail at rest: the thing that adds. */
+.rail-new .ic { color: var(--accent); }
+.rail-new span, .rail-search span { white-space: nowrap; overflow: hidden; }
+.rail-search { color: var(--subtext); }
+/* The shortcut shows when you are there, as on claude.ai. */
+.rail-search kbd { opacity: 0; transition: opacity .12s var(--ease); }
+.rail-search:hover kbd, .rail-search:focus-visible kbd { opacity: 1; }
+
+.rail nav { gap: 1px; }
+.rail nav button { padding: 6px 10px; font-size: 13.5px; }
+.rail .ic { width: 18px; height: 18px; }
+.rail-label { font-size: 11.5px; margin: var(--sp-3) 10px 3px; }
+/* Current screen: a filled pill and a medium weight. The ring and the bold
+   were two signals for one fact. */
+.rail nav button.active { background: var(--surface0); box-shadow: none; font-weight: 500; }
+.rail-recents button { padding: 5px 10px; font-size: 13px; }
+
+body.rail-collapsed .rail-new span { display: none; }
+/* Under 1440px the rail is icons only. Settings is a screen in the list now,
+   so it shows as an icon like every other screen. */
+@media (max-width: 1439px) {
+  .rail-new span { display: none; }
+  .rail-new, .rail-search { justify-content: center; padding: 9px; width: auto; }
+  .rail nav button { padding: 9px; }
+}
+@media (max-width: 720px) {
+  .rail-top { flex-direction: row; }
+}
+
+/* --- say it once ---------------------------------------------------------------- */
+/* An open firm's rows each say how late they are; its summary line says it
+   only while the firm is folded. */
+#today-work details.firm[open] .firm-n { display: none; }
+/* The overdue count lives beside Today in the rail and nowhere else. When the
+   rail is icons only it has no room for a label, so the count sits on the
+   icon's corner; without this a laptop had no overdue count at all once the
+   top bar stopped repeating it. */
+@media (max-width: 1439px) {
+  .rail nav button { position: relative; }
+  .rail nav .nav-n.hot { display: block; position: absolute; top: 1px; right: 1px;
+    min-width: 16px; padding: 0 4px; border-radius: 999px; font-size: 10.5px; line-height: 16px;
+    text-align: center; background: var(--danger-wash); color: var(--red); }
+}
+body.rail-collapsed .rail nav button { position: relative; }
+body.rail-collapsed .rail nav .nav-n.hot { display: block; position: absolute; top: 1px;
+  right: 1px; min-width: 16px; padding: 0 4px; border-radius: 999px; font-size: 10.5px;
+  line-height: 16px; text-align: center; background: var(--danger-wash); color: var(--red); }
+
+/* --- their reply, and an offer's terms, in a record -------------------------- */
+.reply-box textarea { width: 100%; resize: vertical; font: inherit; background: var(--base);
+  border: 1px solid var(--surface1); border-radius: 8px; padding: 8px 10px; color: var(--text); }
+.reply-box .log-form { margin-top: var(--sp-2); align-items: center; }
+.sub-row .offer-form { flex-basis: 100%; margin: 4px 0 0; }

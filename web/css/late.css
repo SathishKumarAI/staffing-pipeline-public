@@ -1,0 +1,213 @@
+/* late.css
+
+   Owns: Rules that must come after the three files above, in this order: the three responsive shapes, per-table column budgets, the copy button, checkboxes, the Paste screen, row tightening.
+   Does not own: A new component. If a rule here could move up without changing a screen, it belongs in the file above.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* responsive -------------------------------------------------------------- */
+/* Three shapes, not a pile of breakpoints. Wide: labelled rail. Medium: an
+   icon rail, because the labels are the first thing worth 150px. Narrow: the
+   rail lies down across the top and scrolls, which is where a phone expects
+   navigation to be.
+
+   The icon rail starts at 1439px, not 1080. The number is the Companies table:
+   ten columns need about 1,163px of frame, which a 232px rail leaves only from
+   1440 up. Between 1080 and 1439 the labelled rail was costing that table its
+   Notes, links and Open roles columns, 800 controls at 1280, hidden under the
+   sticky History column. Measured after: 0 of 1,400 hidden at 1280, 1366, 1400
+   and 1439. 1440 and up keep the labels. The two rules below and the one in
+   shell.css must carry the same number. */
+@media (max-width: 1439px) {
+  :root { --rail-w: 64px; }
+  .rail { padding: var(--sp-4) 10px; align-items: center; }
+  .rail nav button, .rail-foot a { justify-content: center; padding: 10px; }
+  .rail nav button span, .rail-foot a span,
+  .brand-text { display: none; }
+  main { padding: var(--sp-4) var(--sp-4); }
+}
+@media (max-width: 720px) {
+  :root { --rail-w: auto; }
+  .shell { grid-template-columns: 1fr; }
+  .rail { position: sticky; top: 0; z-index: 10; height: auto;
+    flex-direction: row; align-items: center; gap: var(--sp-2);
+    border-right: 0; border-bottom: var(--hairline); padding: 8px 10px;
+    overflow-x: auto; }
+  .rail nav { flex-direction: row; }
+  .rail-foot { margin-top: 0; flex-direction: row; }
+  .brand-mark { width: 22px; height: 22px; }
+  main { padding: var(--sp-4) var(--sp-3); }
+  .form { grid-template-columns: 1fr; }
+  .drafts { margin-left: 0; }
+  /* A row card becomes a stack: the date and the action drop under the name
+     rather than squeezing it to two words. */
+  .card { flex-wrap: wrap; row-gap: var(--sp-2); }
+  .card .grow { flex: 1 1 100%; }
+  .card .meta { white-space: normal; }
+  .card .due { margin-left: auto; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+  .status-counts { display: flex; overflow-x: auto; max-width: 100%; }
+}
+
+/* A title cell holds a job title, not a paragraph. Some of the imported ones
+   are LinkedIn headlines that survived cleaning with two segments; cap the
+   column so one long row cannot set the width of the whole table. */
+#crm-rows td:nth-child(2) { max-width: 260px; }
+#crm-rows td:nth-child(3) { max-width: 200px; }
+#crm-rows td { vertical-align: top; }
+
+/* Column budgets for the two wide tables. Without them one long cell — a
+   category like "Finance/Accounting/IT/Healthcare/Admin Staffing" at 281px —
+   sets the table's width and pushes the action columns past the frame, where
+   the buttons still exist but cannot be reached without scrolling sideways.
+   Measured before: 1,202 clipped controls on Companies. */
+#companies td:nth-child(2) { max-width: 180px; }        /* Category */
+#companies td:nth-child(3) { max-width: 130px; }        /* HQ */
+#companies td, #companies th { vertical-align: top; }
+#companies .row-actions { white-space: nowrap; }
+/* "site" and "in" on one line. Stacked, they made every row two lines tall and
+   left the column 1px narrower than its own header, which rendered "Linl". */
+#companies td:nth-child(8), #companies th:nth-child(8) { white-space: nowrap; }
+#companies input[data-notes] { width: 100%; min-width: 120px; }
+/* Ten columns have to fit beside a 232px rail at 1440px, and they did not: the
+   table ran 96px past its frame, so the whole Open roles column - 200 "board"
+   buttons - sat underneath the sticky History column with nothing saying so.
+   The old audit counted only the sticky column's own buttons and reported 0.
+   The room comes from the controls, not the text: the three selects are
+   chips now (select.chip in lists.css), and the cells give up 2px a side.
+   Measured after: 0 of 1,400 controls hidden at 1440. Below that the table
+   still scrolls - see BACKLOG. */
+#companies th, #companies td { padding-left: 8px; padding-right: 8px; }
+
+/* A value and the button that copies it. The button stays out of the way until
+   the row is hovered or it takes focus, so a table of 200 rows is not 200
+   buttons shouting — but it is always reachable by keyboard. */
+.copyable { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+/* Visible at rest, not hidden until hover: a control you cannot see is a
+   control you do not have. Small and quiet across 200 rows, and it does not
+   change size when pressed — the tick occupies the same box as the icon, so
+   the row cannot shift under the pointer. */
+.copy-btn { width: 24px; height: 24px; border-radius: 7px; opacity: .7;
+  transition: opacity .12s var(--ease), color .12s var(--ease); }
+.copy-btn .ic { width: 14px; height: 14px; }
+tr:hover .copy-btn, .log-item:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
+.copy-btn.copied { opacity: 1; color: var(--green); border-color: var(--green); }
+
+/* Checkboxes shipped at the browser's 13px, which is a target you have to aim
+   at — and one of them ("Start the checked companies") decides a week of work. */
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0;
+  accent-color: var(--accent); cursor: pointer; }
+
+/* A ten-column table has a width below which it cannot be read, only mangled:
+   at 1280 the category column was squeezed to 95px and broke words mid-syllable
+   ("Engineeri / ng / Staffing"). Below the floor it scrolls inside its frame,
+   which the gradient on the right edge announces. Columns get a floor too, so
+   the browser cannot rob one to pay another. */
+#companies { min-width: 1100px; }
+#companies td:nth-child(1) { min-width: 130px; }   /* Company */
+#companies td:nth-child(2) { min-width: 150px; }   /* Category */
+#companies td:nth-child(3) { min-width: 110px; }   /* HQ */
+#crm-rows { min-width: 980px; }
+/* `break-word`, not `anywhere`. They look alike and size differently: `anywhere`
+   counts the break when the browser computes min-content, so the column
+   collapsed to 95px and split "Engineeri / ng". `break-word` leaves the column
+   at its natural width and only breaks a word that genuinely cannot fit — which
+   is what "Finance/Accounting/IT/Healthcare/Admin Staffing" does, a single
+   unbreakable token that otherwise paints straight over the HQ column. */
+#companies td, #crm-rows td { overflow-wrap: break-word; }
+
+.copy-btn { min-height: 22px; }
+
+/* Paste screen. The textarea is the whole interface until there is something
+   to show, so it gets the room. */
+#paste-in { width: 100%; max-width: 900px; font: inherit; font-size: 14px;
+  line-height: 1.55; background: var(--mantle); color: var(--text);
+  border: 1px solid var(--surface1); border-radius: var(--r-card); padding: var(--sp-4);
+  resize: vertical; }
+#paste-in::placeholder { color: var(--overlay); }
+.paste-actions { display: flex; align-items: center; gap: var(--sp-3);
+  margin: var(--sp-3) 0 var(--sp-5); flex-wrap: wrap; }
+.paste-actions .hint { margin: 0; }
+.paste-form { max-width: 900px; }
+/* Every field over the line it was read from. The evidence is the feature: it
+   is what lets you catch a wrong name before you greet somebody with it. */
+.paste-field { display: flex; flex-direction: column; gap: 4px; }
+.paste-field > span { font-size: 13px; color: var(--subtext); }
+.paste-field small { min-height: 15px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+
+
+/* Flat rows, separated by their hairline. The table keeps its columns — a card
+   grid of 200 firms is a wall — and a row is not dressed as a card either:
+   rounded row ends under a hover fill made every row a pill, which is noise at
+   500 rows. */
+th, td { padding: 7px 10px; }
+.card { padding: var(--sp-3) var(--sp-4); }
+.log-item { padding: 6px 10px; }
+.group li { padding: 6px 10px; }
+.stat { padding: var(--sp-3) var(--sp-4); }
+.stat b { font-size: 22px; }
+/* Actions stay on one line. Wrapping them stacked Trace over File and made
+   every row twice as tall, which is the opposite of the density the table is
+   for; the column is allowed to be as wide as its buttons instead. */
+.row-actions { display: flex; gap: 4px; align-items: center; flex-wrap: nowrap;
+  white-space: nowrap; }
+#crm-rows td:last-child, #companies td:last-child { width: 1%; }
+
+/* The rail toggle lives in the bar, so the bar is where the rail's own
+   breathing room comes from on a narrow window. */
+@media (max-width: 720px) {
+  .topbar { padding: 0 var(--sp-3); }
+  .crumb-section { max-width: 18ch; }
+  .rail { position: static; }
+  body.rail-collapsed { --rail-w: auto; }
+}
+
+/* --- less scrolling (owner request, 2026-12-19) --------------------------------
+   Measured before, at 1707 x 764: Recruiters 36 screens tall, Companies 17.5, CRM
+   16.5, Roles 8.6, Playbook 4.9, Activity 3, Today 2.3, This week 2.0.
+   A long list scrolls inside its own box, which ends at the bottom of the window;
+   the table header is already sticky (lists.css), so it stays in view. Stacked
+   sections that are read side by side go in two columns. Under 1100px every
+   two-column block stacks again. This week and Review were tried in two
+   columns and grew (2.0 to 2.8 and 1.2 to 1.5 screens): their cards wrap taller
+   at half width. They stay one column; This week's due list scrolls in a box. */
+#view-companies .scroll, #view-contacts .scroll, #view-crm .scroll,
+#view-activity .scroll, #roles-out, #pb-out, #due {
+  max-height: calc(100vh - 200px); min-height: 320px; overflow-y: auto; }
+#due { min-height: 0; max-height: 45vh; }
+/* The rest of the long screens, 2026-12-19: each list ends at the window. */
+.bcol { max-height: calc(100vh - 230px); overflow-y: auto; }
+#stuck { max-height: 45vh; overflow-y: auto; }
+.fold-add > summary { cursor: pointer; color: var(--accent); font-weight: 600; margin: var(--sp-4) 0; }
+.doc-body { max-height: calc(100vh - 150px); overflow-y: auto; padding-right: var(--sp-3); }
+.docs-list { max-height: calc(100vh - 150px); }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6); align-items: start; }
+.two-col > * { min-width: 0; }
+.two-col h2:first-child { margin-top: 0; }
+.today-three { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr) 300px; }
+.today-three #today-focus { margin-bottom: 0; max-height: calc(100vh - 230px); overflow-y: auto; }
+#status-items { columns: 2 380px; column-gap: var(--sp-6); max-width: none; }
+#status-items li { break-inside: avoid; }
+#view-settings .set-field { grid-template-columns: 22px minmax(0, 1fr) minmax(140px, 220px) 48px; }
+.bt-ic { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
+.hd-ic { width: 18px; height: 18px; margin-right: 8px; vertical-align: -2px; color: var(--accent); }
+.li-import { max-width: 720px; }
+.li-file { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.li-file input { max-width: 240px; }
+.li-summary { margin: var(--sp-3) 0; line-height: 1.7; }
+.info-tip { display: inline-flex; vertical-align: middle; margin-left: 4px; color: var(--overlay);
+  cursor: help; }
+.info-tip .ic { width: 15px; height: 15px; }
+.info-tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
+@media (max-width: 1100px) {
+  .two-col, .today-three { grid-template-columns: 1fr; }
+  #view-companies .scroll, #view-contacts .scroll, #view-crm .scroll,
+  #view-activity .scroll, #roles-out, #pb-out, #due, .doc-body, .docs-list,
+  .today-three #today-focus, .bcol, #stuck { max-height: none; }
+}
+
+/* The static demo's notice (web/static-demo.js); never shown by the app itself. */
+.static-demo-bar { padding: 6px 16px; background: var(--mantle); color: var(--text);
+  border-bottom: 1px solid var(--surface0); font-size: 13px; text-align: center; }

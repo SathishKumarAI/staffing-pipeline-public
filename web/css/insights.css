@@ -1,0 +1,77 @@
+/* insights.css
+
+   Owns: The Insights charts (figure, bars, weeks) and the notice centre in the bar.
+   Does not own: Chart COLOURS: those are --chart-1..4 in tokens.css, measured per theme.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* --- insights ------------------------------------------------------------ */
+/* align-items: start, not the grid default of stretch. Every card was being
+   given the tallest card's height, so "Stages, by how many firms are in them"
+   held one bar in a box sized for four and read as a panel that had failed to
+   load. Nothing inside a card depends on the card's height — .weeks sets its
+   own 132px and the bars are 10px tracks — so letting each card be as tall as
+   its contents costs nothing and removes three empty boxes. */
+.chart-grid { display: grid; gap: var(--sp-4); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.chart { margin: 0; background: var(--mantle); border: var(--hairline);
+  border-radius: var(--r-card); padding: var(--sp-4); }
+/* The caption is a title and a caveat, and they were running together into one
+   sentence that read as neither. The caveat gets its own line. */
+.chart figcaption { font-size: 13px; font-weight: 600; margin-bottom: var(--sp-3); }
+.chart figcaption .meta { display: block; font-weight: 400; margin-top: 2px; }
+.chart .hero { margin: 0 0 var(--sp-2); font-size: 15px; }
+.chart .hero b { font: 600 28px/1.1 var(--font-serif); }
+
+/* Bars: thin marks, rounded at the data end only, anchored to a common
+   baseline. The track is the 100% reference so every row is comparable. */
+.bars { display: flex; flex-direction: column; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: minmax(84px, 34%) 1fr auto;
+  align-items: center; gap: 10px; font-size: 13px; }
+.bar-label { color: var(--subtext); overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.bar-track { position: relative; height: 10px; background: var(--surface0);
+  border-radius: 999px; overflow: hidden; }
+.bar-track.tall { display: block; height: 14px; margin: var(--sp-2) 0; }
+/* No transition on the bar. Animating width is a layout pass per frame, and
+   scaling instead would squash the rounded end into an ellipse — but the real
+   reason is that it buys nothing: the screen already rises in as one authored
+   moment, and bars that grow on every redraw are decoration on top of it. */
+.bar-fill { display: block; height: 100%; border-radius: 999px; }
+/* Values wear text ink, never the series colour — the mark carries identity. */
+.bar-value { color: var(--text); font-variant-numeric: tabular-nums;
+  font-size: 12.5px; min-width: 3ch; text-align: right; }
+
+.weeks { display: flex; align-items: flex-end; gap: 6px; height: 132px;
+  padding-top: var(--sp-3); }
+.wk { flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+  align-items: center; height: 100%; position: relative; }
+.wk-bar { width: 100%; max-width: 30px; border-radius: 4px 4px 0 0; }
+.wk-label { font-size: 10.5px; color: var(--overlay); margin-top: 5px;
+  white-space: nowrap; }
+.wk-value { position: absolute; top: 0; font-size: 12px; color: var(--text);
+  font-variant-numeric: tabular-nums; }
+
+/* --- notices ------------------------------------------------------------- */
+#notices-btn { position: relative; }
+.dot { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px;
+  border-radius: 999px; background: var(--overlay);
+  box-shadow: 0 0 0 2px var(--mantle); }
+.dot.high { background: var(--red); }
+.dot.medium { background: var(--peach); }
+.notices { position: absolute; top: calc(var(--topbar-h) - 4px); right: var(--sp-5);
+  width: min(400px, calc(100vw - 32px)); z-index: 40;
+  background: var(--mantle); border: var(--hairline); border-radius: var(--r-card);
+  box-shadow: var(--shadow-2); padding: var(--sp-2); }
+.notices ul { list-style: none; margin: 0; padding: 0; }
+.notices .empty { padding: var(--sp-3); margin: 0; font-size: 13px; }
+.notice button { display: block; width: 100%; text-align: left; border: 0;
+  background: transparent; padding: 9px 10px; border-radius: 10px; }
+.notice button:hover { background: var(--surface0); }
+.notice b { display: block; font-size: 13.5px; font-weight: 600; }
+.notice .meta { display: block; margin-top: 2px; white-space: normal; }
+/* Severity is a bar on the left edge of the row, 3px, inside a panel — not a
+   card. It is the one place a stripe is the right shape: a list of things
+   ranked by urgency, read down. */
+.notice-high button { box-shadow: inset 3px 0 0 var(--red); }
+.notice-medium button { box-shadow: inset 3px 0 0 var(--peach); }

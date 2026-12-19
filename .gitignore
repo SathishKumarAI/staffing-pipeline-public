@@ -1,0 +1,55 @@
+.venv*/
+__pycache__/
+*.pyc
+*.db
+*.xlsx
+# The one workbook that ships: the 200-firm starter list, checked 2026-12-19 for
+# personal data (no author, no address, its tracker sheet empty). Friends get it.
+!data/US_Staffing_JobSearch_Workbook.xlsx
+*.csv
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# An exported mailbox. Ignored BEFORE anything can read one, because the
+# accident this prevents is a one-line one: a 2-20 GB Takeout drop containing
+# years of other people's mail, one `git add` from being committed. The whole
+# of Takeout's own folder name is covered too, and so is a folder of .eml
+# files however it is named, by ignoring the extension itself.
+# See docs/specs/2026-09-26-signature-harvest-design.md.
+*.mbox
+*.eml
+Takeout/
+mail-export/
+
+# Pasted source data. Personal: other people's names, emails and phone
+# numbers as well as your own.
+#
+# The whole directory is ignored, not a list of extensions. The rules above
+# cover *.db, *.xlsx and *.csv and git would still have staged dozens of files
+# from here; a new export dropped in tomorrow must not need a new rule.
+docs/logs_dirs/
+
+# A separate git repository, with its own .git, dropped inside this one.
+# Committing its files here would take 379 files away from their own history
+# and put 9.3 MB of another project inside a job-search tool. It belongs
+# somewhere under ~/coding, not in here.
+Dice/
+
+# A personal working document kept beside the docs. 5d46aff added it by accident
+# through `git add docs`; 1fc2725 untracked it. Ignored so that cannot recur.
+docs/Job_Search_Guide_Using_The_Staffing_List.docx
+
+# The activity log, written beside the database. It names what you did and when.
+logs/
+
+# Docker Compose settings (TZ, role words). May name where your data lives.
+.env
+
+# This public copy ships no docs folder.
+docs/
+STATUS.md
+CLAUDE.md
+
+# The static demo build (scripts/build_static_demo.py).
+site/

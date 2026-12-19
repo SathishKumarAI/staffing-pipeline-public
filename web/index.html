@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staffing pipeline</title>
+  <link rel="icon" href="data:,">   <!-- no favicon request, no 404 in the console -->
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <!-- One authored icon set, 20px on a 24 grid, 1.75 stroke, round caps. Drawn
+       rather than borrowed so every glyph shares a weight; emoji standing in
+       for icons is the tell of a page that was assembled. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="i-today"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></g>
+      <g id="i-board"><rect x="3.5" y="4.5" width="5" height="15" rx="1.5"/><rect x="10.5" y="4.5" width="5" height="10" rx="1.5"/><rect x="17.5" y="4.5" width="3" height="7" rx="1.5"/></g>
+      <g id="i-queue"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M18 15.5l2 2 3-4"/></g>
+      <g id="i-review"><path d="M4.5 19V9M9.5 19V5M14.5 19v-6M19.5 19v-9"/></g>
+      <g id="i-companies"><path d="M4 20V6.5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 13 6.5V20"/><path d="M13 20v-8h5.5A1.5 1.5 0 0 1 20 13.5V20"/><path d="M2.5 20h19M7 9h2M7 13h2"/></g>
+      <g id="i-contacts"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 19.5a6.5 6.5 0 0 1 13 0"/><path d="M17 6.5a3 3 0 0 1 0 6M18.5 19.5a6 6 0 0 0-2-4.5"/></g>
+      <g id="i-paste"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V6h6V3.5"/><path d="M8.5 11h7M8.5 15h4"/></g>
+      <g id="i-crm"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+      <g id="i-me"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 13h6M9 16.5h4"/></g>
+      <g id="i-rail"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/></g>
+      <g id="i-insights"><path d="M4 19.5h16"/><rect x="5" y="11" width="3.6" height="6" rx="1.2"/><rect x="10.2" y="6.5" width="3.6" height="10.5" rx="1.2"/><rect x="15.4" y="9" width="3.6" height="8" rx="1.2"/></g>
+      <g id="i-bell"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5h-14S6.5 14 6.5 10Z"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0"/></g>
+      <g id="i-history"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5V10H9"/><path d="M12 8v4.3l3 1.8"/></g>
+      <g id="i-signal"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 18.7a9.5 9.5 0 0 0 0-13.4"/></g>
+      <g id="i-edit"><path d="M5 19h3l9.5-9.5a2.1 2.1 0 0 0-3-3L5 16v3Z"/><path d="M14 6.5l3.5 3.5"/></g>
+      <g id="i-theme"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g>
+      <g id="i-moon"><path d="M19 14.8A8 8 0 0 1 9.2 5a8 8 0 1 0 9.8 9.8z"/></g>
+      <g id="i-archive"><path d="M4 6.5h16v3.5H4z"/><path d="M5.6 10v8.4A1.6 1.6 0 0 0 7.2 20h9.6a1.6 1.6 0 0 0 1.6-1.6V10"/><path d="M10 13.5h4"/></g>
+      <g id="i-trash"><path d="M4.5 7h15"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.5 7l.9 11.4A1.6 1.6 0 0 0 9 20h6a1.6 1.6 0 0 0 1.6-1.6L17.5 7"/><path d="M10.5 11v5M13.5 11v5"/></g>
+      <g id="i-columns"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M15.5 4.5v15"/></g>
+      <g id="i-copy"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M15 6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15"/></g>
+      <g id="i-check"><path d="M5 12.5 10 17.5 19 7"/></g>
+      <g id="i-link"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 1 0-5.7-5.7l-1.4 1.4"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 1 0 5.7 5.7l1.4-1.4"/></g>
+      <g id="i-lock"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g>
+      <g id="i-keys"><rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></g>
+      <g id="i-settings"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></g>
+      <g id="i-playbook"><path d="M5 5.5a2 2 0 0 1 2-2h11.5v14H7a2 2 0 0 0-2 2z"/><path d="M5 19.5a2 2 0 0 0 2 2h11.5v-4"/><path d="M9 8h6M9 11.5h4"/></g>
+      <g id="i-roles"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></g>
+      <g id="i-jobs"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 12.5l2.4 2.4 4.6-5.2"/></g>
+      <g id="i-strategy"><path d="M4 19.5h16M6.5 16l4-5 3 3 4.5-6.5"/><path d="M15.5 7.5H18v2.5"/></g>
+      <g id="i-network"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M9 9.5l2 5.5M15 9.5l-2 5.5M9.5 8h5"/></g>
+      <g id="i-practice"><path d="M5 18.5l3.5-1 9-9-2.5-2.5-9 9z"/><path d="M13.5 7.5l2.5 2.5M5 20.5h14"/></g>
+      <g id="i-status"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></g>
+      <g id="i-journal"><path d="M6 4h11.5v16H6z"/><path d="M9 4v16M11.5 8.5h3.5M11.5 12h3.5"/></g>
+      <g id="i-docs"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></g>
+      <g id="i-activity"><path d="M3.5 12h4l2.5-6.5 4 13 2.5-6.5h4"/></g>
+      <g id="i-info"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.01"/></g>
+      <g id="i-plus"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></g>
+      <g id="i-search"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+      <g id="i-export"><path d="M12 3.5v11"/><path d="M8.5 11 12 14.5 15.5 11"/><path d="M4.5 16.5v2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/></g>
+    </defs>
+  </svg>
+
+  <div class="shell">
+    <aside class="rail">
+      <!-- Laid out after claude.ai's sidebar: the name and the collapse button
+           on one row, search under it, the screens in named groups, what you
+           opened last, and at the foot a row saying whose this is. -->
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <b>Staffing pipeline</b>
+        </span>
+        <button id="rail-toggle" class="icon-btn" title="Hide the sidebar"
+          aria-label="Hide the sidebar" aria-expanded="true">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-rail"/></svg>
+        </button>
+      </div>
+
+      <!-- The two things you do from anywhere, as claude.ai puts "New chat"
+           and "Search" above its lists: add a recruiter, find anything. -->
+      <div class="rail-top">
+        <button data-goview="paste" class="rail-new" title="Paste a profile or a signature to add a recruiter">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
+          <span>Add a recruiter</span>
+        </button>
+        <button data-palette class="rail-search" title="Find a screen, a firm or a recruiter">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+          <span>Search</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+      <!-- The part of the rail that scrolls when the window is short. The
+           name, the search and the foot stay put, as on claude.ai. -->
+      <div class="rail-scroll">
+      <nav aria-label="Screens">
+        <p class="rail-label">Work</p>
+        <button data-view="today" class="active"><svg class="ic" viewBox="0 0 24 24"><use href="#i-today"/></svg><span>Today</span><em class="nav-n" data-n="today"></em></button>
+        <button data-view="journal"><svg class="ic" viewBox="0 0 24 24"><use href="#i-journal"/></svg><span>Journal</span></button>
+        <button data-view="board"><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg><span>Board</span><em class="nav-n" data-n="board"></em></button>
+        <button data-view="queue"><svg class="ic" viewBox="0 0 24 24"><use href="#i-queue"/></svg><span>This week</span></button>
+        <button data-view="review"><svg class="ic" viewBox="0 0 24 24"><use href="#i-review"/></svg><span>Review</span></button>
+        <p class="rail-label">People and firms</p>
+        <button data-view="companies"><svg class="ic" viewBox="0 0 24 24"><use href="#i-companies"/></svg><span>Companies</span><em class="nav-n" data-n="companies"></em></button>
+        <button data-view="contacts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-contacts"/></svg><span>Recruiters</span><em class="nav-n" data-n="contacts"></em></button>
+        <button data-view="network"><svg class="ic" viewBox="0 0 24 24"><use href="#i-network"/></svg><span>Network</span></button>
+        <button data-view="paste"><svg class="ic" viewBox="0 0 24 24"><use href="#i-paste"/></svg><span>Paste</span></button>
+        <button data-view="crm"><svg class="ic" viewBox="0 0 24 24"><use href="#i-crm"/></svg><span>CRM import</span></button>
+        <button data-view="roles"><svg class="ic" viewBox="0 0 24 24"><use href="#i-roles"/></svg><span>Roles</span></button>
+        <button data-view="jobs"><svg class="ic" viewBox="0 0 24 24"><use href="#i-jobs"/></svg><span>Applications</span></button>
+        <p class="rail-label">You</p>
+        <button data-view="insights"><svg class="ic" viewBox="0 0 24 24"><use href="#i-insights"/></svg><span>Insights</span></button>
+        <button data-view="strategy"><svg class="ic" viewBox="0 0 24 24"><use href="#i-strategy"/></svg><span>Strategy</span></button>
+        <button data-view="me"><svg class="ic" viewBox="0 0 24 24"><use href="#i-me"/></svg><span>My materials</span></button>
+        <button data-view="status"><svg class="ic" viewBox="0 0 24 24"><use href="#i-status"/></svg><span>Status</span></button>
+        <button data-view="practice"><svg class="ic" viewBox="0 0 24 24"><use href="#i-practice"/></svg><span>Practice</span></button>
+        <button data-view="playbook"><svg class="ic" viewBox="0 0 24 24"><use href="#i-playbook"/></svg><span>Playbook</span></button>
+        <button data-view="docs"><svg class="ic" viewBox="0 0 24 24"><use href="#i-docs"/></svg><span>Docs</span></button>
+        <button data-view="activity"><svg class="ic" viewBox="0 0 24 24"><use href="#i-activity"/></svg><span>Activity</span></button>
+        <button data-view="settings"><svg class="ic" viewBox="0 0 24 24"><use href="#i-settings"/></svg><span>Settings</span></button>
+      </nav>
+
+      <!-- The recruiters whose record you opened last. Filled by js/recents.js,
+           and hidden until there is one. -->
+      <div class="rail-recents" id="rail-recents" hidden>
+        <p class="rail-label">Recents</p>
+        <div id="rail-recents-list"></div>
+      </div>
+      </div>
+
+      <div class="rail-foot">
+      </div>
+    </aside>
+
+  <div class="pane">
+    <header class="topbar">
+      <!-- Where you are, and where you are *in* it. The second half tracks the
+           heading you have scrolled to, because on a long screen the nav tells
+           you the page and nothing tells you the part. -->
+      <nav class="crumbs" aria-label="You are here">
+        <span id="crumb-view">Today</span>
+        <span id="crumb-sep" class="crumb-sep" hidden>›</span>
+        <span id="crumb-section" class="crumb-section"></span>
+      </nav>
+      <span class="spacer"></span>
+      <span id="crumb-date" class="topbar-count"></span>
+      <button data-help class="icon-btn" title="What is on this screen, and what each button does"
+        aria-label="Help for this screen">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-info"/></svg>
+      </button>
+      <button id="notices-btn" class="icon-btn" aria-haspopup="true" aria-expanded="false"
+        title="Things asking for you" aria-label="Things asking for you">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-bell"/></svg>
+        <span id="notices-dot" class="dot" hidden></span>
+      </button>
+      <div id="notices-panel" class="notices" hidden></div>
+    </header>
+
+  <main>
+    <section id="view-today">
+      <!-- The counts, then your day as a timeline (#today-focus, plan.js), then the work. The counts
+           were a sentence set in 24px; four numbers are found faster as four
+           cards, and each card goes to its part of the screen. -->
+      <div id="today-counts"></div>
+      <div id="today-goal"></div>
+      <!-- Three columns on a wide screen: Your day, what is due, and what is only
+           coming or gone quiet. Your day was above the work and pushed it a
+           screen down (2.3 screens tall, 2026-12-19); side by side, the plan and
+           the tasks it points at are both in view. Under 1100px they stack. -->
+      <div class="today-grid today-three">
+        <div id="today-focus"></div>
+        <div>
+          <h2>Due</h2>
+          <div id="today-work"></div>
+        </div>
+        <aside>
+          <h2>Coming up</h2>
+          <div id="today-soon"></div>
+
+          <h2>Gone quiet</h2>
+          <p class="hint">You wrote; they did not answer. These appear on no other
+            list, because nothing is queued against them. You did your part.
+            Log their reply here the day it arrives and they drop off.</p>
+          <div id="today-quiet"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-strategy" hidden>
+      <p class="hint">Your week against its targets, and the way to work that follows from your
+        answers: your level, your status, the order of a day, and what to read next.</p>
+      <div id="strategy-week"></div>
+      <h2>Your strategy</h2>
+      <div id="strategy-plan"></div>
+      <h2>The order of a day</h2>
+      <div id="strategy-order"></div>
+      <h2>Read next</h2>
+      <div class="filters" id="strategy-read"></div>
+    </section>
+
+    <section id="view-network" hidden>
+      <p class="hint">The people you are building connections with: alumni, informational
+        interviews, referrals, people from events. Write down what you learned and when to write
+        again; a follow-up that is due appears in Your day on Today.</p>
+      <div id="net-head"></div>
+      <div class="filters">
+        <input id="net-name" placeholder="Name" aria-label="Name" size="18">
+        <select id="net-how" aria-label="How you know them"></select>
+        <input id="net-company" placeholder="Where they work" aria-label="Where they work" size="16">
+        <input id="net-url" placeholder="https://www.linkedin.com/in/..." aria-label="Profile link" size="26">
+        <label class="meta">Met <input id="net-met" type="date"></label>
+        <label class="meta">Follow up <input id="net-next" type="date"></label>
+        <button class="primary" data-netadd="1">Add</button>
+      </div>
+      <div id="net-list"></div>
+    </section>
+
+    <section id="view-practice" hidden>
+      <p class="hint">One skill and one interview question a day, the same pair as the practice
+        block in Your day. Write your answer as you would say it, save it, and it counts here and
+        in the Journal. Another question changes the question; the skill stays.</p>
+      <div id="practice-today"></div>
+      <h2>Your answers</h2>
+      <div id="practice-history"></div>
+    </section>
+
+    <section id="view-status" hidden>
+      <p class="hint">Your degree and work status, the dates that follow from them, and a
+        checklist for your stage. General information from the government pages each line
+        names, not legal advice: confirm every date with your DSO.</p>
+      <div id="status-head"></div>
+      <div class="stats" id="status-dates"></div>
+      <h2>Checklist</h2>
+      <ul class="checklist" id="status-items"></ul>
+    </section>
+
+    <section id="view-journal" hidden>
+      <p class="hint">A page a day. What got done is filled in from your finished tasks, the
+        replies and notes you logged, and the jobs you applied to; you write the rest. The
+        streak is the days in a row with something done or written.</p>
+      <div class="docs-layout">
+        <nav class="docs-list" id="journal-days" aria-label="Days"></nav>
+        <article class="doc-body" id="journal-day"></article>
+      </div>
+    </section>
+
+    <section id="view-board" hidden>
+      <p class="hint" id="board-count"></p>
+      <div class="stats" id="board-stages"></div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section id="view-queue" hidden>
+      <div class="filters">
+        <select id="q-tier" title="Show only one tier of this week's work">
+          <option value="">All tiers</option>
+          <option value="1">Tier 1 · specialists</option>
+          <option value="2">Tier 2 · mega-generalists</option>
+          <option value="3">Tier 3 · regional/boutique</option>
+          <option value="4">Tier 4 · consulting</option>
+        </select>
+        <span class="hint" id="q-count"></span>
+      </div>
+
+      <h2>Due now</h2>
+      <p class="hint">One follow-up per outreach, then it stops chasing: that is the rule from the guide, enforced here.</p>
+      <div id="due"></div>
+
+      <h2>Start this week</h2>
+      <p class="hint">Weighted 70% specialist and regional, 20% mega-firms, 10% consulting. Starting a company queues research, apply, outreach.</p>
+      <div id="suggested"></div>
+      <button class="primary" id="start-picks">Start the checked companies</button>
+      <div id="excluded" class="excluded"></div>
+      <div class="filters">
+        <input id="exclude-word" size="20" placeholder="One word: healthcare"
+          aria-label="A word. Categories that hold it are not suggested">
+        <button id="exclude-word-btn" class="ghost"
+          title="Stops suggesting every category that holds this word. No firm is changed.">Stop suggesting categories with this word</button>
+      </div>
+    </section>
+
+    <section id="view-review" hidden>
+      <h2>What moved</h2>
+      <p class="hint">The last seven days. Nothing here on a Friday is the signal, not the absence of one.</p>
+      <div id="moved"></div>
+
+      <h2>What is stuck</h2>
+      <p class="hint">A pipeline does not fail loudly. It fails by a company sitting open with
+        nothing ticked: never overdue, just old.</p>
+      <div id="stuck"></div>
+    </section>
+
+    <section id="view-companies" hidden>
+      <div class="filters">
+        <input id="q" placeholder="Search name, category, city…" size="28">
+        <select id="f-tier">
+          <option value="">All tiers</option>
+          <option value="1">Tier 1 · specialists</option>
+          <option value="2">Tier 2 · mega-generalists</option>
+          <option value="3">Tier 3 · regional/boutique</option>
+          <option value="4">Tier 4 · consulting</option>
+        </select>
+        <select id="f-verified">
+          <option value="">Verified and not</option>
+          <option value="true">Verified only</option>
+          <option value="false">Needs a 10-second check</option>
+        </select>
+        <select id="f-status">
+          <option value="">Any status</option>
+        </select>
+        <select id="f-field" title="Re-suggest tiers for a different field">
+          <option value="">Re-tier for my field…</option>
+        </select>
+      </div>
+      <div class="status-counts" id="status-counts"></div>
+      <div class="scroll"><table id="companies"></table></div>
+    </section>
+
+    <section id="view-paste" hidden>
+      <p class="hint">Paste what is on your screen and it says what it is: one recruiter's
+        profile or signature, several addresses, a list of firms, a job post, a reply from a
+        recruiter you have, or an invitation with a day. It shows what it read before anything
+        is saved. It reads the text and nothing else: it never opens LinkedIn, never walks a
+        search, and the reader has no network access at all.</p>
+      <textarea id="paste-in" rows="10"
+        placeholder="Ctrl+V here, then Ctrl+Enter. It reads any of these:&#10;&#10;- a recruiter's profile or email signature&#10;- several addresses: Dana Lee &lt;dana@firm.com&gt;, Sam Roe &lt;sam@firm.com&gt;&#10;- a list of firms, one on each line, with a job-board link or not&#10;- a job post&#10;- a reply from a recruiter you have on file&#10;- an invitation that names a firm and a day"></textarea>
+      <div class="paste-actions">
+        <button class="primary" id="paste-read">Read it</button>
+        <span class="hint" id="paste-note">Nothing is saved until you file it.</span>
+      </div>
+      <div id="paste-out"></div>
+    </section>
+
+    <section id="view-crm" hidden>
+      <div id="crm-head"></div>
+      <div class="filters">
+        <input id="crm-q" placeholder="Search name, firm, email, title…" size="30">
+        <select id="crm-sort" title="Order the list">
+          <option value="completeness">Most complete first</option>
+          <option value="posts">Most job posts first</option>
+          <option value="rows">Merged from the most rows</option>
+          <option value="name">By name</option>
+          <option value="company">By company</option>
+        </select>
+        <span class="hint" id="crm-count"></span>
+        <a id="crm-export" class="ghost-link" href="/api/crm/export.csv">Export as CSV</a>
+        <button id="crm-bulk" data-crmbulk="workable" class="primary" hidden>File in Recruiters</button>
+      </div>
+      <div class="status-counts" id="crm-tiers"></div>
+      <div class="scroll"><table id="crm-rows"></table></div>
+    </section>
+
+    <section id="view-insights" hidden>
+      <div id="insights-head"></div>
+      <h2>What the list looks like</h2>
+      <p class="hint">Every figure here is read from the same tables the other
+        screens read. Nothing is modelled, projected or scored.</p>
+      <div id="insights-charts" class="chart-grid"></div>
+    </section>
+
+    <section id="view-me" hidden>
+      <!-- The form on the left, how far along you are on the right. Under
+           1100px the progress drops below the form (.today-grid). -->
+      <div class="today-grid">
+      <div>
+      <h2>Fix these once, before the first outreach</h2>
+      <p class="hint">Recruiters ask for availability and rate in the first two minutes. Different
+        answers at different firms is what costs you credibility, so they live here and get pasted
+        from here.</p>
+      <form id="profile-form" class="form">
+        <label>Role you're targeting <input name="role" placeholder="Senior ML Engineer"></label>
+        <label>Years <input name="years" placeholder="6"></label>
+        <label>One differentiator <input name="differentiator" placeholder="shipped RAG search over 700k docs"></label>
+        <label>Location / remote <input name="location_pref" placeholder="Chicago or remote (US)"></label>
+        <label>Availability <input name="availability" placeholder="two weeks from offer"></label>
+        <label>Contract rate <input name="rate" placeholder="$75-85/hr W2"></label>
+        <label>Salary expectation <input name="salary" placeholder="$150-170k"></label>
+        <label>Tailored resume <input name="resume_path" placeholder="C:\path\to\resume-it.pdf"></label>
+        <label class="wide">About-me blurb (2-3 sentences, pasted into every intake form)
+          <textarea name="blurb" rows="4"></textarea></label>
+        <label class="check"><input type="checkbox" name="references_ready"> References ready to send</label>
+        <div class="wide">
+          <button class="primary" type="submit">Save</button>
+          <button type="button" id="copy-blurb" class="ghost">Copy blurb</button>
+        </div>
+      </form>
+      </div>
+      <aside>
+        <h2>Ready to send</h2>
+        <div id="gaps"></div>
+        <p class="hint" id="llm-status"></p>
+      </aside>
+      </div>
+
+      <!-- Two columns: the page was 1.6 window-heights, these two stacked (2026-12-19). -->
+      <div class="two-col">
+        <div>
+        <h2>Does your resume say what they ask for</h2>
+        <p class="hint">A firm's screening software looks for the words in the job post before a
+          person reads anything. Paste your resume, then paste what the recruiter sent. This checks
+          the words only, the way that software does. It does not judge meaning, and nothing leaves
+          this machine.</p>
+        <div class="form ats-form">
+          <!-- form="profile-form": saved with the rest by Save, and by the check itself. -->
+          <label>Your resume, as plain text
+            <textarea name="resume_text" form="profile-form" rows="10"
+              placeholder="Paste the text, or press Read my resume file"></textarea></label>
+          <label>The job post, or the recruiter's message
+            <textarea id="ats-job" rows="10"
+              placeholder="Paste the whole post: the skills list matters most"></textarea></label>
+          <div class="wide ats-actions">
+            <button class="primary" id="ats-check">Check my resume</button>
+            <button class="ghost" id="ats-readfile"
+              title="Reads the file named in Tailored resume: .docx, .pdf, .txt or .md">Read my resume file</button>
+            <select id="ats-saved" aria-label="A job post you checked before" hidden></select>
+            <span id="ats-firm" class="meta" hidden></span>
+          </div>
+        </div>
+        <div id="ats-out"></div>
+        </div>
+        <div>
+        <h2>Compare W2 and C2C rates</h2>
+        <p class="hint">A recruiter asks "$70 on C2C or $60 on W2?" The two are not the same
+          money. This puts each rate on one line as the W2 salary it is roughly worth. It counts
+          two things only: an hourly contract does not pay for time off, and on C2C or 1099 you
+          pay the tax an employer pays on W2. It does not count health insurance, a retirement
+          match or income tax. General information, not tax advice.</p>
+        <div id="pay-rows">
+          <div class="log-form pay-row">
+            <input data-pay size="10" placeholder="70" aria-label="Pay in dollars">
+            <select data-paybasis aria-label="Per hour or per year">
+              <option value="hourly">per hour</option><option value="salary">per year</option></select>
+            <select data-payterms aria-label="Terms">
+              <option>C2C</option><option>W2</option><option>1099</option></select>
+          </div>
+          <div class="log-form pay-row">
+            <input data-pay size="10" placeholder="60" aria-label="Pay in dollars">
+            <select data-paybasis aria-label="Per hour or per year">
+              <option value="hourly">per hour</option><option value="salary">per year</option></select>
+            <select data-payterms aria-label="Terms">
+              <option>W2</option><option>C2C</option><option>1099</option></select>
+          </div>
+          <div class="log-form pay-row">
+            <input data-pay size="10" placeholder="120000" aria-label="Pay in dollars">
+            <select data-paybasis aria-label="Per hour or per year">
+              <option value="salary">per year</option><option value="hourly">per hour</option></select>
+            <select data-payterms aria-label="Terms">
+              <option>W2</option><option>C2C</option><option>1099</option></select>
+          </div>
+        </div>
+        <div class="paste-actions"><button class="primary" id="pay-compare">Compare</button>
+          <span class="hint" id="pay-said">Fill two rows or three. An empty row is left out.</span></div>
+        <div id="pay-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-docs" hidden>
+      <p class="hint">Every doc in this repo, read here on this machine. The handbook is all of
+        them in one file, kept beside your database and never in git.</p>
+      <div class="docs-layout">
+        <nav class="docs-list" id="docs-list" aria-label="Docs"></nav>
+        <article class="doc-body" id="doc-body" tabindex="-1"></article>
+      </div>
+    </section>
+
+    <section id="view-settings" hidden>
+      <p class="hint">Every setting in one place. Each one is saved the moment you change
+        it, and every screen uses it at once. Nothing here leaves this computer.</p>
+      <div id="set-welcome"></div>
+      <div id="set-fields"></div>
+      <h2>Your LinkedIn data</h2>
+      <div class="li-import">
+        <p class="meta">On LinkedIn: Me, Settings and Privacy, Data privacy, Get a copy of your
+          data. When the email comes, upload the .zip here. You see what it holds before
+          anything is added.</p>
+        <label class="ghost li-file"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-export"/></svg>
+          Choose the LinkedIn .zip <input type="file" id="li-file" accept=".zip,application/zip"></label>
+        <div id="li-out"></div>
+      </div>
+      <h2>Tools</h2>
+      <div class="set-list">
+      <a href="/bookmarklet" target="_blank"><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg><span>Bookmark buttons</span><small>Save a recruiter from LinkedIn in one press</small></a>
+      <a href="/api/export.csv"><svg class="ic" viewBox="0 0 24 24"><use href="#i-export"/></svg><span>Export tracker</span><small>Download your firms as a spreadsheet file</small></a>
+      <a href="/api/tasks.ics"><svg class="ic" viewBox="0 0 24 24"><use href="#i-today"/></svg><span>Calendar file</span><small>Calls and interviews, to open in a calendar</small></a>
+      <button data-keys><svg class="ic" viewBox="0 0 24 24"><use href="#i-keys"/></svg><span>Keyboard shortcuts</span><small>The keys that move you around</small></button>
+      <button data-backup><svg class="ic" viewBox="0 0 24 24"><use href="#i-archive"/></svg><span>Back up now</span><small>A copy of all your data, on this computer</small></button>
+      <button data-manual><svg class="ic" viewBox="0 0 24 24"><use href="#i-info"/></svg><span>Manual</span><small>Every screen and button, explained</small></button>
+      <button id="verified-only" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg><span>Unverified firms: shown</span><small>Hide firms nobody has checked are real</small></button>
+      </div>
+    </section>
+
+    <section id="view-activity" hidden>
+      <p class="hint">Every change made through this app, newest first: what was saved, added,
+        marked done, refused or failed. It records what happened, never what you typed. The
+        same entries are in <code>logs/activity.log</code> beside the database, one per line.</p>
+      <div class="status-counts" id="act-levels"></div>
+      <div class="filters">
+        <input id="act-q" placeholder="Search: task, resume, roles…" size="28"
+          aria-label="Search the activity log">
+        <select id="act-area" title="One part of the app"></select>
+        <span class="hint" id="act-count"></span>
+      </div>
+      <div class="scroll"><table id="act-rows"></table></div>
+    </section>
+
+    <section id="view-roles" hidden>
+      <p class="hint">Open roles, read from the job boards of the firms in Companies. Only the
+        list each board publishes for this purpose is read. Nothing here reads LinkedIn or
+        Indeed. The first box is the words a title must hold; the second is the words that
+        drop it.</p>
+      <div id="roles-head"></div>
+      <div class="filters">
+        <input id="roles-terms" size="52" aria-label="Words to look for in a role's title"
+          title="A role is kept when its title holds one of these, as a whole word"
+          value="machine learning, ml, ai, genai, llm, data scientist, applied scientist">
+        <button id="roles-refresh" class="primary">Refresh</button>
+      </div>
+      <div class="filters">
+        <input id="roles-skip" size="52" aria-label="Words that drop a role when its title holds one"
+          title="A role is dropped when its title holds one of these, even if it matched above"
+          value="intern, sales, recruiter, account executive">
+        <label class="check"><input type="checkbox" id="roles-auto"> Read the boards once a day when I open this screen</label>
+      </div>
+      <p class="hint" id="roles-progress"></p>
+      <div class="filters">
+        <input id="roles-q" placeholder="Search what was kept: rag, remote, Stripe…" size="34"
+          aria-label="Search the kept roles">
+        <select id="roles-sort" title="Order the list">
+          <option value="newest">Newest first</option>
+          <option value="fit">Best fit for my resume</option>
+          <option value="firm">By firm</option>
+          <option value="title">By title</option>
+        </select>
+        <span class="hint" id="roles-count"></span>
+      </div>
+      <div id="roles-out"></div>
+    </section>
+
+    <section id="view-jobs" hidden>
+      <p class="hint">One record for each job you are going for: its stage, the resume that
+        went, your notes, and each interview round with what they asked. A firm can have
+        several. A job is never deleted; closing it is a stage, so you know you already
+        looked at it.</p>
+      <div class="form job-new" id="job-new">
+        <label>Firm <input id="job-firm" list="job-firms" placeholder="A firm in Companies, or a new name"></label>
+        <label>Job title <input id="job-title" placeholder="Senior ML Engineer"></label>
+        <label class="wide">Link to the post <input id="job-url" placeholder="https://"></label>
+        <label class="wide">The job description
+          <textarea id="job-text" rows="4" placeholder="Paste it: the resume check and your interview notes read it"></textarea></label>
+        <div class="wide"><button class="primary" id="job-add">Track this job</button>
+          <span class="hint" id="job-said"></span></div>
+        <datalist id="job-firms"></datalist>
+      </div>
+      <div id="jobs-out"></div>
+    </section>
+
+    <section id="view-playbook" hidden>
+      <p class="hint">Where to find a recruiter and how to write to them, what recruiters and
+        hiring managers ask, what to say, what to ask them, and how to talk about money. Each item names the pages it was taken from. It is
+        general guidance: check anything about tax or law with someone qualified.</p>
+      <div class="filters">
+        <input id="pb-q" placeholder="Search: rate, visa, weakness…" size="30"
+          aria-label="Search the playbook">
+        <span class="hint" id="pb-count"></span>
+      </div>
+      <div class="status-counts" id="pb-sections"></div>
+      <div id="pb-out"></div>
+    </section>
+
+    <section id="view-contacts" hidden>
+      <p class="hint">Everyone the bookmarklet filed, you added by hand, pasted
+        in, or moved across from the import. A recruiter with no company matched
+        no firm in Companies.</p>
+      <div class="filters">
+        <input id="c-q" placeholder="Search name, firm, email, title…" size="26">
+        <select id="c-sort" title="Order the list">
+          <option value="recent">Newest first</option>
+          <option value="name">By name</option>
+          <option value="company">By company</option>
+          <option value="reachable">Most reachable first</option>
+          <option value="stale">Longest without contact</option>
+        </select>
+        <select id="c-filter" title="Narrow the list">
+          <option value="">Everyone</option>
+          <option value="email">Has an email</option>
+          <option value="phone">Has a phone</option>
+          <option value="reachable">Has either</option>
+          <option value="unreachable">No way to reach them</option>
+          <option value="matched">At a firm in Companies</option>
+          <option value="unmatched">Firm not on my list</option>
+          <option value="linkedin">Has a LinkedIn profile</option>
+          <option value="replied">Replied to me</option>
+          <option value="network">Not a recruiter: my network</option>
+          <option value="booking">Published a booking link</option>
+          <option value="dropped">Dropped — the ones you set aside</option>
+        </select>
+        <details id="c-columns" class="columns">
+          <summary><svg class="ic" viewBox="0 0 24 24"><use href="#i-columns"/></svg>
+            Columns</summary>
+          <div id="c-columns-list"></div>
+        </details>
+        <details id="c-views" class="columns">
+          <summary><svg class="ic" viewBox="0 0 24 24"><use href="#i-queue"/></svg>
+            Views</summary>
+          <div id="c-views-list"></div>
+        </details>
+        <span class="hint" id="c-count"></span>
+        <a id="c-export" class="hint" download>Export as CSV</a>
+      </div>
+      <!-- Shown while rows are ticked. Filled and driven by js/views/bulk.js. -->
+      <div id="c-bulk" class="bulk-bar" hidden>
+        <b id="c-bulk-n"></b>
+        <select id="c-bulk-reason" aria-label="Why they are being dropped"></select>
+        <button id="c-bulk-go">Drop them</button>
+        <button id="c-bulk-export" class="ghost">Export these as CSV</button>
+        <button id="c-bulk-clear" class="ghost">Clear</button>
+      </div>
+      <div class="scroll"><table id="contacts"></table></div>
+
+      <details class="fold-add">
+        <summary>Add a recruiter by hand</summary>
+      <h2>Add one by hand</h2>
+      <p class="hint">For the ones you met by phone, by email, or in a room. This
+        queues no outreach task, because you have already spoken to them. Leave the
+        profile link blank if you do not have one; several people may have none.</p>
+      <form id="contact-form" class="form" onsubmit="return false">
+        <label>Name <input name="name" placeholder="Dana Lee"></label>
+        <label>Title <input name="title" placeholder="Technical Recruiter"></label>
+        <label>Company <input name="company" placeholder="Matched against Companies"></label>
+        <label>Where <input name="location" placeholder="Chicago, IL"></label>
+        <label>Email <input name="email" type="email" placeholder="dana@firm.com"></label>
+        <label>Phone <input name="phone" placeholder="(312) 555-0144"></label>
+        <label class="wide">Their booking link, if they published one
+          <input name="scheduling_link" placeholder="https://cal.example/dana"></label>
+        <label class="wide">LinkedIn profile (optional, must be a /in/ link)
+          <input name="profile_url" placeholder="https://www.linkedin.com/in/…"></label>
+        <label class="wide">Notes <input name="notes" placeholder="Met at the Thursday meetup"></label>
+        <div class="wide"><button class="primary" id="add-contact" type="button">File this recruiter</button></div>
+      </form>
+      </details>
+
+      <!-- One recruiter's record. Inside this section, so its panels are found
+           by the same section-scoped lookups as the table's. Filled by
+           js/views/record.js. -->
+      <dialog id="c-record" class="record" aria-label="Recruiter record"><div id="c-record-body"></div></dialog>
+    </section>
+  </main>
+  </div>
+  </div>
+
+  <!-- One firm's record. At body level, not inside a screen's section: it
+       opens from Companies, the Board and Today, and a dialog inside a hidden
+       section does not show. Filled by js/views/firm.js. -->
+  <dialog id="firm-record" class="record" aria-label="Company record"><div id="firm-record-body"></div></dialog>
+
+  <!-- The shortcuts, said once. Static: the keys are in js/keys.js and a test
+       checks the ten screens here against that table. -->
+  <!-- Help for a screen, a block, or the whole manual. js/help.js writes
+       #help-body, never the dialog itself. -->
+  <dialog id="help" aria-labelledby="help-title">
+    <header><h3 id="help-title">Help</h3>
+      <button class="icon-btn" data-helpclose title="Close" aria-label="Close">×</button></header>
+    <div id="help-body"></div>
+  </dialog>
+
+  <!-- Static content: nothing writes this dialog's innerHTML. -->
+
+  <dialog id="keys-help" aria-label="Keyboard shortcuts">
+    <header><h3>Keyboard shortcuts</h3>
+      <button class="icon-btn" data-keysclose title="Close" aria-label="Close">×</button></header>
+    <table>
+      <tbody>
+        <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Find a screen, a firm or a recruiter</td></tr>
+        <tr><td><kbd>/</kbd></td><td>Go to this screen's search box</td></tr>
+        <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>Next row, previous row</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Open the record of the row you are on</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close what is open</td></tr>
+        <tr><td><kbd>?</kbd></td><td>This list</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>t</kbd></td><td>Today</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>n</kbd></td><td>Journal</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>b</kbd></td><td>Board</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>w</kbd></td><td>This week</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>r</kbd></td><td>Review</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>c</kbd></td><td>Companies</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>p</kbd></td><td>Recruiters</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>k</kbd></td><td>Network</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>v</kbd></td><td>Paste</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>x</kbd></td><td>CRM import</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>o</kbd></td><td>Roles</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>j</kbd></td><td>Applications</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>i</kbd></td><td>Insights</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>y</kbd></td><td>Strategy</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>m</kbd></td><td>My materials</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>h</kbd></td><td>Playbook</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>s</kbd></td><td>Status</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>e</kbd></td><td>Practice</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>d</kbd></td><td>Docs</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>a</kbd></td><td>Activity</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>u</kbd></td><td>Settings</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Keys are ignored while you type in a field or a record is open.</p>
+  </dialog>
+
+  <!-- Ctrl+K. A native dialog, so focus is trapped and Esc closes it without a
+       line of script. Filled by js/palette.js. -->
+  <dialog id="palette" aria-label="Find a screen, a firm or a recruiter">
+    <input id="palette-in" type="search" autocomplete="off"
+      placeholder="Go to a screen, or find a firm or a recruiter">
+    <ul id="palette-out"></ul>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <!-- type=module so the views can be separate files with no build step. It also
+       defers, which is why every module may touch the DOM at import time. -->
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

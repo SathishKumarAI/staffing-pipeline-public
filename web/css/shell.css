@@ -1,0 +1,218 @@
+/* shell.css
+
+   Owns: The frame around a screen: the rail and its collapse, the top bar and crumb, main, the screen-change motion, h2 and .hint.
+   Does not own: The notice panel (insights.css) and Ctrl+K (overlays.css), which live in the bar but are their own things.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* shell ------------------------------------------------------------------- */
+.shell { display: grid; grid-template-columns: var(--rail-w) 1fr; min-height: 100vh; }
+/* The width is animated, not toggled: a sidebar that disappears between frames
+   reads as a bug. The transition is on the grid track, so the content reflows
+   with it instead of after it. */
+.shell { transition: grid-template-columns .34s var(--ease); }
+/* 58px is icon (20) + button padding (20) + rail padding (18), so the icon
+   lands on exactly the x it had when the rail was open. Change one of those
+   and the icons move again. */
+body.rail-collapsed { --rail-w: 58px; }
+/* opacity alone was not enough: an invisible label still occupies its width,
+   so the button stayed 200px wide inside a 58px rail and the icon was clipped
+   at the left edge. The width has to collapse too, which also makes the
+   transition read as the label sliding away rather than blinking out. */
+body.rail-collapsed .rail nav button span,
+body.rail-collapsed .rail-foot a span,
+body.rail-collapsed .brand-text {
+  opacity: 0; pointer-events: none; max-width: 0; margin: 0;
+  overflow: hidden; }
+/* The icons do NOT move when the rail collapses. Centring them in the narrow
+   rail shifted every one of them a few pixels and broke the muscle memory that
+   is the entire reason for a fixed sidebar — you stop aiming and start
+   hunting. Padding is identical in both states, so an icon sits at exactly the
+   same x whether the label is beside it or not; only the label goes. */
+body.rail-collapsed .rail nav button,
+body.rail-collapsed .rail-foot a,
+body.rail-collapsed #rail-toggle { justify-content: flex-start; }
+/* The width collapses instantly; only the opacity is animated. Animating
+   max-width on nine labels would be nine layout passes a frame, and it buys
+   nothing here: the motion you actually watch is the grid track beside them,
+   which animates on its own. */
+/* The label fades out faster than the rail closes and fades in slower than it
+   opens, so text never appears in a gap too narrow to hold it. */
+.rail nav button span, .rail-foot a span, .brand-text {
+  max-width: 220px; overflow: hidden;
+  transition: opacity .14s var(--ease) .12s; }
+body.rail-collapsed .rail nav button span,
+body.rail-collapsed .rail-foot a span,
+body.rail-collapsed .brand-text { transition-delay: 0s; }
+/* nowrap on the labels only. The note is a paragraph, and nowrap made it one
+   long line that ran straight out of the rail and across the content. */
+.rail nav button span, .rail-foot a span, .brand-text { white-space: nowrap; }
+.rail { overflow: hidden; }
+
+.pane { display: flex; flex-direction: column; min-width: 0; }
+
+/* Where you are, and where you are inside it. Sticky, because the answer stops
+   being useful the moment you scroll past the heading that gave it. */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
+  gap: var(--sp-3); height: var(--topbar-h); padding: 0 var(--sp-5);
+  background: var(--bar-bg); border-bottom: var(--hairline); }
+/* Pushes the count and the bell to the right edge. The element was in the
+   markup with no rule behind it, so both sat hard against the crumb. */
+.spacer { flex: 1; }
+.crumbs { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 14px; }
+#crumb-view { font: 600 17px/1.2 var(--font-serif); letter-spacing: -.005em; }
+.crumb-sep { color: var(--overlay); }
+/* The section fades as it changes rather than snapping — it is the one thing
+   on screen that moves while you are reading something else. */
+.crumb-section { color: var(--subtext); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 42ch;
+  transition: opacity .18s var(--ease); }
+.crumb-section.swap { opacity: 0; }
+.topbar-count { color: var(--overlay); font-size: 12.5px; white-space: nowrap; }
+
+.rail {
+  position: sticky; top: 0; align-self: start; height: 100vh;
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-3);
+  background: var(--crust); border-right: var(--hairline);
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+/* Three stage bars, getting shorter: the board, as a mark. Flat accent, drawn
+   with hard-stop gradients so it needs no image and no extra element. */
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; flex: none;
+  background:
+    linear-gradient(var(--on-accent), var(--on-accent)) 6px 6px / 3px 14px no-repeat,
+    linear-gradient(var(--on-accent), var(--on-accent)) 11.5px 6px / 3px 10px no-repeat,
+    linear-gradient(var(--on-accent), var(--on-accent)) 17px 6px / 3px 6px no-repeat,
+    var(--accent); }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-text b { font-size: 14px; letter-spacing: -.01em; }
+.brand-text small { color: var(--overlay); font-size: 11.5px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+
+.rail nav { display: flex; flex-direction: column; gap: 2px; }
+.rail nav button, .rail-foot a, #rail-toggle, .rail-foot [data-keys] {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 10px; border: 0; border-radius: var(--r-control);
+  background: transparent; color: var(--subtext); font-size: 14px;
+  text-align: left; text-decoration: none;
+}
+.rail nav button:hover, .rail-foot a:hover, #rail-toggle:hover,
+.rail-foot [data-keys]:hover {
+  background: var(--grid-line); color: var(--text); }
+/* The toggle sits at the foot, under everything it hides, and turns with the
+   state so the arrow always points the way the rail is about to move. */
+#rail-toggle { margin-top: var(--sp-2); color: var(--overlay); }
+#rail-toggle .ic { transition: transform .26s var(--ease); }
+body.rail-collapsed #rail-toggle .ic { transform: scaleX(-1); }
+/* The current screen is a raised chip on the rail, with the one accent in the
+   icon. No stripe down the edge. */
+.rail nav button.active { background: var(--mantle); color: var(--text);
+  font-weight: 600; box-shadow: inset 0 0 0 1px var(--grid-line); }
+.rail nav button.active .ic { color: var(--accent); }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
+
+/* min-width:0 is load-bearing: a grid item defaults to min-content, so one
+   nowrap line inside a card was pushing the whole column wider than the phone
+   and the page scrolled sideways.
+
+   The width cap is 1600, not 1240. With a 232px rail beside it, 1240 left 238px
+   of the screen doing nothing on a normal monitor while the Companies table —
+   ten columns — hid its Open roles and History buttons behind a sideways
+   scroll. Measured: 1,202 clipped controls on that screen alone. Long prose is
+   capped where prose lives (`.hint`, 78ch); a table is not prose and wants the
+   room. */
+main { padding: var(--sp-5) var(--sp-6); max-width: 1600px; min-width: 0;
+  width: 100%; }
+
+/* The one authored moment: a screen arrives from slightly below and settles.
+   Not on every element, not on a loop — the transition between screens is the
+   thing that should feel like a platform. */
+main > section { animation: rise .22s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important;
+    transition-duration: .01ms !important; }
+  button:active { transform: none; }
+}
+/* Motion off in Settings: the same as the machine asking for less motion. */
+:root[data-motion="off"] *, :root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after { animation-duration: .01ms !important;
+  transition-duration: .01ms !important; }
+:root[data-motion="off"] button:active { transform: none; }
+
+/* A heading is a sentence-case line in the serif, not a tracked-out label. It
+   names a part of the screen you can scroll to, so it reads like a title. */
+h2 { font: 600 20px/1.25 var(--font-serif); letter-spacing: -.005em;
+  color: var(--text); margin: var(--sp-6) 0 var(--sp-2); }
+h2:first-child { margin-top: 0; }
+.hint { color: var(--overlay); font-size: 13px; margin: 0 0 var(--sp-4); max-width: 78ch; }
+
+/* --- the rail, laid out after claude.ai's sidebar -------------------------
+   Name and collapse button on one row; search; the screens in three named
+   groups; what you opened last; and at the foot, whose this is. The rules
+   above still set the item style. These add the parts that are new and say
+   what disappears when the rail is narrow. */
+.brand #rail-toggle { flex: none; width: 30px; height: 30px; margin: 0 0 0 auto;
+  padding: 0; justify-content: center; background: transparent; border: 0;
+  color: var(--overlay); }
+.brand #rail-toggle:hover { background: var(--grid-line); color: var(--text); }
+/* Collapsed, the mark gives its place to the button that brings the rail back,
+   at the same x as the icons under it. */
+body.rail-collapsed .brand-mark { display: none; }
+body.rail-collapsed .brand { padding: 0 1px; }
+
+.rail-search { display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 7px 9px; background: var(--mantle); color: var(--overlay);
+  border: 1px solid var(--surface1); border-radius: var(--r-control); font-size: 14px; }
+.rail-search:hover { color: var(--text); background: var(--mantle); }
+.rail-search kbd { margin-left: auto; }
+
+.rail-label { margin: var(--sp-4) 10px 4px; font-size: 12px; color: var(--overlay);
+  white-space: nowrap; }
+.rail nav .rail-label:first-child { margin-top: 0; }
+
+/* How much is behind a screen. Plain figures, right-aligned; only overdue
+   takes a colour. */
+.nav-n { margin-left: auto; font-style: normal; font-size: 12px;
+  font-weight: 400; color: var(--overlay); }
+.nav-n.hot { color: var(--red); font-weight: 600; }
+
+/* The screens and Recent scroll together between the search and the foot.
+   Recent used to be squeezed instead, and on a 900px window five recent people
+   showed as one row and a sliver of the second. The negative margin lets the
+   scrollbar sit on the rail's edge, not over the counts. */
+.rail-scroll { flex: 1 1 auto; min-height: 0; overflow: hidden auto;
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  margin: 0 calc(-1 * var(--sp-3)); padding: 0 var(--sp-3); }
+.rail-recents { flex: none; }
+/* Below 720px the rail is one row across the top; the wrapper steps aside so
+   the screens are items of that row again. */
+@media (max-width: 720px) { .rail-scroll { display: contents; } }
+.rail-recents button { display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 5px 8px; border: 0; border-radius: var(--r-control);
+  background: transparent; color: var(--subtext); font-size: 13.5px; text-align: left; }
+.rail-recents button:hover { background: var(--grid-line); color: var(--text); }
+.rail-recents button span:last-child { overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+
+body.rail-collapsed .rail-foot [data-keys] span,
+body.rail-collapsed .rail-label, body.rail-collapsed .nav-n,
+body.rail-collapsed .rail-search span, body.rail-collapsed .rail-search kbd,
+body.rail-collapsed .rail-recents { display: none; }
+/* Same number as the icon rail in late.css; that file says why. */
+@media (max-width: 1439px) {
+  .rail-label, .nav-n, .rail-search span, .rail-search kbd, .rail-recents,
+  .brand #rail-toggle, .rail-foot [data-keys] span { display: none; }
+  .rail-foot [data-keys] { justify-content: center; padding: 10px; }
+  .rail-search { width: auto; padding: 9px; }
+}
+
+/* The day's date in the bar, and the line under a task's date. */
+#crumb-date { color: var(--subtext); }
+.when { white-space: nowrap; }
+.card .due { text-align: right; }
+.card .due small { display: block; font-size: 12px; color: var(--overlay); }

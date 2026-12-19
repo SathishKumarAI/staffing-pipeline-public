@@ -1,0 +1,257 @@
+{
+ "note": "General information, not legal advice. Rules and dates change; confirm each one with your school's DSO or an immigration lawyer before you act. Checked against the source pages on 2026-12-18; the degree items the same day.",
+ "sources": {
+  "uscis-pm": {
+   "title": "USCIS Policy Manual, Volume 2, Part F, Chapter 5: Practical Training",
+   "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5"
+  },
+  "sits-opt": {
+   "title": "Study in the States: F-1 Optional Practical Training (OPT)",
+   "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt"
+  },
+  "sits-apply": {
+   "title": "Study in the States: Applying for Practical Training",
+   "url": "https://studyinthestates.dhs.gov/students/work/applying-for-practical-training"
+  },
+  "sevp-1004": {
+   "title": "SEVP Policy Guidance 1004-03: Update to Optional Practical Training",
+   "url": "https://www.ice.gov/doclib/sevis/pdf/opt_policy_guidance_042010.pdf"
+  },
+  "uscis-stem": {
+   "title": "USCIS: Optional Practical Training Extension for STEM Students (STEM OPT)",
+   "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt"
+  },
+  "sits-stem": {
+   "title": "Study in the States: F-1 STEM OPT Extension",
+   "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-stem-optional-practical-training-opt"
+  },
+  "uscis-h1b-reg": {
+   "title": "USCIS: FY 2027 H-1B Cap Initial Registration Period Opens on March 4",
+   "url": "https://www.uscis.gov/newsroom/alerts/fy-2027-h-1b-cap-initial-registration-period-opens-on-march-4"
+  },
+  "sits-capgap": {
+   "title": "Study in the States: Recent H-1B Rule Extends F-1 Cap-Gap Extension",
+   "url": "https://studyinthestates.dhs.gov/2025/04/recent-h-1b-rule-extends-f-1-cap-gap-extension"
+  },
+  "app": {
+   "title": "This app",
+   "url": ""
+  },
+  "uscis-opt": {
+   "title": "USCIS: Optional Practical Training (OPT) for F-1 Students",
+   "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+  }
+ },
+ "items": [
+  {
+   "id": "f1-recommend",
+   "stages": [
+    "f1",
+    "cpt"
+   ],
+   "source": "sits-opt",
+   "text": "Ask your DSO to recommend post-completion OPT in SEVIS, then file Form I-765 within 30 days of that recommendation."
+  },
+  {
+   "id": "f1-window",
+   "stages": [
+    "f1",
+    "cpt"
+   ],
+   "source": "uscis-pm",
+   "text": "File for OPT no earlier than 90 days before your program end date and no later than 60 days after it. The Status page works out these two days from the date you give."
+  },
+  {
+   "id": "cpt-dso",
+   "stages": [
+    "f1",
+    "cpt"
+   ],
+   "source": "sits-apply",
+   "text": "Work during your program is curricular practical training (CPT), and your DSO authorizes it. Get it on your I-20 before the first day of work."
+  },
+  {
+   "id": "opt-90",
+   "stages": [
+    "opt"
+   ],
+   "source": "sits-opt",
+   "text": "Post-completion OPT allows at most 90 days of unemployment in total. Keep your count of days used up to date here."
+  },
+  {
+   "id": "opt-count",
+   "stages": [
+    "opt",
+    "stem_opt"
+   ],
+   "source": "sevp-1004",
+   "text": "Every day without qualifying work counts toward the limit, weekends included. Work counts at 20 hours a week or more."
+  },
+  {
+   "id": "opt-report",
+   "stages": [
+    "opt",
+    "stem_opt"
+   ],
+   "source": "sits-opt",
+   "text": "Report a new employer, a new address or a new name to your DSO or in the SEVP Portal within 10 days."
+  },
+  {
+   "id": "opt-stem",
+   "stages": [
+    "opt"
+   ],
+   "source": "uscis-stem",
+   "text": "If your degree is on the STEM list, you can file for the 24-month STEM OPT extension up to 90 days before your OPT EAD expires, and within 60 days of your DSO's recommendation."
+  },
+  {
+   "id": "stem-150",
+   "stages": [
+    "stem_opt"
+   ],
+   "source": "uscis-stem",
+   "text": "With the STEM extension the limit is 150 days of unemployment in total, the 90 from OPT included."
+  },
+  {
+   "id": "stem-pending",
+   "stages": [
+    "opt",
+    "stem_opt"
+   ],
+   "source": "uscis-stem",
+   "text": "If your OPT ends while a timely filed STEM extension is pending, your permission to work is extended for up to 180 days."
+  },
+  {
+   "id": "stem-validate",
+   "stages": [
+    "stem_opt"
+   ],
+   "source": "sits-stem",
+   "text": "Send your DSO a validation report within 10 business days of each six-month reporting date."
+  },
+  {
+   "id": "stem-eval",
+   "stages": [
+    "stem_opt"
+   ],
+   "source": "uscis-pm",
+   "text": "Send your DSO the 12-month and final self-evaluations within 10 days of the end of each period."
+  },
+  {
+   "id": "degree-opt",
+   "stages": [
+    "f1",
+    "cpt",
+    "opt",
+    "stem_opt"
+   ],
+   "degrees": [
+    "masters",
+    "phd",
+    "postgrad"
+   ],
+   "source": "sits-opt",
+   "text": "Each higher level of study gives another 12 months of regular OPT. Starting the higher program ends the OPT you are on, so plan the start date with your DSO."
+  },
+  {
+   "id": "degree-opt-ends",
+   "stages": [
+    "opt",
+    "stem_opt"
+   ],
+   "degrees": [
+    "masters",
+    "phd",
+    "postgrad"
+   ],
+   "source": "uscis-opt",
+   "text": "If you begin study at a higher degree level while on OPT, your OPT work permission ends automatically."
+  },
+  {
+   "id": "degree-stem-again",
+   "stages": [
+    "opt",
+    "stem_opt"
+   ],
+   "degrees": [
+    "masters",
+    "phd"
+   ],
+   "source": "uscis-stem",
+   "text": "A later STEM degree at a higher level can make you eligible for one more 24-month STEM OPT extension."
+  },
+  {
+   "id": "degree-prior-stem",
+   "stages": [
+    "opt"
+   ],
+   "degrees": [
+    "masters",
+    "phd",
+    "postgrad"
+   ],
+   "source": "uscis-stem",
+   "text": "If your current degree is not STEM, a STEM OPT extension can rest on an earlier STEM degree from a US school: both schools accredited and SEVP-certified, no STEM extension already used on that degree, and the job related to it."
+  },
+  {
+   "id": "h1b-march",
+   "stages": [
+    "f1",
+    "cpt",
+    "opt",
+    "stem_opt"
+   ],
+   "source": "uscis-h1b-reg",
+   "text": "The H-1B cap registration runs in March, and the employer registers you. For fiscal year 2027 it ran from March 4 to March 19, 2026. Ask each employer early whether they sponsor."
+  },
+  {
+   "id": "h1b-capgap",
+   "stages": [
+    "opt",
+    "stem_opt"
+   ],
+   "source": "sits-capgap",
+   "text": "If an employer files a cap-subject H-1B petition for you on time, the cap-gap extension can keep your F-1 status and OPT until April 1 of the fiscal year. Unemployment days still count during it."
+  },
+  {
+   "id": "app-answers",
+   "stages": [
+    "all"
+   ],
+   "source": "app",
+   "text": "Answer the questions in Settings, Your answers: your level, degree and work status decide what the app shows you."
+  },
+  {
+   "id": "app-materials",
+   "stages": [
+    "all"
+   ],
+   "source": "app",
+   "text": "Fill My materials and save your resume text, so drafts and the resume check work."
+  },
+  {
+   "id": "app-goal",
+   "stages": [
+    "all"
+   ],
+   "source": "app",
+   "text": "Set a weekly goal for applications, and follow Your day on Today."
+  },
+  {
+   "id": "app-journal",
+   "stages": [
+    "all"
+   ],
+   "source": "app",
+   "text": "Write one line in the Journal each day: what you did and what you learned."
+  },
+  {
+   "id": "app-reach",
+   "stages": [
+    "all"
+   ],
+   "source": "app",
+   "text": "Read the Playbook section on finding a recruiter, then write to five recruiters this week."
+  }
+ ]
+}

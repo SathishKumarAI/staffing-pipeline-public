@@ -1,0 +1,204 @@
+/* tokens.css
+
+   Owns: Every colour, radius, spacing step, font stack and shadow, for both themes.
+   Does not own: No selector other than :root. scripts/check_palette.py reads this file by path.
+
+   Loaded by ../app.css, which sets the order. */
+
+/* Warm paper, ink, and one evergreen. The app's own palette since 2026-12-11;
+   it replaced Catppuccin Mocha/Latte here on the owner's request.
+
+   Where each part comes from, so nobody "tidies" it back to a default:
+     ground   warm neutral paper and warm charcoal, as on claude.ai - a long
+              reading surface, not a dashboard
+     accent   one evergreen, for the thing you press and the place you are
+              (Greenhouse's stage colour). It is NOT a link colour
+     links    a plain blue, because a recruiter's name is a link to a person
+              and LinkedIn taught everyone what that looks like
+     density  hairlines and flat rows instead of a card and a shadow per item
+              (Linear, Attio). A shadow now means "this floats": popovers only
+
+   Colour still carries meaning and nothing else: tier gets a hue, severity gets
+   a hue, everything else is greyscale, so a glance answers "where should my
+   time go" rather than "what is all this".
+
+   The token NAMES are still Catppuccin's (--base, --mantle, --surface0,
+   --overlay). Only the values changed: scripts/check_palette.py and every rule
+   below read these names, and renaming them is churn that buys nothing.
+     --base      the page          --mantle    a card, a table frame, the rail
+     --surface0  a control, a chip --surface1  a control's edge
+     --text / --subtext / --overlay   ink, in three strengths, all small-text safe
+
+   The type stack is the platform's own, deliberately. A webfont means a request
+   to somebody else's server every time this page opens, which would tell them
+   you are running a job search - on an app whose whole promise is that nothing
+   leaves the machine. The font is the thing that gives way, not the promise.
+   So the serif used for headings is whichever good one the machine already has.
+
+   Depth is offset plus blur, never a coloured halo: light comes from above, so
+   shadows fall below. */
+:root {
+  --base: #1b1b19; --mantle: #232321; --crust: #141413;
+  --surface0: #2e2e2b; --surface1: #3d3d39; --surface2: #55554f;
+  /* Every greyscale token here is small text - hints, card meta, stat labels,
+     table headers - so each one has to clear 4.5:1 on BOTH grounds. The numbers
+     are in scripts/check_palette.py's output rather than in a designer's head. */
+  --text: #ecebe6; --subtext: #b9b7ae; --overlay: #9c9a91;
+  --accent: #62c7a0; --accent-hover: #7ad6b2; --on-accent: #10231b;
+  --blue: #84b6f2; --green: #8fd19e; --yellow: #e6c36a; --peach: #eda26b;
+  --red: #f08a84; --mauve: #b9a2f2; --teal: #7fd0c8;
+  /* tier 2 is a DELIBERATE grey - "register once, set alerts, do not chase" -
+     and that is exactly why it drifts towards its own background without
+     anybody noticing. It once shipped at 4.45:1 on its own chip, under the 4.5
+     floor, at 11px bold. It stays grey and it stays measured: found by
+     scripts/check_palette.py the first time it ran. */
+  --tier1: var(--green); --tier2: var(--subtext);
+  --tier3: var(--mauve); --tier4: var(--peach);
+  /* Each tier chip sits on a tint of its own hue (Attio's and Greenhouse's
+     status pairs), not on one shared grey. So each pair is measured on its
+     own ground: check_palette.py reads --tierN against --tierN-bg. Tier 2
+     stays grey on grey, on purpose. */
+  --tier1-bg: #1f3327; --tier2-bg: #2e2e2b; --tier3-bg: #2d2742; --tier4-bg: #3b2a1e;
+
+  /* Two radii, one scale: 8px for controls, 12px for the panels they sit on.
+     A card is never rounder than the screen it lives on. */
+  --r-control: 8px;
+  --r-card: 12px;
+  --radius: var(--r-card);
+
+  /* Tightened one step across the board. The screen is shared and read at a
+     distance; fitting more rows without shrinking the type is worth more than
+     air. */
+  --sp-1: 3px; --sp-2: 6px; --sp-3: 9px; --sp-4: 13px; --sp-5: 18px; --sp-6: 26px;
+  --topbar-h: 48px;
+
+  /* Two faces. The sans is the interface; the serif is for the few lines that
+     are read as sentences - a screen's headings and Today's opening line. */
+  --font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Cambria on Windows, not Sitka, Constantia or Georgia: those three draw
+     old-style figures, where a zero is the letter o, and the serif is used for
+     the lines that are mostly numbers. */
+  --font-serif: "Iowan Old Style", "Charter", "Cambria", "Palatino Linotype",
+    Georgia, serif;
+
+  /* One shadow, and it means "this floats over the page": the notice panel,
+     the column picker, the toast. A resting surface is separated by its
+     hairline and has no shadow at all. */
+  --shadow-2: 0 2px 6px rgba(0,0,0,.32), 0 14px 32px rgba(0,0,0,.36);
+  --hairline: 1px solid rgba(236,235,230,.1);
+
+  /* Washes and hairlines, which used to be literal rgba() inside rules. A wash
+     tuned for a dark card is invisible on a light one, and a literal says
+     nothing about which theme it belongs to. */
+  --sel-bg: rgba(98,199,160,.3); --sel-fg: #ffffff;
+  --link-line: rgba(132,182,242,.4);
+  --grid-line: rgba(236,235,230,.08);
+  --accent-wash: rgba(98,199,160,.12);
+  --bar-bg: #1b1b19;
+  --fade-edge: rgba(20,20,19,.85);
+  --danger-line: rgba(240,138,132,.35); --danger-wash: rgba(240,138,132,.07);
+  --danger-line-2: rgba(240,138,132,.3); --danger-wash-2: rgba(240,138,132,.07);
+  --warn-wash: rgba(230,195,106,.08); --warn-line: rgba(230,195,106,.22);
+  --warn-line-strong: rgba(230,195,106,.28);
+  --ok-wash: rgba(143,209,158,.08); --ok-line: rgba(143,209,158,.22);
+
+  /* The chart palette lives here rather than in insights.js so the theme owns
+     it. It was MEASURED, not chosen: the UI's tier colours fail as a chart
+     palette because tier 2 is a deliberate grey (which reads as "no data") and
+     its purple and blue sit 1.2 ΔE apart under protanopia. These four clear
+     the lightness band, the chroma floor, separation under normal vision and
+     under both common dichromacies, and 3:1 against the card they sit on.
+     scripts/check_palette.py recomputes all of it, per theme. */
+  --chart-1: #3f9e6b; --chart-2: #3b7fd4; --chart-3: #c9762a; --chart-4: #b04a6d;
+
+  --ease: cubic-bezier(.16,1,.3,1);
+  --rail-w: 232px;
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+/* --- light ----------------------------------------------------------------
+   The same design with the lights on: paper for the page, white for a card.
+
+   ONLY colour tokens are redefined. Spacing, radii, easing and the rail width
+   are not theme-dependent, and repeating them here would be two places to
+   change one number.
+
+   The greys are solved, not picked: every greyscale token in this UI is small
+   text - hints, card meta, stat labels, table headers - so each clears 4.5:1
+   on the page AND on a card, and the numbers are in scripts/check_palette.py's
+   output rather than in a designer's head.
+
+   Washes are opaque-ish tints of the accent rather than the dark theme's 7-8%
+   overlays: 7% of a bright hue over a near-white card is invisible, which is
+   the specific way a "just flip the tokens" light mode fails.
+
+   Two selectors, deliberately. `[data-theme="light"]` is the explicit choice,
+   stored; the media query is the default for somebody who has never chosen.
+   The media query is guarded with :not([data-theme="dark"]) so an explicit
+   dark choice still wins on a machine set to light - without that guard the
+   toggle appears to do nothing for exactly the users who most want it. */
+:root[data-theme="light"],
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    /* A card is LIGHTER than the page here, where in the dark theme it is
+       also the lighter of the two. Same idea both ways - a card is a distinct
+       surface - and the white ground is what buys the greys their contrast. */
+    --base: #f5f4ef; --mantle: #ffffff; --crust: #eae8e0;
+    --surface0: #eeece5; --surface1: #d9d6cb; --surface2: #bdb9ac;
+    --text: #1c1b18; --subtext: #504e47; --overlay: #68665e;
+    --accent: #1a6b52; --accent-hover: #135441; --on-accent: #ffffff;
+    --blue: #0a5cb0; --green: #1b6e3a; --yellow: #875a00; --peach: #a3480c;
+    --red: #b8221c; --mauve: #5e37b8; --teal: #0d6f6f;
+    /* Solved on the chip's own --surface0 ground, 11px bold, which is small
+       text: each is the hue taken dark enough to clear 4.5:1 there. */
+    --tier1: #145c33; --tier2: #504e47; --tier3: #5630ad; --tier4: #96400a;
+    --tier1-bg: #e1f0e5; --tier2-bg: #eceae3; --tier3-bg: #ece6fa; --tier4-bg: #fae8dc;
+    --sel-bg: rgba(26,107,82,.2); --sel-fg: #1c1b18;
+    --link-line: rgba(10,92,176,.35);
+    --grid-line: rgba(28,27,24,.08);
+    --accent-wash: rgba(26,107,82,.1);
+    --bar-bg: #f5f4ef;
+    --fade-edge: rgba(234,232,224,.92);
+    --danger-line: rgba(184,34,28,.4); --danger-wash: rgba(184,34,28,.07);
+    --danger-line-2: rgba(184,34,28,.35); --danger-wash-2: rgba(184,34,28,.07);
+    --warn-wash: rgba(135,90,0,.06); --warn-line: rgba(135,90,0,.32);
+    --warn-line-strong: rgba(135,90,0,.42);
+    --ok-wash: rgba(27,110,58,.09); --ok-line: rgba(27,110,58,.3);
+    --chart-1: #176c41; --chart-2: #255fa4; --chart-3: #97510b; --chart-4: #ae658d;
+    --shadow-2: 0 2px 6px rgba(28,27,24,.08), 0 14px 32px rgba(28,27,24,.12);
+    --hairline: 1px solid rgba(28,27,24,.12);
+  }
+}
+
+:root[data-theme="light"] {
+  --base: #f5f4ef; --mantle: #ffffff; --crust: #eae8e0;
+  --surface0: #eeece5; --surface1: #d9d6cb; --surface2: #bdb9ac;
+  --text: #1c1b18; --subtext: #504e47; --overlay: #68665e;
+  --accent: #1a6b52; --accent-hover: #135441; --on-accent: #ffffff;
+  --blue: #0a5cb0; --green: #1b6e3a; --yellow: #875a00; --peach: #a3480c;
+  --red: #b8221c; --mauve: #5e37b8; --teal: #0d6f6f;
+  --tier1: #145c33; --tier2: #504e47; --tier3: #5630ad; --tier4: #96400a;
+  --tier1-bg: #e1f0e5; --tier2-bg: #eceae3; --tier3-bg: #ece6fa; --tier4-bg: #fae8dc;
+  --sel-bg: rgba(26,107,82,.2); --sel-fg: #1c1b18;
+  --link-line: rgba(10,92,176,.35);
+  --grid-line: rgba(28,27,24,.08);
+  --accent-wash: rgba(26,107,82,.1);
+  --bar-bg: #f5f4ef;
+  --fade-edge: rgba(234,232,224,.92);
+  --danger-line: rgba(184,34,28,.4); --danger-wash: rgba(184,34,28,.07);
+  --danger-line-2: rgba(184,34,28,.35); --danger-wash-2: rgba(184,34,28,.07);
+  --warn-wash: rgba(135,90,0,.06); --warn-line: rgba(135,90,0,.32);
+  --warn-line-strong: rgba(135,90,0,.42);
+  --ok-wash: rgba(27,110,58,.09); --ok-line: rgba(27,110,58,.3);
+  --chart-1: #176c41; --chart-2: #255fa4; --chart-3: #97510b; --chart-4: #ae658d;
+  --shadow-2: 0 2px 6px rgba(28,27,24,.08), 0 14px 32px rgba(28,27,24,.12);
+  --hairline: 1px solid rgba(28,27,24,.12);
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }

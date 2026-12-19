@@ -1,0 +1,834 @@
+{
+ "about": "This is the manual. The same words are shown inside the app: press the round i in the top bar for the screen you are on, or the small i beside a heading for that one block.",
+ "general": [
+  {
+   "name": "Sidebar",
+   "text": "The list of screens on the left. The number beside a screen is how many items wait there: late tasks beside Today (red), firms in play beside Board. These numbers are shown here and not repeated in the top bar. Under 1440 pixels wide the sidebar shows icons only, and the late count sits on the Today icon."
+  },
+  {
+   "name": "Search (Ctrl K)",
+   "text": "Finds a screen, a firm or a recruiter by name. Type a few letters and press Enter."
+  },
+  {
+   "name": "Bell",
+   "text": "Things that ask for you now: overdue tasks, firms gone quiet, missing materials. A red dot means there is at least one."
+  },
+  {
+   "name": "Settings",
+   "text": "The last screen in the sidebar (g u). Every setting is on it and saves as you change it: your answers, your day, the Status dates, the theme (light, dark, or follow this computer) and motion, and the tools: bookmark buttons, export, calendar file, shortcuts, backup, manual, and the unverified-firms switch."
+  },
+  {
+   "name": "A firm's name",
+   "text": "Press a firm's name on any screen to open its record: its facts, its recruiters, its open tasks, its history and its news."
+  },
+  {
+   "name": "Nothing leaves this computer",
+   "text": "The app runs on your machine only. There is no account. It reaches the internet only when you press a button that says so: a job board refresh, a firm's news, a careers page check."
+  }
+ ],
+ "screens": {
+  "today": {
+   "title": "Today",
+   "what": "The work that is due now. Four counts at the top, your day as a timeline, then one card per firm. Start here each day.",
+   "blocks": [
+    {
+     "match": "",
+     "at": "#today-counts",
+     "name": "The four counts",
+     "text": "How many tasks are late, due today and coming up, and how many firms went quiet. Press one to go to that part of the screen."
+    },
+    {
+     "match": "",
+     "at": "#today-goal",
+     "name": "This week's applications",
+     "text": "How many applications you sent since Monday: Apply tasks you finished, and jobs you marked applied in Applications. Type a number in Weekly goal to see a bar against it. Empty or 0 is no goal. The goal is kept in this browser."
+    },
+    {
+     "match": "",
+     "at": ".today-grid",
+     "name": "Your day",
+     "text": "Today's work as time blocks from the start time and hours you set. In order: interviews and calls, replies you owe, the best new roles from the boards, each firm's steps (research, then apply, then outreach), recruiters you have never written to, and a practice block that is always kept: one skill your target roles ask for and your resume lacks, and one interview question. Both change each day. The marked block is the one for now; Go to it points at the task. What did not fit is listed under the plan. The line at the foot says on which weekday replies come, once five are logged."
+    },
+    {
+     "match": "Due",
+     "name": "Due",
+     "text": "Every task that is late or due today, grouped under its firm. Press a firm's line to fold or unfold its tasks. The first two start open."
+    },
+    {
+     "match": "Coming up",
+     "name": "Coming up",
+     "text": "Tasks due in the next days. Nothing to do yet; it shows what is next."
+    },
+    {
+     "match": "Gone quiet",
+     "name": "Gone quiet",
+     "text": "Firms you wrote to that did not answer, and that have no task left. Log their reply in History the day it comes and the firm leaves this list."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Done",
+     "text": "Marks the task finished. Finishing a first message adds one follow-up task six days later, and moves the firm to Recruiter Contacted. Finishing an Apply task moves it to Applied. There is never a second follow-up, and a reply you log closes the one that is waiting."
+    },
+    {
+     "name": "Draft",
+     "text": "Opens ready words for this task, filled from My materials: an email with a subject line when you have the recruiter's address, and two LinkedIn notes. Copy them, change them, send them yourself. The app sends nothing."
+    },
+    {
+     "name": "Later",
+     "text": "Moves the task to tomorrow, 3 days, a week or 2 weeks from now, and writes that in the firm's history."
+    },
+    {
+     "name": "open the post",
+     "text": "On a task made from a role: opens that job post in a new tab."
+    },
+    {
+     "name": "Close",
+     "text": "On a firm that went quiet: closes the firm. It leaves the list and its open tasks are closed. Press twice."
+    },
+    {
+     "name": "Spread the old ones over two weeks",
+     "text": "Shown when five or more tasks are over two weeks late. Gives each firm's late tasks a day of its own, one firm a day from tomorrow, and writes that in each firm's history. Press twice."
+    },
+    {
+     "name": "Keep in touch: one short note",
+     "text": "A task the app adds for a recruiter who replied once and then went quiet for 45 days. Draft gives three sentences. Turn it off for one person in their record."
+    }
+   ]
+  },
+  "journal": {
+   "title": "Journal",
+   "what": "A page a day: what got done, filled in for you, and your own note. Use it to see what you did this week, and to write down what you learned.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "The days",
+     "text": "The last 60 days that have anything in them, newest first, with how many tasks you finished, contacts you logged and jobs you applied to. The streak at the top is the days in a row with something done or written; it does not break until a whole day passes empty.",
+     "at": ".docs-layout"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Today, or a day in the list",
+     "text": "Opens that day: the tasks you finished, the replies and notes you logged, the jobs you applied to, and your note."
+    },
+    {
+     "name": "Your note",
+     "text": "Saved when you leave the box. Write what happened, what you learned, what to try next."
+    }
+   ]
+  },
+  "board": {
+   "title": "Board",
+   "what": "Every firm you have started, in a column for the stage it is at: Not Started, Applied, Recruiter Contacted, Call Scheduled, Submitted to Client, Interview, Offer, Closed.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "Stage strip",
+     "text": "The row of stage names with a count each. Press one to jump to that column.",
+     "at": "#board-stages"
+    },
+    {
+     "match": "",
+     "name": "A card",
+     "text": "One firm. It shows the recruiter's name if you have one and how many days the firm has been at this stage.",
+     "at": "#board"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Stage menu on a card",
+     "text": "Moves the firm to another stage. You can also drag the card to another column. Each move is written in the firm's history."
+    }
+   ]
+  },
+  "queue": {
+   "title": "This week",
+   "what": "All open tasks in one list, and the firms suggested for this week.",
+   "blocks": [
+    {
+     "match": "Due now",
+     "name": "Due now",
+     "text": "Every open task, oldest first. The same tasks as Today, not grouped by firm."
+    },
+    {
+     "match": "Start this week",
+     "name": "Start this week",
+     "text": "Five to eight firms the app suggests you start, mixed by tier as your guide says: mostly specialists and regional firms. Verified firms come first."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "All tiers",
+     "text": "Shows the tasks of one tier only."
+    },
+    {
+     "name": "Start the checked companies",
+     "text": "Starts every ticked firm: each gets its first tasks (check the firm, apply, write to a recruiter)."
+    },
+    {
+     "name": "Not my field",
+     "text": "Stops suggesting firms of that category. It hides them from suggestions only. No firm is changed, and you can undo it."
+    },
+    {
+     "name": "Done, Draft, Later",
+     "text": "The same as on Today."
+    },
+    {
+     "name": "Stop suggesting categories with this word",
+     "text": "Type one word, for example healthcare. Every category that holds it stops being suggested. No firm is changed; restore it from the chip that appears."
+    }
+   ]
+  },
+  "review": {
+   "title": "Review",
+   "what": "The Friday look back: what moved in the last seven days and what is stuck.",
+   "blocks": [
+    {
+     "match": "What moved",
+     "name": "What moved",
+     "text": "Tasks you finished, firms you started and recruiters you added in the last seven days. An empty list on a Friday is the signal."
+    },
+    {
+     "match": "What is stuck",
+     "name": "What is stuck",
+     "text": "Overdue tasks, firms started with nothing ever ticked, and firms in play where no recruiter is named."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Paste one in",
+     "text": "Goes to Paste to add a recruiter from copied text."
+    },
+    {
+     "name": "open Today",
+     "text": "Goes to Today, where the overdue tasks can be worked."
+    }
+   ]
+  },
+  "companies": {
+   "title": "Companies",
+   "what": "Every firm in one table: the staffing firms from your spreadsheet and any employer you added.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "Filters",
+     "text": "Search by name, or show one tier, verified firms only, or one stage. The row of stage names with counts filters by stage when pressed.",
+     "at": ".filters"
+    },
+    {
+     "match": "",
+     "name": "The table",
+     "text": "One row per firm. A dot after the name means nobody has checked the firm is real.",
+     "at": ".scroll"
+    },
+    {
+     "match": "",
+     "name": "A firm's record",
+     "text": "Opened by pressing a firm's name. It holds the firm's people, open tasks, clients it sent you to, job posts you checked for it, its job board, history and news."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Tier (T1 to T4)",
+     "text": "T1 specialist in your field, T2 very large firm, T3 regional or boutique, T4 direct employer. Change it here and your choice is kept on the next import."
+    },
+    {
+     "name": "Priority",
+     "text": "Your own score from 1 to 3. Higher is suggested first."
+    },
+    {
+     "name": "Stage",
+     "text": "Where the firm is, from Not Started to Closed."
+    },
+    {
+     "name": "board",
+     "text": "Opens the firm's record with the cursor in the Job board box, where you paste the address of its job board."
+    },
+    {
+     "name": "History",
+     "text": "Opens the firm's history: every task finished, every touch you logged."
+    },
+    {
+     "name": "Signal",
+     "text": "Fetches recent news about the firm and checks its careers page for a job board. It runs for this one firm only, when you press it."
+    },
+    {
+     "name": "Re-tier for my field",
+     "text": "Works out every tier again for another field. Tiers you set by hand are kept."
+    },
+    {
+     "name": "Add task (in a firm's record)",
+     "text": "Adds a call, a check on your submission, an interview or a thank-you note, on the day you pick."
+    },
+    {
+     "name": "Record it (in a firm's record)",
+     "text": "Writes down that this firm sent you to a client, with the role and rate. If another firm already sent you to the same client, it refuses and names that firm, so you can tell the recruiter before you are sent twice."
+    },
+    {
+     "name": "Check a job post for this firm",
+     "text": "Goes to My materials. The resume check you run there is kept under this firm and listed in its record."
+    },
+    {
+     "name": "Up to N in the CRM import",
+     "text": "Opens CRM import searched for this firm's name, to find a recruiter you already have."
+    },
+    {
+     "name": "The link beside the stage",
+     "text": "Opens the Playbook at the part for the firm's stage: the first call, the interview, the offer."
+    },
+    {
+     "name": "Save offer (in a firm's record)",
+     "text": "On a submission whose outcome is offer: the pay, per hour or per year, the terms and the benefits. Under it, all your offers are listed as a yearly amount, best first."
+    },
+    {
+     "name": "Resume file sent",
+     "text": "In the Sent to a client form. The name of the resume file that went with this submission, so you know which version a client holds. It starts with the file named on My materials."
+    }
+   ]
+  },
+  "contacts": {
+   "title": "Recruiters",
+   "what": "Every recruiter you have on file, however they arrived: bookmark button, paste, by hand, or the CRM import.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "The list",
+     "text": "The table of people. Press a name to open the record: every address and number, the history, and the firm.",
+     "at": ".filters"
+    },
+    {
+     "match": "Add one by hand",
+     "name": "Add one by hand",
+     "text": "Press Add a recruiter by hand, under the list, to open the form. A short form for a recruiter you met another way. The LinkedIn link is optional."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Sort and filter menus",
+     "text": "Order the list, or show only people with an email, a phone, a LinkedIn profile, or the ones you dropped."
+    },
+    {
+     "name": "Save view",
+     "text": "Keeps the current search, filter, order and columns under a name, so one press brings them back."
+    },
+    {
+     "name": "Copy",
+     "text": "Copies that address or number."
+    },
+    {
+     "name": "History, Signal, Edit",
+     "text": "The person's history, public links to look them up, and a form to correct their details."
+    },
+    {
+     "name": "Add this firm",
+     "text": "In a recruiter's record, when their firm is not in Companies: adds the firm and puts the recruiter at it, so you can start it and get a draft that names them."
+    },
+    {
+     "name": "Drop",
+     "text": "Hides a recruiter you decided not to work with and records why. Nothing is deleted; Restore brings everything back."
+    },
+    {
+     "name": "Tick boxes",
+     "text": "Tick several people to drop, restore or export them together."
+    },
+    {
+     "name": "Export these as CSV",
+     "text": "Downloads the people now shown as a spreadsheet file."
+    },
+    {
+     "name": "Longest without contact",
+     "text": "In the order menu. Puts first the people you were in touch with longest ago. People with no contact logged come after."
+    },
+    {
+     "name": "Replied to me",
+     "text": "In the filter menu. Shows only the people who wrote to you at least once."
+    },
+    {
+     "name": "Read it, then Log it (in a record)",
+     "text": "Paste what a recruiter wrote. Read it shows the rate, the terms and the day it names, and proposes the next step. Log it saves the reply to the history, closes the waiting follow-up, and adds the step as a task. Nothing is saved before Log it."
+    },
+    {
+     "name": "Stop keep-in-touch tasks",
+     "text": "In a recruiter's record. When someone who replied once goes quiet for 45 days, the app adds one task to write a short note. This switch turns that off for this one person."
+    },
+    {
+     "name": "Recruiter (the menu in a record)",
+     "text": "What this person is to you: a recruiter, a hiring manager, someone who can refer you, or a peer. The filter \"Not a recruiter: my network\" lists the rest."
+    }
+   ]
+  },
+  "network": {
+   "title": "Network",
+   "what": "The people you are building connections with, who are not recruiters: alumni, informational interviews, referrals, people from events. What you learned from each, and when to write again.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "The two counts",
+     "text": "Connections still open, and follow-ups due today or earlier. A due follow-up is a block in Your day on Today.",
+     "at": "#net-head"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Add",
+     "text": "Adds a person with how you know them, where they work, a profile link (https), the day you met and the day to follow up. Only the name is needed."
+    },
+    {
+     "name": "Next",
+     "text": "The day to write again. Changing it moves the follow-up in Your day."
+    },
+    {
+     "name": "Done, Reopen",
+     "text": "Done takes a person off Your day and moves them to the end of the list; Reopen brings them back."
+    }
+   ]
+  },
+  "paste": {
+   "title": "Paste",
+   "what": "One box that reads whatever you paste and says what it is: one recruiter, several recruiters, a list of firms, a job post, a reply, or an invitation. It shows what it read before anything is saved.",
+   "blocks": [
+    {
+     "match": "",
+     "at": "#paste-in",
+     "name": "The box",
+     "text": "Paste the text and press Read it. The app reads only what you pasted and fetches nothing."
+    },
+    {
+     "match": "",
+     "name": "One recruiter",
+     "text": "A LinkedIn profile you opened, or an email signature. Each field shows the line it came from, so you can correct it. File this recruiter saves it."
+    },
+    {
+     "match": "",
+     "name": "Several recruiters",
+     "text": "Three or more addresses, or a copied To: line such as Dana Lee <dana@firm.com>. Each is a row. A name is taken only from where it is written, never made from the address. One already on file is marked and not ticked."
+    },
+    {
+     "match": "",
+     "name": "A list of firms",
+     "text": "A firm's name on each line. If a line also holds a link to a Greenhouse, Lever, Ashby or SmartRecruiters board, that board is set for the firm. A firm already in Companies is marked and not ticked."
+    },
+    {
+     "match": "",
+     "name": "A job post",
+     "text": "Shows the title, the rate and terms it states, and the skills it names. If it names a firm on your list, you can add an Apply task for that firm."
+    },
+    {
+     "match": "",
+     "name": "A reply",
+     "text": "Text that holds the address of a recruiter you have. It proposes the next step and the day, and Log it saves the reply to their history."
+    },
+    {
+     "match": "",
+     "name": "An invitation",
+     "text": "Text that names a firm on your list, a step such as an interview, and a day. It becomes a task on that day."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Read it",
+     "text": "Reads the pasted text and says what kind it is, and why. Nothing is saved."
+    },
+    {
+     "name": "Read it as one person",
+     "text": "For when it read the kind wrong. Reads the same text as one recruiter."
+    },
+    {
+     "name": "Add the ticked recruiters, Add the ticked firms",
+     "text": "Saves each ticked row. A row that is refused is named and the others are still saved."
+    },
+    {
+     "name": "Check my resume against this",
+     "text": "On a job post. Goes to My materials and runs the resume check on it."
+    },
+    {
+     "name": "Add an Apply task, Add this task",
+     "text": "Adds the task to Today for the firm the text names."
+    },
+    {
+     "name": "Discard",
+     "text": "Clears the box and what was read. Nothing was saved."
+    },
+    {
+     "name": "Track this job",
+     "text": "On a job post that names a firm on your list. Keeps it in Applications."
+    }
+   ]
+  },
+  "crm": {
+   "title": "CRM import",
+   "what": "The recruiters found in your pasted exports, before they are filed in Recruiters.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "The five cards",
+     "text": "How many rows were read, how many people they came to, how many are ready to work, how many are an email address only, and how many firm names were read from an email address.",
+     "at": "#crm-head"
+    },
+    {
+     "match": "",
+     "name": "The filter row",
+     "text": "Workable, Recruiter title, Named, Has a phone and the rest each show one group. Recruiter title is everyone whose job title says recruiter, talent or staffing and who has a profile or an address; most come from your LinkedIn Connections export. Hold the pointer on one to see what it means.",
+     "at": "#crm-tiers"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "File",
+     "text": "Files this one person in Recruiters."
+    },
+    {
+     "name": "File all in Recruiters",
+     "text": "Files every person in the group now shown."
+    },
+    {
+     "name": "Trace",
+     "text": "Shows which export files and lines this person came from, and where the files disagreed."
+    },
+    {
+     "name": "Export as CSV",
+     "text": "Downloads the group now shown as a spreadsheet file."
+    }
+   ]
+  },
+  "roles": {
+   "title": "Roles",
+   "what": "Open jobs read from the job boards of firms in Companies. It reads only the list each board publishes for this purpose. It does not read LinkedIn or Indeed.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "The cards",
+     "text": "How many job boards will be read, how many roles are kept, and, the first time, a card to add the listed technology employers.",
+     "at": "#roles-head"
+    },
+    {
+     "match": "",
+     "name": "The two word boxes",
+     "text": "First box: a role is kept when its title holds one of these words. Second box: a role is dropped when its title holds one of these, for example intern or sales."
+    },
+    {
+     "match": "",
+     "name": "The list",
+     "text": "The kept roles. Press a title to read the description.",
+     "at": "#roles-out"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Refresh",
+     "text": "Reads every board, one after another, and says where it is. A board that does not answer is named at the end; the others still go. A title above entry and mid level (Staff, Principal, Director, Head of, VP and above) is never kept, whatever words you typed."
+    },
+    {
+     "name": "Best fit for my resume",
+     "text": "In the order menu. Runs the resume check on every kept role and lists the best match first. The first time takes a few seconds."
+    },
+    {
+     "name": "Read the boards once a day",
+     "text": "When ticked, the refresh starts by itself the first time you open Roles each day."
+    },
+    {
+     "name": "Check my resume against this",
+     "text": "Takes the description to My materials and shows which of its skills your resume has and lacks."
+    },
+    {
+     "name": "Add to my tasks",
+     "text": "Adds an Apply task for this role to Today, with a link to the post."
+    },
+    {
+     "name": "Open the firm",
+     "text": "Opens the firm's record."
+    },
+    {
+     "name": "Open the post",
+     "text": "Opens the job post on the employer's own site in a new tab."
+    },
+    {
+     "name": "Track this job",
+     "text": "Keeps the role in Applications, with its stage, your notes and its interview rounds."
+    }
+   ]
+  },
+  "jobs": {
+   "title": "Applications",
+   "what": "One record for each job you are going for: its stage, the resume that went, your notes, and each interview round. A firm can have several jobs.",
+   "blocks": [
+    {
+     "match": "",
+     "at": "#job-new",
+     "name": "Add a job",
+     "text": "Type the firm and the title. Paste the link and the description if you have them. A firm that is not in Companies is added to it."
+    },
+    {
+     "match": "",
+     "at": "#jobs-out",
+     "name": "The list",
+     "text": "Your jobs, grouped by stage: interviewing first, closed last. Press a job's line to open it."
+    },
+    {
+     "match": "",
+     "name": "Interview rounds",
+     "text": "Inside a job. Add each round with its day, its kind and who you meet. After it, write what they asked in the box under the round. Adding a round moves the job to interviewing."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Track this job",
+     "text": "Saves the job as a record. The same button is on a role in Roles and on a job post in Paste."
+    },
+    {
+     "name": "Stage",
+     "text": "saved, applied, interviewing, offer or closed. Moving a job to applied writes the day and counts toward this week's applications. A job is never deleted: close it."
+    },
+    {
+     "name": "Resume file sent, Your note",
+     "text": "Saved when you leave the box."
+    },
+    {
+     "name": "Check my resume against this",
+     "text": "Takes the job description to My materials and runs the resume check on it."
+    },
+    {
+     "name": "Add round",
+     "text": "Adds one interview round to the job."
+    }
+   ]
+  },
+  "insights": {
+   "title": "Insights",
+   "what": "Charts of your list and your progress.",
+   "blocks": [
+    {
+     "match": "What the list looks like",
+     "name": "What the list looks like",
+     "text": "Firms by tier, by stage and by category, tasks finished per week for eight weeks, how far firms have got, and who writes back by tier and by how you wrote. Each chart says what it counts in its own title."
+    }
+   ],
+   "buttons": []
+  },
+  "strategy": {
+   "title": "Strategy",
+   "what": "Your week against its targets, and the way to work that follows from your answers: your level, your status, the order of a day, and what to read next.",
+   "blocks": [
+    {
+     "match": "Your strategy",
+     "name": "Your strategy",
+     "text": "Lines built from Your answers: the level of roles a board read keeps, your weekly goal per working day, and, on F-1, your unemployment days left and a reminder to ask about sponsorship early."
+    },
+    {
+     "match": "The order of a day",
+     "name": "The order of a day",
+     "text": "The order Your day on Today works in, said in words."
+    },
+    {
+     "match": "Read next",
+     "name": "Read next",
+     "text": "The Playbook sections for each stage of a search. Press one to open it."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "A card",
+     "text": "This week since Monday: applications against your goal, and recruiters, connections, practice and journal days against the app's suggested targets. Press a card to go to the screen for it."
+    }
+   ]
+  },
+  "me": {
+   "title": "My materials",
+   "what": "The answers every recruiter asks for, kept in one place so they are the same for every firm, and the resume keyword check.",
+   "blocks": [
+    {
+     "match": "Fix these once, before the first outreach",
+     "name": "Fix these once, before the first outreach",
+     "text": "Your role, years, one thing that sets you apart, where you can work, availability, rate, salary, the path of your resume file, and a short text about you. Drafts use these; a blank one shows as [words in brackets] in a draft."
+    },
+    {
+     "match": "Ready to send",
+     "name": "Ready to send",
+     "text": "The eight materials as a checklist with a bar. Press a missing one to go to its box."
+    },
+    {
+     "match": "Does your resume say what they ask for",
+     "name": "Does your resume say what they ask for",
+     "text": "Paste your resume text and a job post. The check lists the skills and tools the post names, and marks each one found or missing in your resume. It matches words only, as screening software does. It also reads the rate, length, place and terms the post states."
+    },
+    {
+     "match": "Compare W2 and C2C rates",
+     "name": "Compare W2 and C2C rates",
+     "text": "Type two or three rates, each with per hour or per year and its terms. Each is shown as the W2 salary it is roughly worth: an hourly rate is 40 hours for 48 weeks, and on C2C or 1099 7.65% comes off for the tax an employer pays on W2. Health insurance, a retirement match and income tax are not counted. General information, not tax advice."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Save",
+     "text": "Saves the form."
+    },
+    {
+     "name": "Copy blurb",
+     "text": "Copies the text about you."
+    },
+    {
+     "name": "Read my resume file",
+     "text": "Fills the resume box from the file named in Tailored resume. It reads .docx, .pdf, .txt and .md."
+    },
+    {
+     "name": "Check my resume",
+     "text": "Runs the check and keeps the job post so you can pick it again later."
+    },
+    {
+     "name": "A post you checked before",
+     "text": "Puts an earlier job post back in the box."
+    },
+    {
+     "name": "Compare",
+     "text": "Works the rates out and lists them, the best first. Nothing is saved."
+    },
+    {
+     "name": "Suggest wording with the local model",
+     "text": "Shown after a resume check, only when a model is running on this computer. It looks for resume lines that already show a missing skill in other words, and rewords them. A line the model did not copy from your resume is left out. Anything a rewrite adds beyond its one skill is marked. Nothing is changed in your resume: copy only what is true."
+    }
+   ]
+  },
+  "status": {
+   "title": "Status",
+   "what": "For international students and graduates: your degree and work status, the dates that follow from them, and a checklist for your stage, each line from a named government page. General information, not legal advice.",
+   "blocks": [
+    {
+     "match": "Checklist",
+     "name": "Checklist",
+     "text": "The steps for your stage (F-1, CPT, OPT, STEM OPT) and the app's own steps for everyone. Tick one when it is done; the day is kept. Each line links its source."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "The three dates",
+     "text": "Your program end date (from your I-20), the end date on your OPT or STEM OPT card, and the unemployment days you have used. The page works out your OPT filing window, the days you have left, and when the STEM OPT window opens. Saved when you leave the box."
+    },
+    {
+     "name": "Change degree or status",
+     "text": "Opens Your answers, where your degree and work status are set."
+    }
+   ]
+  },
+  "practice": {
+   "title": "Practice",
+   "what": "One skill and one interview question a day, the same pair as the practice block in Your day. Write your answer, save it, and watch the count grow.",
+   "blocks": [
+    {
+     "match": "Your answers",
+     "name": "Your answers",
+     "text": "Every answer you saved, newest first, with the question it answers. The Journal counts them on the day you wrote them."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Another question",
+     "text": "Shows the next interview question from the Playbook. What you typed stays in the box."
+    },
+    {
+     "name": "Save this answer",
+     "text": "Keeps your answer with today's skill and the question on the card."
+    }
+   ]
+  },
+  "playbook": {
+   "title": "Playbook",
+   "what": "What recruiters and hiring managers ask, what to say, what to ask them, and how to talk about money. Each item names the pages it came from.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "Sections",
+     "text": "Nine sections, from your own guide to after the interview. Press a section name to show only that one.",
+     "at": "#pb-sections"
+    },
+    {
+     "match": "",
+     "name": "An item",
+     "text": "Press a question to open it. The shaded box is words to adapt. From: names the sources."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Search",
+     "text": "Shows only the items that hold your word, opened."
+    },
+    {
+     "name": "Copy",
+     "text": "Copies the suggested answer."
+    }
+   ]
+  },
+  "docs": {
+   "title": "Docs",
+   "what": "Every doc in this repo, read here on this machine: what the app does, how to use it, where each file is, why it is built this way, and what is left. Nothing here is sent anywhere.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "The list",
+     "text": "The docs in reading order, in groups: start here, how it is built, work and history, saved prompts, sessions, designs, and each folder's map. Press one to read it. A link inside a doc to another doc opens it here. A diagram is shown as its source.",
+     "at": ".docs-layout"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Build the handbook",
+     "text": "Writes every doc in the list into one file, handbook.md, beside your database (~/.staffing-pipeline). It is never in git. Press it again after the docs change."
+    },
+    {
+     "name": "Read the handbook",
+     "text": "Shows the handbook here, with the day and time it was built."
+    }
+   ]
+  },
+  "activity": {
+   "title": "Activity",
+   "what": "A log of every change made in the app: what was saved, added, marked done, refused or failed. It records what happened, never what you typed.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "A row",
+     "text": "When it happened, a coloured result (green done, amber refused, red failed), what happened in one sentence, the part of the app, and the request behind it.",
+     "at": ".scroll"
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Everything, Done, Refused, Failed",
+     "text": "Shows the entries with that result. The number is how many there are."
+    },
+    {
+     "name": "Every part of the app",
+     "text": "Shows the entries of one part: tasks, roles, profile and so on."
+    }
+   ]
+  },
+  "settings": {
+   "title": "Settings",
+   "what": "Every setting in one place, each saved the moment you change it: the jobs you apply for, your degree and work status, your day, the Status dates, the look, and the tools below them.",
+   "blocks": [
+    {
+     "match": "",
+     "name": "Your settings",
+     "text": "The level of jobs you apply for (a board read never keeps a title outside it), your degree and work status, your day, the Status dates, and the look. Change one and it is saved, and every screen uses it at once.",
+     "at": "#set-fields"
+    },
+    {
+     "match": "Tools",
+     "name": "Tools",
+     "text": "Bookmark buttons, the spreadsheet export, the calendar file, keyboard shortcuts, a backup of all your data, the manual, and the switch that hides unverified firms."
+    },
+    {
+     "match": "Your LinkedIn data",
+     "name": "Your LinkedIn data",
+     "text": "Upload the .zip LinkedIn sends from Settings and Privacy, Data privacy, Get a copy of your data. The page first says what it holds: connections, the recruiters among them not yet in Recruiters, companies you follow, applications and saved jobs at firms on your list. Import these adds them. No task is added, messages are not read, and nothing leaves this computer."
+    }
+   ],
+   "buttons": [
+    {
+     "name": "Saved",
+     "text": "Appears beside a field for a moment after it is stored. A value that is not allowed is refused with a message, and the field goes back to the value in use."
+    }
+   ]
+  }
+ }
+}

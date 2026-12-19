@@ -1,0 +1,20 @@
+# Personal data never enters the image: the database, the workbook, exports,
+# the mail and the pasted sources are all here. The image is code only.
+.git
+.venv*
+**/__pycache__
+*.db
+*.xlsx
+!data/US_Staffing_JobSearch_Workbook.xlsx
+*.csv
+*.docx
+*.mbox
+*.eml
+Takeout/
+mail-export/
+docs/
+Dice/
+logs/
+tests/
+.pytest_cache/
+.ruff_cache/

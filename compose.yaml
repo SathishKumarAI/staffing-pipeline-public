@@ -1,0 +1,71 @@
+# The app on http://127.0.0.1:8040/ and the daily read beside it, sharing one
+# database in the named volume `staffing-data`. See README.md.
+#
+#   docker compose --profile seed run --rm seed   # once: copy your database in
+#   docker compose up -d --build
+#
+# The API has no auth. Inside the container it listens on 0.0.0.0 so Docker can
+# reach it, and the port is published on the host's 127.0.0.1 ONLY. Never write
+# "8040:8010" without the address: that is every machine on your network.
+x-app: &app
+  build: .
+  image: staffing-pipeline
+  restart: unless-stopped
+  volumes:
+    - staffing-data:/home/app/.staffing-pipeline
+    - ./README.md:/app/README.md:ro
+    - ./scripts/README.md:/app/scripts/README.md:ro
+    - ./tests/README.md:/app/tests/README.md:ro
+  environment:
+    TZ: ${TZ:-America/New_York}
+    # Empty: the words in your settings (Roles, or Your answers). Set to override.
+    STAFFING_ROLE_TERMS: ${STAFFING_ROLE_TERMS:-}
+    STAFFING_ROLE_SKIP: ${STAFFING_ROLE_SKIP:-}
+
+services:
+  app:
+    <<: *app
+    ports:
+      - "127.0.0.1:8040:8010"
+
+  daily:
+    <<: *app
+    command: ["python", "-m", "staffing", "schedule"]
+
+  seed:
+    <<: *app
+    profiles: ["seed"]
+    restart: "no"
+    volumes:
+      - staffing-data:/home/app/.staffing-pipeline
+      - ${STAFFING_SEED:-~/.staffing-pipeline}:/seed:ro
+    command: ["python", "scripts/seed_volume.py", "/seed", "/home/app/.staffing-pipeline"]
+
+  # The public demo, off unless asked:  docker compose --profile demo up -d
+  # Sample data only, rebuilt on every start and every 24 hours; no docs
+  # mounted, no volume, and every route that reads a file, the web or the model
+  # refused (src/staffing/demo.py). Locally on 127.0.0.1:8041.
+  demo:
+    image: staffing-pipeline
+    profiles: ["demo"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8041:8010"
+    environment:
+      STAFFING_DEMO: "1"
+      STAFFING_PUBLIC_HOSTS: ${STAFFING_PUBLIC_HOSTS:-*.trycloudflare.com}
+    command: ["python", "-m", "staffing", "--db", "/tmp/demo.db", "serve",
+              "--host", "0.0.0.0", "--port", "8010"]
+
+  # A free Cloudflare quick tunnel to the demo: no account, no domain. The
+  # address is random and changes on restart; read it with
+  #   docker compose logs tunnel | grep trycloudflare.com
+  tunnel:
+    image: cloudflare/cloudflared:2025.1.0
+    profiles: ["demo"]
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--url", "http://demo:8010"]
+    depends_on: [demo]
+
+volumes:
+  staffing-data:
